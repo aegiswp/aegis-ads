@@ -954,9 +954,10 @@
 				from: i.from || i.data?.from,
 				to: i.to || i.data?.to,
 				text: chartText(),
-				onChange( from, to ) {
-					i.from = from;
-					i.to = to;
+				onChange( from, to, days ) {
+					i.days = days || i.days;
+					i.from = days ? '' : from;
+					i.to = days ? '' : to;
 					loadInsights();
 				},
 			} );
