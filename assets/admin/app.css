@@ -982,16 +982,11 @@ ul#adminmenu > li.current > a.current::after {
 	--ap-bg: #fff;
 	--ap-bg-2: #fafafa;
 	--ap-line: #e4e4e7;
-	--ap-text: #18181b;
+	--ap-text: #1e1e1e;
 	--ap-muted: #6b6b73;
 	--ap-hover: #f4f4f5;
 	--ap-track: #d4d4d8;
 	/* The shared components follow these. */
-	--aegis-accent: var(--ap-text);
-	--aegis-accent-hover: var(--ap-text);
-	--aegis-accent-ring: var(--ap-text);
-	--aegis-accent-soft: var(--ap-hover);
-	--aegis-text: var(--ap-text);
 	--aegis-text-secondary: var(--ap-muted);
 	--aegis-text-muted: var(--ap-muted);
 	--aegis-ui-text-secondary: var(--ap-muted);
@@ -1001,11 +996,7 @@ ul#adminmenu > li.current > a.current::after {
 	--aegis-surface: var(--ap-bg);
 	--aegis-surface-muted: var(--ap-bg-2);
 	--aegis-page: var(--ap-bg);
-	--aegis-ui-radius-card: 10px;
-	--aegis-ui-radius-control: 8px;
-	--aegis-ui-shadow-card: none;
 	--aegis-ui-panel-width: 300px;
-	--wp-admin-theme-color: var(--ap-text);
 	flex-direction: row;
 	align-items: stretch;
 	min-height: calc(100vh - 80px);
@@ -1201,8 +1192,8 @@ ul#adminmenu > li.current > a.current::after {
 	margin: 26px 0 18px;
 	padding: 0;
 	color: var(--ap-text);
-	font-size: 22px;
-	font-weight: 700;
+	font-size: 23px;
+	font-weight: 400;
 }
 
 #aegis-ads-app h2,
@@ -1393,66 +1384,11 @@ ul#adminmenu > li.current > a.current::after {
 	border-top: 2px dotted var(--ap-line);
 }
 
-/* Switches, fields and buttons. */
-#aegis-ads-app .aegis-ui-switch {
-	width: 38px;
-	height: 22px;
-}
-
-#aegis-ads-app .aegis-ui-switch span {
-	background: var(--ap-track);
-}
-
-#aegis-ads-app .aegis-ui-switch span::after {
-	top: 2px;
-	left: 2px;
-	width: 18px;
-	height: 18px;
-}
-
-#aegis-ads-app .aegis-ui-switch input:checked + span {
-	background: var(--ap-text);
-}
-
-#aegis-ads-app .aegis-ui-switch input:checked + span::after {
-	left: 18px;
-	background: var(--ap-bg);
-}
-
-#aegis-ads-app input:not([type="checkbox"], [type="radio"]),
-#aegis-ads-app select,
-#aegis-ads-app textarea {
+/* Switches, fields and buttons are WordPress's own; the dark appearance only recolours the fields. */
+#aegis-ads-app.is-dark input:not([type="checkbox"], [type="radio"]),
+#aegis-ads-app.is-dark :is(select, textarea) {
 	border-color: var(--ap-line);
-	border-radius: 8px;
 	background-color: var(--ap-bg);
-	color: var(--ap-text);
-}
-
-#aegis-ads-app input[type="checkbox"] {
-	appearance: auto;
-	accent-color: var(--ap-text);
-}
-
-#aegis-ads-app input[type="checkbox"]::before {
-	content: none;
-}
-
-#aegis-ads-app .button:not(.button-link) {
-	border: 1px solid var(--ap-line);
-	border-radius: 8px;
-	background: var(--ap-bg);
-	color: var(--ap-text);
-	font-weight: 600;
-}
-
-#aegis-ads-app .button.button-primary {
-	border-color: var(--ap-text);
-	background: var(--ap-text);
-	color: var(--ap-bg);
-}
-
-#aegis-ads-app .button-link,
-#aegis-ads-app a:not(.button) {
 	color: var(--ap-text);
 }
 

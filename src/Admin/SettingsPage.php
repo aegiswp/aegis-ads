@@ -219,11 +219,11 @@ final class SettingsPage {
 			'general'     => array( __( 'General', 'aegis-ads' ), 'admin-generic' ),
 			'consent'     => array( __( 'Consent', 'aegis-ads' ), 'shield' ),
 			'suppression' => array( __( 'Suppression', 'aegis-ads' ), 'hidden' ),
-			'sponsored'   => array( __( 'Sponsored content', 'aegis-ads' ), 'awards' ),
+			'sponsored'   => array( __( 'Sponsored Content', 'aegis-ads' ), 'awards' ),
 			'insights'    => array( __( 'Insights', 'aegis-ads' ), 'chart-bar' ),
-			'refresh'     => array( __( 'Ad refresh', 'aegis-ads' ), 'update' ),
-			'adblock'     => array( __( 'Ad-block recovery', 'aegis-ads' ), 'privacy' ),
-			'clickfraud'  => array( __( 'Click fraud', 'aegis-ads' ), 'shield' ),
+			'refresh'     => array( __( 'Ad Refresh', 'aegis-ads' ), 'update' ),
+			'adblock'     => array( __( 'Ad-block Recovery', 'aegis-ads' ), 'privacy' ),
+			'clickfraud'  => array( __( 'Click Fraud', 'aegis-ads' ), 'shield' ),
 			'developers'  => array( __( 'Developers', 'aegis-ads' ), 'editor-code' ),
 		);
 		?>
@@ -237,7 +237,7 @@ final class SettingsPage {
 					</div>
 				</header>
 				<div class="aegis-ui-split">
-					<nav class="aegis-ui-subnav" role="tablist" aria-label="<?php esc_attr_e( 'Settings sections', 'aegis-ads' ); ?>">
+					<nav class="aegis-ui-subnav" role="tablist" aria-label="<?php esc_attr_e( 'Settings Sections', 'aegis-ads' ); ?>">
 						<?php foreach ( $sections as $id => [ $label, $icon ] ) : ?>
 							<button type="button" class="aegis-ui-subnav-item<?php echo $id === 'general' ? ' is-active' : ''; ?>" role="tab" data-aad-section="<?php echo esc_attr( $id ); ?>" aria-selected="<?php echo $id === 'general' ? 'true' : 'false'; ?>">
 								<span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span>
@@ -285,26 +285,26 @@ final class SettingsPage {
 			<?php $this->header( __( 'General', 'aegis-ads' ), __( 'How every ad looks and loads, whichever network or placement it comes from.', 'aegis-ads' ), 'admin-generic' ); ?>
 			<div class="aegis-ui-fields">
 				<?php
-				$this->toggle( 'label', __( 'Ad label', 'aegis-ads' ), __( 'Show a short text above every ad, so readers can tell ads from content. Placements and Ad Slot blocks can hide or change it.', 'aegis-ads' ) );
+				$this->toggle( 'label', __( 'Ad Label', 'aegis-ads' ), __( 'Show a short text above every ad, so readers can tell ads from content. Placements and Ad Slot blocks can hide or change it.', 'aegis-ads' ) );
 				echo '<div class="aegis-ui-nested">';
-				$this->field( __( 'Label text', 'aegis-ads' ), __( 'For example "Advertisement" or "Sponsored".', 'aegis-ads' ), $this->text( 'label_text', __( 'Advertisement', 'aegis-ads' ) ) );
+				$this->field( __( 'Label Text', 'aegis-ads' ), __( 'For example "Advertisement" or "Sponsored".', 'aegis-ads' ), $this->text( 'label_text', __( 'Advertisement', 'aegis-ads' ) ) );
 				echo '</div>';
 
-				$this->toggle( 'lazy_load', __( 'Lazy loading', 'aegis-ads' ), __( 'Load ads shortly before they scroll into view. Pages load faster and viewability goes up.', 'aegis-ads' ) );
+				$this->toggle( 'lazy_load', __( 'Lazy Loading', 'aegis-ads' ), __( 'Load ads shortly before they scroll into view. Pages load faster and viewability goes up.', 'aegis-ads' ) );
 				echo '<div class="aegis-ui-nested">';
-				$this->field( __( 'Fetch margin', 'aegis-ads' ), __( 'Request an ad when it is this far from the screen, as a percentage of the screen height.', 'aegis-ads' ), $this->number( 'fetch_margin', 0, '%' ) );
-				$this->field( __( 'Render margin', 'aegis-ads' ), __( 'Show the fetched ad when it is this far from the screen. Google Ad Manager only.', 'aegis-ads' ), $this->number( 'render_margin', 0, '%' ) );
-				$this->field( __( 'Mobile scaling', 'aegis-ads' ), __( 'Multiply both margins on phones, where people scroll faster.', 'aegis-ads' ), $this->number( 'mobile_scaling', 0, '×', '0.5' ) );
+				$this->field( __( 'Fetch Margin', 'aegis-ads' ), __( 'Request an ad when it is this far from the screen, as a percentage of the screen height.', 'aegis-ads' ), $this->number( 'fetch_margin', 0, '%' ) );
+				$this->field( __( 'Render Margin', 'aegis-ads' ), __( 'Show the fetched ad when it is this far from the screen. Google Ad Manager only.', 'aegis-ads' ), $this->number( 'render_margin', 0, '%' ) );
+				$this->field( __( 'Mobile Scaling', 'aegis-ads' ), __( 'Multiply both margins on phones, where people scroll faster.', 'aegis-ads' ), $this->number( 'mobile_scaling', 0, '×', '0.5' ) );
 				echo '</div>';
 
-				$this->toggle( 'fixed_height', __( 'Fixed height', 'aegis-ads' ), __( 'Reserve each network slot\'s height from its sizes before the ad arrives, so the page does not jump.', 'aegis-ads' ) );
+				$this->toggle( 'fixed_height', __( 'Fixed Height', 'aegis-ads' ), __( 'Reserve each network slot\'s height from its sizes before the ad arrives, so the page does not jump.', 'aegis-ads' ) );
 				echo '<div class="aegis-ui-nested">';
-				$this->toggle( 'max_height', __( 'Set a maximum fixed height', 'aegis-ads' ), __( 'Taller creatives grow the slot when they load, which can shift the layout.', 'aegis-ads' ) );
-				$this->field( __( 'Maximum fixed height', 'aegis-ads' ), __( 'Largest height reserved for a slot, in pixels.', 'aegis-ads' ), $this->number( 'max_height_value', 50, 'px' ) );
+				$this->toggle( 'max_height', __( 'Set a Maximum Fixed Height', 'aegis-ads' ), __( 'Taller creatives grow the slot when they load, which can shift the layout.', 'aegis-ads' ) );
+				$this->field( __( 'Maximum Fixed Height', 'aegis-ads' ), __( 'Largest height reserved for a slot, in pixels.', 'aegis-ads' ), $this->number( 'max_height_value', 50, 'px' ) );
 				echo '</div>';
 
 				$this->toggle( 'placeholders', __( 'Show empty slots to site managers', 'aegis-ads' ), __( 'Ad Slot blocks without an ad, like those in the ad patterns, show a dashed placeholder to you only. Visitors see nothing.', 'aegis-ads' ) );
-				$this->field( __( 'Hide ads from roles', 'aegis-ads' ), __( 'Logged-in users with these roles see no ads, for example your editors.', 'aegis-ads' ), $this->checklist( 'hide_roles', $roles ) );
+				$this->field( __( 'Hide Ads from Roles', 'aegis-ads' ), __( 'Logged-in users with these roles see no ads, for example your editors.', 'aegis-ads' ), $this->checklist( 'hide_roles', $roles ) );
 				?>
 			</div>
 		</div></section>
@@ -321,26 +321,26 @@ final class SettingsPage {
 			<div class="aegis-ui-fields">
 				<?php
 				$this->field(
-					__( 'Before consent', 'aegis-ads' ),
+					__( 'Before Consent', 'aegis-ads' ),
 					__( 'What ad networks do until a visitor accepts advertising cookies.', 'aegis-ads' ),
 					$this->select(
 						'consent',
 						array(
 							'off'  => __( 'Load ads normally (no consent tool)', 'aegis-ads' ),
-							'npa'  => __( 'Load non-personalized ads', 'aegis-ads' ),
-							'wait' => __( 'Wait: load no network ads', 'aegis-ads' ),
+							'npa'  => __( 'Load Non-personalized Ads', 'aegis-ads' ),
+							'wait' => __( 'Wait: Load No Network Ads', 'aegis-ads' ),
 						)
 					)
 				);
 				$this->field(
-					__( 'Consent source', 'aegis-ads' ),
+					__( 'Consent Source', 'aegis-ads' ),
 					__( 'Where consent comes from. Automatic finds IAB TCF, Google Consent Mode, Complianz, CookieYes, Cookiebot, or Real Cookie Banner. Your own image, text, and block ads use no cookies and always show.', 'aegis-ads' ),
 					$this->select(
 						'consent_cmp',
 						array(
 							'auto'      => __( 'Automatic', 'aegis-ads' ),
 							'tcf'       => __( 'IAB TCF v2 (any certified CMP)', 'aegis-ads' ),
-							'gcm'       => __( 'Google Consent Mode v2', 'aegis-ads' ),
+							'gcm'       => __( 'Google Consent Mode V2', 'aegis-ads' ),
 							'wpconsent' => __( 'WP Consent API', 'aegis-ads' ),
 							'complianz' => 'Complianz',
 							'cookieyes' => 'CookieYes',
@@ -380,14 +380,14 @@ final class SettingsPage {
 			<?php $this->header( __( 'Suppression', 'aegis-ads' ), __( 'Where ads never show. Each post also has a "Hide ads" switch in the Advertising panel of the editor.', 'aegis-ads' ), 'hidden' ); ?>
 			<div class="aegis-ui-fields">
 				<?php
-				$this->field( __( 'Post types', 'aegis-ads' ), __( 'No ads on these post types.', 'aegis-ads' ), $this->checklist( 'suppress_post_types', $types ) );
+				$this->field( __( 'Post Types', 'aegis-ads' ), __( 'No ads on these post types.', 'aegis-ads' ), $this->checklist( 'suppress_post_types', $types ) );
 				$this->field( __( 'Categories', 'aegis-ads' ), __( 'No ads on posts in these categories, or on their archive pages.', 'aegis-ads' ), $this->checklist( 'suppress_categories', $cats, count( $cats ) > 12 ) );
-				$this->toggle( 'suppress_category_archives', __( 'All category archive pages', 'aegis-ads' ), __( 'No ads on any category archive.', 'aegis-ads' ) );
+				$this->toggle( 'suppress_category_archives', __( 'All Category Archive Pages', 'aegis-ads' ), __( 'No ads on any category archive.', 'aegis-ads' ) );
 				$this->field( __( 'Tags', 'aegis-ads' ), __( 'No ads on posts with these tags, or on their archive pages.', 'aegis-ads' ), $this->checklist( 'suppress_tags', $tags, count( $tags ) > 12 ) );
-				$this->toggle( 'suppress_tag_archives', __( 'All tag archive pages', 'aegis-ads' ), __( 'No ads on any tag archive.', 'aegis-ads' ) );
-				$this->toggle( 'suppress_author_archives', __( 'Author archive pages', 'aegis-ads' ), __( 'No ads on the pages listing an author\'s posts.', 'aegis-ads' ) );
-				$this->toggle( 'suppress_search', __( 'Search results', 'aegis-ads' ), __( 'No ads on search result pages.', 'aegis-ads' ) );
-				$this->toggle( 'suppress_404', __( 'Page not found (404)', 'aegis-ads' ), __( 'No ads on 404 pages; networks rarely pay for them.', 'aegis-ads' ) );
+				$this->toggle( 'suppress_tag_archives', __( 'All Tag Archive Pages', 'aegis-ads' ), __( 'No ads on any tag archive.', 'aegis-ads' ) );
+				$this->toggle( 'suppress_author_archives', __( 'Author Archive Pages', 'aegis-ads' ), __( 'No ads on the pages listing an author\'s posts.', 'aegis-ads' ) );
+				$this->toggle( 'suppress_search', __( 'Search Results', 'aegis-ads' ), __( 'No ads on search result pages.', 'aegis-ads' ) );
+				$this->toggle( 'suppress_404', __( 'Page Not Found (404)', 'aegis-ads' ), __( 'No ads on 404 pages; networks rarely pay for them.', 'aegis-ads' ) );
 				?>
 			</div>
 		</div></section>
@@ -400,10 +400,10 @@ final class SettingsPage {
 	private function sponsored(): void {
 		?>
 		<section id="sponsored" class="aegis-ui-card aad-settings-section" role="tabpanel">
-			<?php $this->header( __( 'Sponsored content', 'aegis-ads' ), __( 'Posts paid for by an advertiser. Pick the sponsor in the Advertising panel of the editor; add advertisers in the Ads Manager.', 'aegis-ads' ), 'awards' ); ?>
+			<?php $this->header( __( 'Sponsored Content', 'aegis-ads' ), __( 'Posts paid for by an advertiser. Pick the sponsor in the Advertising panel of the editor; add advertisers in the Ads Manager.', 'aegis-ads' ), 'awards' ); ?>
 			<div class="aegis-ui-fields">
 				<?php
-				$this->field( __( 'Sponsored label', 'aegis-ads' ), __( 'Shown before the sponsor\'s name.', 'aegis-ads' ), $this->text( 'sponsored_label', __( 'Sponsored', 'aegis-ads' ) ) );
+				$this->field( __( 'Sponsored Label', 'aegis-ads' ), __( 'Shown before the sponsor\'s name.', 'aegis-ads' ), $this->text( 'sponsored_label', __( 'Sponsored', 'aegis-ads' ) ) );
 				$this->toggle( 'sponsored_auto', __( 'Show the sponsor above sponsored posts', 'aegis-ads' ), __( 'Adds the "Sponsored by" line at the top of the post, unless the post or template already has a Sponsored By block.', 'aegis-ads' ) );
 				$this->field( __( 'Disclosure', 'aegis-ads' ), __( 'Optional sentence under the sponsor, for example how sponsored posts are written.', 'aegis-ads' ), '<textarea rows="2" class="aegis-ui-input" data-aad="sponsored_disclosure">' . esc_textarea( (string) Settings::get( 'sponsored_disclosure' ) ) . '</textarea>' );
 				$this->toggle( 'suppress_sponsored', __( 'No other ads on sponsored posts', 'aegis-ads' ), __( 'Keep competing ads off posts a sponsor paid for.', 'aegis-ads' ) );
@@ -422,11 +422,11 @@ final class SettingsPage {
 			<?php $this->header( __( 'Insights', 'aegis-ads' ), __( 'Impressions, viewable impressions, and clicks, counted on your site without cookies. A click inside a network frame is counted when the visitor leaves the page for that frame.', 'aegis-ads' ), 'chart-bar' ); ?>
 			<div class="aegis-ui-fields">
 				<?php
-				$this->toggle( 'track', __( 'Count ad performance', 'aegis-ads' ), __( 'An ad counts as an impression when it enters the screen, and as viewable when half of it stays visible for one second.', 'aegis-ads' ) );
-				$this->toggle( 'track_logged_in', __( 'Count logged-in users', 'aegis-ads' ), __( 'Off by default, so your own visits do not inflate the numbers.', 'aegis-ads' ) );
-				$this->field( __( 'Keep data for', 'aegis-ads' ), __( 'Older daily rows are deleted.', 'aegis-ads' ), $this->number( 'retention', 30, __( 'days', 'aegis-ads' ) ) );
-				$this->toggle( 'looker', __( 'Looker Studio feed', 'aegis-ads' ), __( 'A JSON address Looker Studio can pull. The token is the password.', 'aegis-ads' ) );
-				$this->field( __( 'Looker token', 'aegis-ads' ), __( 'Send ?token= with the feed address. The token is shown once, when it is created. Tick Regenerate and save to replace it.', 'aegis-ads' ), '<div><input type="text" class="aegis-ui-input" id="aegis-ads-looker-token" aria-label="' . esc_attr__( 'Looker token', 'aegis-ads' ) . '" readonly value="' . esc_attr( Settings::looker_token_mask() ) . '"><label class="aegis-ui-check"><input type="checkbox" data-aad="looker_rotate" value="1"> ' . esc_html__( 'Regenerate', 'aegis-ads' ) . '</label></div>' );
+				$this->toggle( 'track', __( 'Count Ad Performance', 'aegis-ads' ), __( 'An ad counts as an impression when it enters the screen, and as viewable when half of it stays visible for one second.', 'aegis-ads' ) );
+				$this->toggle( 'track_logged_in', __( 'Count Logged-in Users', 'aegis-ads' ), __( 'Off by default, so your own visits do not inflate the numbers.', 'aegis-ads' ) );
+				$this->field( __( 'Keep Data For', 'aegis-ads' ), __( 'Older daily rows are deleted.', 'aegis-ads' ), $this->number( 'retention', 30, __( 'days', 'aegis-ads' ) ) );
+				$this->toggle( 'looker', __( 'Looker Studio Feed', 'aegis-ads' ), __( 'A JSON address Looker Studio can pull. The token is the password.', 'aegis-ads' ) );
+				$this->field( __( 'Looker Token', 'aegis-ads' ), __( 'Send ?token= with the feed address. The token is shown once, when it is created. Tick Regenerate and save to replace it.', 'aegis-ads' ), '<div><input type="text" class="aegis-ui-input" id="aegis-ads-looker-token" aria-label="' . esc_attr__( 'Looker Token', 'aegis-ads' ) . '" readonly value="' . esc_attr( Settings::looker_token_mask() ) . '"><label class="aegis-ui-check"><input type="checkbox" data-aad="looker_rotate" value="1"> ' . esc_html__( 'Regenerate', 'aegis-ads' ) . '</label></div>' );
 				?>
 			</div>
 			<details class="aad-fieldset<?php echo Plugin::can( 'insights' ) ? '' : ' is-locked'; ?>" open>
@@ -440,7 +440,7 @@ final class SettingsPage {
 				<?php
 				$this->toggle( 'ga4', __( 'Send ad events to Google Analytics 4', 'aegis-ads' ), __( 'ad_impression and ad_click events with the ad and placement, through the GA4 tag Aegis Analytics adds.', 'aegis-ads' ) );
 				$this->field(
-					__( 'Email reports', 'aegis-ads' ),
+					__( 'Email Reports', 'aegis-ads' ),
 					__( 'A summary of impressions, clicks, and top ads.', 'aegis-ads' ),
 					$this->select(
 						'reports',
@@ -451,7 +451,7 @@ final class SettingsPage {
 						)
 					)
 				);
-				$this->field( __( 'Send reports to', 'aegis-ads' ), __( 'Comma-separated emails. Leave empty for the site admin email.', 'aegis-ads' ), $this->text( 'reports_to', get_option( 'admin_email' ) ) );
+				$this->field( __( 'Send Reports To', 'aegis-ads' ), __( 'Comma-separated emails. Leave empty for the site admin email.', 'aegis-ads' ), $this->text( 'reports_to', get_option( 'admin_email' ) ) );
 				?>
 			</div>
 			</details>
@@ -468,15 +468,15 @@ final class SettingsPage {
 			<?php $this->header( __( 'Ad Refresh Control', 'aegis-ads' ), __( 'Refresh Google Ad Manager slots that stay in view, based on Active View viewability. No code changes needed.', 'aegis-ads' ), 'update', 'refresh' ); ?>
 			<div class="aegis-ui-fields">
 				<?php
-				$this->toggle( 'refresh', __( 'Refresh ads in view', 'aegis-ads' ), __( 'Each slot refreshes after it has been viewable for the interval below.', 'aegis-ads' ) );
+				$this->toggle( 'refresh', __( 'Refresh Ads in View', 'aegis-ads' ), __( 'Each slot refreshes after it has been viewable for the interval below.', 'aegis-ads' ) );
 				echo '<div class="aegis-ui-nested">';
-				$this->field( __( 'Viewability threshold', 'aegis-ads' ), __( 'Percentage of the slot that must be on screen to count toward a refresh. Below 50, viewability vendors may flag your impressions.', 'aegis-ads' ), $this->number( 'refresh_threshold', 1, '%' ) );
-				$this->field( __( 'Refresh interval', 'aegis-ads' ), __( 'Seconds a slot must stay viewable before it refreshes. At least 30, so advertisers never flag the site; the aegis_ads_refresh_interval filter can change it.', 'aegis-ads' ), $this->number( 'refresh_interval', 30, __( 'seconds', 'aegis-ads' ) ) );
-				$this->field( __( 'Maximum refreshes', 'aegis-ads' ), __( 'Per slot and page view. With 4, a slot can show 5 impressions: the first load plus 4 refreshes.', 'aegis-ads' ), $this->number( 'refresh_max', 1 ) );
-				$this->field( __( 'Excluded advertiser IDs', 'aegis-ads' ), __( 'Comma-separated. A slot that shows one of these advertisers stops refreshing for the rest of the page view. AdSense creatives never refresh.', 'aegis-ads' ), $this->text( 'refresh_advertisers', '125,594,293' ) );
-				$this->field( __( 'Excluded line item IDs', 'aegis-ads' ), __( 'Comma-separated line item IDs that must never refresh.', 'aegis-ads' ), $this->text( 'refresh_line_items' ) );
-				$this->field( __( 'Excluded sizes', 'aegis-ads' ), __( 'Comma-separated, for example fluid, 300x250.', 'aegis-ads' ), $this->text( 'refresh_sizes', 'fluid, 300x250' ) );
-				$this->field( __( 'Excluded slot IDs', 'aegis-ads' ), __( 'Comma-separated element IDs or ad unit codes, for example aegis-gam-1, homepage_leaderboard.', 'aegis-ads' ), $this->text( 'refresh_slots' ) );
+				$this->field( __( 'Viewability Threshold', 'aegis-ads' ), __( 'Percentage of the slot that must be on screen to count toward a refresh. Below 50, viewability vendors may flag your impressions.', 'aegis-ads' ), $this->number( 'refresh_threshold', 1, '%' ) );
+				$this->field( __( 'Refresh Interval', 'aegis-ads' ), __( 'Seconds a slot must stay viewable before it refreshes. At least 30, so advertisers never flag the site; the aegis_ads_refresh_interval filter can change it.', 'aegis-ads' ), $this->number( 'refresh_interval', 30, __( 'seconds', 'aegis-ads' ) ) );
+				$this->field( __( 'Maximum Refreshes', 'aegis-ads' ), __( 'Per slot and page view. With 4, a slot can show 5 impressions: the first load plus 4 refreshes.', 'aegis-ads' ), $this->number( 'refresh_max', 1 ) );
+				$this->field( __( 'Excluded Advertiser IDs', 'aegis-ads' ), __( 'Comma-separated. A slot that shows one of these advertisers stops refreshing for the rest of the page view. AdSense creatives never refresh.', 'aegis-ads' ), $this->text( 'refresh_advertisers', '125,594,293' ) );
+				$this->field( __( 'Excluded Line Item IDs', 'aegis-ads' ), __( 'Comma-separated line item IDs that must never refresh.', 'aegis-ads' ), $this->text( 'refresh_line_items' ) );
+				$this->field( __( 'Excluded Sizes', 'aegis-ads' ), __( 'Comma-separated, for example fluid, 300x250.', 'aegis-ads' ), $this->text( 'refresh_sizes', 'fluid, 300x250' ) );
+				$this->field( __( 'Excluded Slot IDs', 'aegis-ads' ), __( 'Comma-separated element IDs or ad unit codes, for example aegis-gam-1, homepage_leaderboard.', 'aegis-ads' ), $this->text( 'refresh_slots' ) );
 				echo '</div>';
 				?>
 			</div>
@@ -488,7 +488,7 @@ final class SettingsPage {
 	 * Ad-block recovery (Pro).
 	 */
 	private function adblock(): void {
-		$ads = array( '0' => __( '— Choose an ad —', 'aegis-ads' ) );
+		$ads = array( '0' => __( '— Choose an Ad —', 'aegis-ads' ) );
 
 		foreach ( get_posts(
 			array(
@@ -506,15 +506,15 @@ final class SettingsPage {
 		}
 		?>
 		<section id="adblock" class="aegis-ui-card aad-settings-section" role="tabpanel">
-			<?php $this->header( __( 'Ad-block recovery', 'aegis-ads' ), __( 'Notice visitors who block ads, show them your own ads instead, or ask them to allow ads.', 'aegis-ads' ), 'privacy', 'adblock' ); ?>
+			<?php $this->header( __( 'Ad-block Recovery', 'aegis-ads' ), __( 'Notice visitors who block ads, show them your own ads instead, or ask them to allow ads.', 'aegis-ads' ), 'privacy', 'adblock' ); ?>
 			<div class="aegis-ui-fields">
 				<?php
-				$this->toggle( 'adblock', __( 'Detect ad blockers', 'aegis-ads' ), __( 'Blocked page views are counted in Insights.', 'aegis-ads' ) );
+				$this->toggle( 'adblock', __( 'Detect Ad Blockers', 'aegis-ads' ), __( 'Blocked page views are counted in Insights.', 'aegis-ads' ) );
 				echo '<div class="aegis-ui-nested">';
-				$this->toggle( 'adblock_fallback', __( 'Replace blocked network ads', 'aegis-ads' ), __( 'Show one of your own ads in each blocked slot. Image, text, and block ads served from your site usually get through.', 'aegis-ads' ) );
-				$this->field( __( 'Replacement ad', 'aegis-ads' ), __( 'A house ad works well, like the Newsletter or Advertise With Us patterns.', 'aegis-ads' ), $this->select( 'adblock_fallback_ad', $ads ) );
-				$this->toggle( 'adblock_message', __( 'Ask visitors to allow ads', 'aegis-ads' ), __( 'A polite message at the bottom of the screen.', 'aegis-ads' ) );
-				$this->field( __( 'Message title', 'aegis-ads' ), '', $this->text( 'adblock_title' ) );
+				$this->toggle( 'adblock_fallback', __( 'Replace Blocked Network Ads', 'aegis-ads' ), __( 'Show one of your own ads in each blocked slot. Image, text, and block ads served from your site usually get through.', 'aegis-ads' ) );
+				$this->field( __( 'Replacement Ad', 'aegis-ads' ), __( 'A house ad works well, like the Newsletter or Advertise With Us patterns.', 'aegis-ads' ), $this->select( 'adblock_fallback_ad', $ads ) );
+				$this->toggle( 'adblock_message', __( 'Ask Visitors to Allow Ads', 'aegis-ads' ), __( 'A polite message at the bottom of the screen.', 'aegis-ads' ) );
+				$this->field( __( 'Message Title', 'aegis-ads' ), '', $this->text( 'adblock_title' ) );
 				$this->field( __( 'Message', 'aegis-ads' ), '', '<textarea rows="2" class="aegis-ui-input" data-aad="adblock_text">' . esc_textarea( (string) Settings::get( 'adblock_text' ) ) . '</textarea>' );
 				$this->toggle( 'adblock_dismissible', __( 'Visitors can close the message', 'aegis-ads' ), __( 'Recommended. Closed messages stay closed for the visit.', 'aegis-ads' ) );
 				$this->toggle( 'adblock_funding_choices', __( 'Google Ad Block Recovery', 'aegis-ads' ), __( 'Also load Google\'s recovery message (Privacy & messaging in Ad Manager or AdSense). Uses the publisher ID from Networks.', 'aegis-ads' ) );
@@ -531,12 +531,12 @@ final class SettingsPage {
 	private function click_fraud(): void {
 		?>
 		<section id="clickfraud" class="aegis-ui-card aad-settings-section" role="tabpanel">
-			<?php $this->header( __( 'Click-fraud protection', 'aegis-ads' ), __( 'Stop the same visitor from clicking one ad over and over, including AdSense Auto ads and other network units.', 'aegis-ads' ), 'shield', 'click_fraud' ); ?>
+			<?php $this->header( __( 'Click-fraud Protection', 'aegis-ads' ), __( 'Stop the same visitor from clicking one ad over and over, including AdSense Auto ads and other network units.', 'aegis-ads' ), 'shield', 'click_fraud' ); ?>
 			<div class="aegis-ui-fields">
 				<?php
-				$this->toggle( 'click_fraud', __( 'Limit repeated clicks', 'aegis-ads' ), __( 'Clicks past the limit do nothing until the window ends. The allowed clicks still go through, and nothing is stored in a cookie.', 'aegis-ads' ) );
+				$this->toggle( 'click_fraud', __( 'Limit Repeated Clicks', 'aegis-ads' ), __( 'Clicks past the limit do nothing until the window ends. The allowed clicks still go through, and nothing is stored in a cookie.', 'aegis-ads' ) );
 				echo '<div class="aegis-ui-nested">';
-				$this->field( __( 'Clicks allowed', 'aegis-ads' ), __( 'How many times this visitor may click the same ad. From 1 to 10.', 'aegis-ads' ), $this->number( 'click_fraud_limit', 1 ) );
+				$this->field( __( 'Clicks Allowed', 'aegis-ads' ), __( 'How many times this visitor may click the same ad. From 1 to 10.', 'aegis-ads' ), $this->number( 'click_fraud_limit', 1 ) );
 				$this->field( __( 'Window', 'aegis-ads' ), __( 'Hours before those clicks are forgotten. From 1 to 168 (one week).', 'aegis-ads' ), $this->number( 'click_fraud_hours', 1, __( 'hours', 'aegis-ads' ) ) );
 				echo '</div>';
 				?>
@@ -563,7 +563,7 @@ final class SettingsPage {
 		?>
 		<section id="developers" class="aegis-ui-card aad-settings-section" role="tabpanel">
 			<?php $this->header( __( 'Developers', 'aegis-ads' ), __( 'Place ads from code, Aegis Hooks, and Aegis Code Snippets, and extend Aegis Ads.', 'aegis-ads' ), 'editor-code', '', false ); ?>
-			<p class="aegis-ui-muted"><a href="<?php echo esc_url( \Aegis\Ads\DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Aegis Ads documentation', 'aegis-ads' ); ?></a> <?php esc_html_e( 'covers these tags, the shortcode, and the filters below.', 'aegis-ads' ); ?></p>
+			<p class="aegis-ui-muted"><a href="<?php echo esc_url( \Aegis\Ads\DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Aegis Ads Documentation', 'aegis-ads' ); ?></a> <?php esc_html_e( 'covers these tags, the shortcode, and the filters below.', 'aegis-ads' ); ?></p>
 			<table class="aegis-ui-table aad-dev-table">
 				<tbody>
 					<?php foreach ( $rows as [ $code, $text ] ) : ?>

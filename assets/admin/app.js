@@ -114,11 +114,11 @@
 			if ( ref.startsWith( 'group:' ) ) {
 				const g = findGroup( ref.slice( 6 ) );
 				/* translators: %s: group name */
-				return g ? sprintf( __( 'Group: %s', 'aegis-ads' ), g.name ) : __( 'Missing group', 'aegis-ads' );
+				return g ? sprintf( __( 'Group: %s', 'aegis-ads' ), g.name ) : __( 'Missing Group', 'aegis-ads' );
 			}
 
 			const ad = findAd( ref.slice( 3 ) );
-			return ad ? ad.title : __( 'Deleted ad', 'aegis-ads' );
+			return ad ? ad.title : __( 'Deleted Ad', 'aegis-ads' );
 		};
 
 		const toast = ( message, type = 'success' ) => ui.toast( root, message, type );
@@ -148,7 +148,7 @@
 
 		// Only the app's own save bar: the Settings form in the canvas has its own status line.
 		function showDirty() {
-			ui.status( root.querySelector( '.aegis-ui-canvas > .aegis-ui-savebar .aegis-ui-status' ), isDirty() ? __( 'Unsaved changes', 'aegis-ads' ) : '' );
+			ui.status( root.querySelector( '.aegis-ui-canvas > .aegis-ui-savebar .aegis-ui-status' ), isDirty() ? __( 'Unsaved Changes', 'aegis-ads' ) : '' );
 		}
 
 		function setBusy( busy ) {
@@ -305,21 +305,21 @@
 		function chartText() {
 			return {
 				total: __( 'Total', 'aegis-ads' ),
-				average: __( 'Daily average', 'aegis-ads' ),
-				active: __( 'Days with activity', 'aegis-ads' ),
+				average: __( 'Daily Average', 'aegis-ads' ),
+				active: __( 'Days with Activity', 'aegis-ads' ),
 				peak: __( 'Peak', 'aegis-ads' ),
 				day: __( 'Day', 'aegis-ads' ),
 				week: __( 'Week', 'aegis-ads' ),
 				month: __( 'Month', 'aegis-ads' ),
 				year: __( 'Year', 'aegis-ads' ),
 				date: __( 'Date', 'aegis-ads' ),
-				table: __( 'Show figures', 'aegis-ads' ),
+				table: __( 'Show Figures', 'aegis-ads' ),
 				period: __( 'Period', 'aegis-ads' ),
-				days7: __( 'Last 7 days', 'aegis-ads' ),
-				days30: __( 'Last 30 days', 'aegis-ads' ),
-				days90: __( 'Last 90 days', 'aegis-ads' ),
-				days365: __( 'Last 12 months', 'aegis-ads' ),
-				custom: __( 'Custom dates', 'aegis-ads' ),
+				days7: __( 'Last 7 Days', 'aegis-ads' ),
+				days30: __( 'Last 30 Days', 'aegis-ads' ),
+				days90: __( 'Last 90 Days', 'aegis-ads' ),
+				days365: __( 'Last 12 Months', 'aegis-ads' ),
+				custom: __( 'Custom Dates', 'aegis-ads' ),
 				from: __( 'From', 'aegis-ads' ),
 				to: __( 'To', 'aegis-ads' ),
 				apply: __( 'Apply', 'aegis-ads' ),
@@ -347,7 +347,7 @@
 				.join( '' );
 
 			// Bars stretch to the card width; labels stay in HTML so text is never distorted.
-			return `<svg class="aad-chart" viewBox="0 0 ${ width } ${ h + 1 }" preserveAspectRatio="none" role="img" aria-label="${ esc( __( 'Impressions per day', 'aegis-ads' ) ) }">
+			return `<svg class="aad-chart" viewBox="0 0 ${ width } ${ h + 1 }" preserveAspectRatio="none" role="img" aria-label="${ esc( __( 'Impressions per Day', 'aegis-ads' ) ) }">
 				<line class="grid" x1="0" x2="${ width }" y1="${ h + 0.5 }" y2="${ h + 0.5 }"></line>
 				${ bars }
 			</svg>
@@ -647,13 +647,13 @@
 					${ icon( 'arrow-down-alt2', 'aegis-ui-caret' ) }
 				</button>
 				<div class="aad-scope-menu" hidden>
-					<input type="search" class="aegis-ui-input aad-scope-search" data-action="scope-search" placeholder="${ esc( __( 'Search advertisers', 'aegis-ads' ) ) }" aria-label="${ esc( __( 'Search advertisers', 'aegis-ads' ) ) }">
+					<input type="search" class="aegis-ui-input aad-scope-search" data-action="scope-search" placeholder="${ esc( __( 'Search Advertisers', 'aegis-ads' ) ) }" aria-label="${ esc( __( 'Search Advertisers', 'aegis-ads' ) ) }">
 					<ul class="aad-scope-list" role="listbox"></ul>
 					<form class="aad-scope-new">
-						<input type="text" class="aegis-ui-input" placeholder="${ esc( __( 'Advertiser name', 'aegis-ads' ) ) }" aria-label="${ esc( __( 'Advertiser name', 'aegis-ads' ) ) }" required>
+						<input type="text" class="aegis-ui-input" placeholder="${ esc( __( 'Advertiser Name', 'aegis-ads' ) ) }" aria-label="${ esc( __( 'Advertiser Name', 'aegis-ads' ) ) }" required>
 						<button type="submit" class="button button-primary">${ esc( __( 'Create', 'aegis-ads' ) ) }</button>
 					</form>
-					<button type="button" class="aad-scope-new-toggle" data-action="scope-new">${ icon( 'plus-alt2' ) } ${ esc( __( 'New advertiser', 'aegis-ads' ) ) }</button>
+					<button type="button" class="aad-scope-new-toggle" data-action="scope-new">${ icon( 'plus-alt2' ) } ${ esc( __( 'New Advertiser', 'aegis-ads' ) ) }</button>
 				</div>
 			</div>`;
 		}
@@ -701,14 +701,14 @@
 		// The note at the head of each section; Settings sections bring their own.
 		const NOTES = {
 			overview: [ __( 'The last 30 days', 'aegis-ads' ), __( 'How your ads and networks performed, and what is still to set up.', 'aegis-ads' ) ],
-			ads: [ __( 'Your ads', 'aegis-ads' ), __( 'A published ad is active; a draft is paused and shows nowhere. Numbers are for the last 30 days.', 'aegis-ads' ) ],
-			placements: [ __( 'Where ads show', 'aegis-ads' ), __( 'Choose an ad or a group, and who sees it, then switch the placement on.', 'aegis-ads' ) ],
-			groups: [ __( 'Rotation and tests', 'aegis-ads' ), __( 'A group shows one of several ads in the same place.', 'aegis-ads' ) ],
-			networks: [ __( 'Ad networks', 'aegis-ads' ), __( 'Connect a network to serve its ad units on this site.', 'aegis-ads' ) ],
-			adstxt: [ __( 'Authorized sellers', 'aegis-ads' ), __( 'Serve ads.txt and app-ads.txt, or redirect them to a network.', 'aegis-ads' ) ],
-			advertisers: [ __( 'Advertisers and campaigns', 'aegis-ads' ), __( 'Group direct-sold ads and sponsored posts, and track their goals.', 'aegis-ads' ) ],
-			packages: [ __( 'Sell ad space', 'aegis-ads' ), __( 'Packages are sold through your WooCommerce checkout.', 'aegis-ads' ) ],
-			insights: [ __( 'Cookieless counting', 'aegis-ads' ), __( 'Impressions, viewable impressions, clicks and click-through rate.', 'aegis-ads' ) ],
+			ads: [ __( 'Your Ads', 'aegis-ads' ), __( 'A published ad is active; a draft is paused and shows nowhere. Numbers are for the last 30 days.', 'aegis-ads' ) ],
+			placements: [ __( 'Where Ads Show', 'aegis-ads' ), __( 'Choose an ad or a group, and who sees it, then switch the placement on.', 'aegis-ads' ) ],
+			groups: [ __( 'Rotation and Tests', 'aegis-ads' ), __( 'A group shows one of several ads in the same place.', 'aegis-ads' ) ],
+			networks: [ __( 'Ad Networks', 'aegis-ads' ), __( 'Connect a network to serve its ad units on this site.', 'aegis-ads' ) ],
+			adstxt: [ __( 'Authorized Sellers', 'aegis-ads' ), __( 'Serve ads.txt and app-ads.txt, or redirect them to a network.', 'aegis-ads' ) ],
+			advertisers: [ __( 'Advertisers and Campaigns', 'aegis-ads' ), __( 'Group direct-sold ads and sponsored posts, and track their goals.', 'aegis-ads' ) ],
+			packages: [ __( 'Sell Ad Space', 'aegis-ads' ), __( 'Packages are sold through your WooCommerce checkout.', 'aegis-ads' ) ],
+			insights: [ __( 'Cookieless Counting', 'aegis-ads' ), __( 'Impressions, viewable impressions, clicks and click-through rate.', 'aegis-ads' ) ],
 		};
 
 		// Settings has an Insights section and there is an Insights screen: both use the same drawing.
@@ -735,7 +735,7 @@
 				{ key: 'home', label: __( 'Overview', 'aegis-ads' ), items: state.scope.type === 'all' ? [ item( 'overview' ) ] : [] },
 				{ key: 'delivery', label: __( 'Delivery', 'aegis-ads' ), items: [ item( 'ads' ), item( 'placements' ), item( 'groups' ) ] },
 				{ key: 'supply', label: __( 'Supply', 'aegis-ads' ), items: [ item( 'networks' ), { tab: 'adstxt', label: __( 'ads.txt', 'aegis-ads' ), icon: 'media-text' } ] },
-				{ key: 'sales', label: __( 'Direct sales', 'aegis-ads' ), items: [ item( 'advertisers' ), item( 'packages' ) ] },
+				{ key: 'sales', label: __( 'Direct Sales', 'aegis-ads' ), items: [ item( 'advertisers' ), item( 'packages' ) ] },
 				{ key: 'insights', label: __( 'Insights', 'aegis-ads' ), items: [ item( 'insights' ) ] },
 				{ key: 'settings', label: __( 'Settings', 'aegis-ads' ), items: settingsSections() },
 			].filter( ( area ) => area.items.length );
@@ -755,10 +755,10 @@
 			return `<div class="aad-rail">
 					<span class="aad-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${ MARK }"/></svg></span>
 					${ all.map( ( a ) => `<button type="button" class="aad-tool${ a === area ? ' is-active' : '' }" ${ goTo( a.items[ 0 ] ) } aria-label="${ esc( a.label ) }" title="${ esc( a.label ) }">${ outline( a.key ) }</button>` ).join( '' ) }
-					<button type="button" class="aad-tool aad-theme" data-action="shell-theme" aria-pressed="${ dark }" aria-label="${ esc( __( 'Dark appearance', 'aegis-ads' ) ) }">${ outline( dark ? 'sun' : 'moon' ) }</button>
+					<button type="button" class="aad-tool aad-theme" data-action="shell-theme" aria-pressed="${ dark }" aria-label="${ esc( __( 'Dark Appearance', 'aegis-ads' ) ) }">${ outline( dark ? 'sun' : 'moon' ) }</button>
 				</div>
-				<nav class="aad-nav" aria-label="${ esc( __( 'Aegis Ads sections', 'aegis-ads' ) ) }">
-					<div class="aad-navhead"><span>${ esc( area.label ) }</span><button type="button" class="aad-tool" data-action="shell-nav" aria-expanded="${ ! root.classList.contains( 'is-nav-closed' ) }" aria-label="${ esc( __( 'Show section names', 'aegis-ads' ) ) }">${ outline( 'panel' ) }</button></div>
+				<nav class="aad-nav" aria-label="${ esc( __( 'Aegis Ads Sections', 'aegis-ads' ) ) }">
+					<div class="aad-navhead"><span>${ esc( area.label ) }</span><button type="button" class="aad-tool" data-action="shell-nav" aria-expanded="${ ! root.classList.contains( 'is-nav-closed' ) }" aria-label="${ esc( __( 'Show Section Names', 'aegis-ads' ) ) }">${ outline( 'panel' ) }</button></div>
 					${ area.items.map( ( entry ) => `<button type="button" class="aad-link" ${ goTo( entry ) } title="${ esc( entry.label ) }"${ entry === current ? ' aria-current="page"' : '' }>${ outline( iconFor( entry ) ) }<span>${ esc( entry.label ) }${ entry.pro ? proBadge( true ) : '' }</span></button>` ).join( '' ) }
 				</nav>
 				<div class="aad-page">
@@ -898,7 +898,7 @@
 				actions: tools + addAd,
 				canvas: `<div class="aad-view"></div>${ savebar }`,
 				panel: wide ? '' : ' ', // renderSidebar() fills it.
-				panelLabel: __( 'Add items', 'aegis-ads' ),
+				panelLabel: __( 'Add Items', 'aegis-ads' ),
 			} ) );
 
 			const panel = root.querySelector( '.aegis-ui-panel' );
@@ -983,8 +983,8 @@
 			const item = selectedItem();
 			const panel = item ? state.panel : 'add';
 			const tabs = [
-				{ key: 'add', label: __( 'Add items', 'aegis-ads' ) },
-				{ key: 'settings', label: __( 'Item settings', 'aegis-ads' ) },
+				{ key: 'add', label: __( 'Add Items', 'aegis-ads' ) },
+				{ key: 'settings', label: __( 'Item Settings', 'aegis-ads' ) },
 			];
 
 			sidebar.innerHTML = `${ ui.panelTabs( tabs, panel ) }
@@ -1007,31 +1007,31 @@
 
 			const steps = [
 				[ active > 0 || networksOn.length > 0, __( 'Create an ad or connect a network', 'aegis-ads' ), __( 'Image, text, block, and HTML ads, or units from Google Ad Manager, AdSense, and more.', 'aegis-ads' ), 'ads' ],
-				[ placementsOn.length > 0, __( 'Turn on a placement', 'aegis-ads' ), __( 'Choose where ads show: header, in articles, between posts, sticky footer, and more.', 'aegis-ads' ), 'placements' ],
+				[ placementsOn.length > 0, __( 'Turn on a Placement', 'aegis-ads' ), __( 'Choose where ads show: header, in articles, between posts, sticky footer, and more.', 'aegis-ads' ), 'placements' ],
 				[ d.adsTxt.settings.enabled === '1', __( 'Publish ads.txt', 'aegis-ads' ), __( 'Networks pay only for inventory listed in your ads.txt.', 'aegis-ads' ), 'adstxt' ],
 				[ false, __( 'Add ad slots to your templates', 'aegis-ads' ), __( 'Insert the "Ads: Ad Slots" patterns in the Site Editor, or place Ad Slot blocks anywhere.', 'aegis-ads' ), '' ],
-				[ !! kit.id, __( 'Create a media kit', 'aegis-ads' ), __( 'An "Advertise with us" page for direct sales.', 'aegis-ads' ), 'mediakit' ],
+				[ !! kit.id, __( 'Create a Media Kit', 'aegis-ads' ), __( 'An "Advertise with us" page for direct sales.', 'aegis-ads' ), 'mediakit' ],
 			];
 
 			return `
 				${
 					d.ads.length
 						? ''
-						: `<section class="aegis-ui-card aegis-ui-card--wide"><div class="aegis-ui-card-head"><div><h3>${ icon( 'upload' ) } ${ esc( __( 'Start with ads', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Import sample ads, or bring a backup from another site.', 'aegis-ads' ) ) }</p></div></div><div class="aegis-ui-card-body">${ startChoices() }</div></section>`
+						: `<section class="aegis-ui-card aegis-ui-card--wide"><div class="aegis-ui-card-head"><div><h3>${ icon( 'upload' ) } ${ esc( __( 'Start with Ads', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Import sample ads, or bring a backup from another site.', 'aegis-ads' ) ) }</p></div></div><div class="aegis-ui-card-body">${ startChoices() }</div></section>`
 				}
 				${ ui.stats( [
 					{ label: __( 'Impressions', 'aegis-ads' ), value: num( t.impressions ), metaHtml: ui.trend( t.impressions, p.impressions ) },
 					{ label: __( 'Viewable', 'aegis-ads' ), value: num( t.viewable ), metaHtml: ui.trend( t.viewable, p.viewable ) },
 					{ label: __( 'Clicks', 'aegis-ads' ), value: num( t.clicks ), metaHtml: ui.trend( t.clicks, p.clicks ) },
-					{ label: __( 'Click-through rate', 'aegis-ads' ), value: pct( t.ctr ) },
+					{ label: __( 'Click-through Rate', 'aegis-ads' ), value: pct( t.ctr ) },
 				] ) }
 				<div class="aegis-ui-grid">
 					<section class="aegis-ui-card aegis-ui-card--wide">
-						<div class="aegis-ui-card-head"><div><h3>${ icon( 'chart-bar' ) } ${ esc( __( 'Last 30 days', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Impressions per day across all ads and networks.', 'aegis-ads' ) ) }</p></div><button type="button" class="button aegis-ui-btn" data-action="tab" data-tab="insights">${ esc( __( 'Open Insights', 'aegis-ads' ) ) }</button></div>
+						<div class="aegis-ui-card-head"><div><h3>${ icon( 'chart-bar' ) } ${ esc( __( 'Last 30 Days', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Impressions per day across all ads and networks.', 'aegis-ads' ) ) }</p></div><button type="button" class="button aegis-ui-btn" data-action="tab" data-tab="insights">${ esc( __( 'Open Insights', 'aegis-ads' ) ) }</button></div>
 						<div class="aegis-ui-card-body">${ chart( d.overview.daily ) }</div>
 					</section>
 					<section class="aegis-ui-card">
-						<div class="aegis-ui-card-head"><div><h3>${ icon( 'yes-alt' ) } ${ esc( __( 'Get started', 'aegis-ads' ) ) }</h3></div></div>
+						<div class="aegis-ui-card-head"><div><h3>${ icon( 'yes-alt' ) } ${ esc( __( 'Get Started', 'aegis-ads' ) ) }</h3></div></div>
 						<div class="aegis-ui-card-body"><ol class="aegis-ui-steps">${ steps
 							.map(
 								( [ done, title, help, target ], i ) =>
@@ -1042,7 +1042,7 @@
 							.join( '' ) }</ol></div>
 					</section>
 					<section class="aegis-ui-card">
-						<div class="aegis-ui-card-head"><div><h3>${ icon( 'star-filled' ) } ${ esc( __( 'Top ads', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'By impressions, last 30 days.', 'aegis-ads' ) ) }</p></div></div>
+						<div class="aegis-ui-card-head"><div><h3>${ icon( 'star-filled' ) } ${ esc( __( 'Top Ads', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'By impressions, last 30 days.', 'aegis-ads' ) ) }</p></div></div>
 						<div class="aegis-ui-card-body">${
 							top.length && top[ 0 ].stats.impressions
 								? `<ul class="aegis-ui-list">${ top
@@ -1052,7 +1052,7 @@
 						}</div>
 					</section>
 					<section class="aegis-ui-card">
-						<div class="aegis-ui-card-head"><div><h3>${ icon( 'layout' ) } ${ esc( __( 'Live placements', 'aegis-ads' ) ) }</h3></div><button type="button" class="button-link" data-action="tab" data-tab="placements">${ esc( __( 'Manage', 'aegis-ads' ) ) }</button></div>
+						<div class="aegis-ui-card-head"><div><h3>${ icon( 'layout' ) } ${ esc( __( 'Live Placements', 'aegis-ads' ) ) }</h3></div><button type="button" class="button-link" data-action="tab" data-tab="placements">${ esc( __( 'Manage', 'aegis-ads' ) ) }</button></div>
 						<div class="aegis-ui-card-body">${
 							placementsOn.length
 								? `<ul class="aegis-ui-list">${ placementsOn.map( ( pl ) => `<li><span>${ esc( pl.name ) }</span><em>${ esc( refLabel( pl.ad ) ) }</em></li>` ).join( '' ) }</ul>`
@@ -1068,11 +1068,11 @@
 						}</div>
 					</section>
 					<section class="aegis-ui-card">
-						<div class="aegis-ui-card-head"><div><h3>${ icon( 'media-document' ) } ${ esc( __( 'Media kit', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'An "Advertise with us" page. Add the Ad Packages block where the rate card should list packages for sale.', 'aegis-ads' ) ) }</p></div></div>
+						<div class="aegis-ui-card-head"><div><h3>${ icon( 'media-document' ) } ${ esc( __( 'Media Kit', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'An "Advertise with us" page. Add the Ad Packages block where the rate card should list packages for sale.', 'aegis-ads' ) ) }</p></div></div>
 						<div class="aegis-ui-card-body">${
 							kit.id
 								? `<p>${ kit.status === 'publish' ? `<span class="aegis-ui-pill aegis-ui-pill--ok">${ esc( __( 'Published', 'aegis-ads' ) ) }</span>` : `<span class="aegis-ui-pill aegis-ui-pill--warn">${ esc( __( 'Draft', 'aegis-ads' ) ) }</span> ${ esc( __( 'Review the page, then publish it.', 'aegis-ads' ) ) }` }</p>
-									<p class="aegis-ui-inline"><a class="button aegis-ui-btn" href="${ esc( kit.edit_url ) }">${ icon( 'edit' ) } ${ esc( kit.status === 'publish' ? __( 'Edit Page', 'aegis-ads' ) : __( 'Review draft page', 'aegis-ads' ) ) }</a>${ kit.status === 'publish' ? ` <a class="button aegis-ui-btn" href="${ esc( kit.view_url ) }" target="_blank" rel="noopener">${ icon( 'external' ) } ${ esc( __( 'View', 'aegis-ads' ) ) }</a>` : '' }</p>`
+									<p class="aegis-ui-inline"><a class="button aegis-ui-btn" href="${ esc( kit.edit_url ) }">${ icon( 'edit' ) } ${ esc( kit.status === 'publish' ? __( 'Edit Page', 'aegis-ads' ) : __( 'Review Draft Page', 'aegis-ads' ) ) }</a>${ kit.status === 'publish' ? ` <a class="button aegis-ui-btn" href="${ esc( kit.view_url ) }" target="_blank" rel="noopener">${ icon( 'external' ) } ${ esc( __( 'View', 'aegis-ads' ) ) }</a>` : '' }</p>`
 								: `<button type="button" class="button button-primary aegis-ui-btn" data-action="media-kit">${ icon( 'plus-alt2' ) } ${ esc( __( 'Create Media Kit Page', 'aegis-ads' ) ) }</button>`
 						}</div>
 					</section>
@@ -1091,7 +1091,7 @@
 
 			if ( ! all.length ) {
 				if ( ! state.data.ads.length ) {
-					return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'megaphone' ) }</div><h2>${ esc( __( 'Create your first ad', 'aegis-ads' ) ) }</h2><p>${ esc(
+					return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'megaphone' ) }</div><h2>${ esc( __( 'Create Your First Ad', 'aegis-ads' ) ) }</h2><p>${ esc(
 						__( 'Import sample ads, import a backup, or pick an ad type in the panel on the right.', 'aegis-ads' )
 					) }</p>${ startChoices() }</div>`;
 				}
@@ -1123,11 +1123,11 @@
 					{ label: __( 'Ads', 'aegis-ads' ), value: num( all.length ) },
 					{ label: __( 'Active', 'aegis-ads' ), value: num( active ) },
 					{ label: __( 'Impressions', 'aegis-ads' ), value: num( impressions ) },
-					{ label: __( 'Click-through rate', 'aegis-ads' ), value: pct( impressions ? ( clicks / impressions ) * 100 : 0, 1 ) },
+					{ label: __( 'Click-through Rate', 'aegis-ads' ), value: pct( impressions ? ( clicks / impressions ) * 100 : 0, 1 ) },
 				] ) }
 				<div class="aegis-ui-filters">
 					${ filters.map( ( [ key, label ] ) => `<button type="button" class="aegis-ui-filter${ state.adFilter === key ? ' is-active' : '' }" data-action="ad-filter" data-filter="${ esc( key ) }">${ esc( label ) }</button>` ).join( '' ) }
-					<input type="search" class="aegis-ui-input" data-action="search" value="${ esc( state.query ) }" placeholder="${ esc( __( 'Search ads', 'aegis-ads' ) ) }" aria-label="${ esc( __( 'Search ads', 'aegis-ads' ) ) }">
+					<input type="search" class="aegis-ui-input" data-action="search" value="${ esc( state.query ) }" placeholder="${ esc( __( 'Search Ads', 'aegis-ads' ) ) }" aria-label="${ esc( __( 'Search Ads', 'aegis-ads' ) ) }">
 				</div>
 				<div class="aegis-ui-card aad-group-box"><ul class="aad-rows">${ list.length ? list.map( adRow ).join( '' ) : `<li class="aad-empty-row">${ esc( __( 'No ads match.', 'aegis-ads' ) ) }</li>` }</ul></div>`;
 		}
@@ -1147,7 +1147,7 @@
 				<span class="aegis-ui-pill ${ a.status === 'publish' ? 'aegis-ui-pill--ok' : 'aegis-ui-pill--warn' }">${ esc( a.status === 'publish' ? __( 'Active', 'aegis-ads' ) : __( 'Paused', 'aegis-ads' ) ) }</span>
 				${ state.dirty.ads.has( a.id ) ? `<span class="aegis-ui-pill aegis-ui-pill--info">${ esc( __( 'Edited', 'aegis-ads' ) ) }</span>` : '' }
 				<span class="aad-row-actions">
-					${ a.type === 'block' ? `<a class="aegis-ui-icon-btn" href="${ esc( a.edit_url ) }" title="${ esc( __( 'Edit in editor', 'aegis-ads' ) ) }">${ icon( 'edit' ) }</a>` : '' }
+					${ a.type === 'block' ? `<a class="aegis-ui-icon-btn" href="${ esc( a.edit_url ) }" title="${ esc( __( 'Edit in Editor', 'aegis-ads' ) ) }">${ icon( 'edit' ) }</a>` : '' }
 					<button type="button" class="aegis-ui-icon-btn" data-action="duplicate-ad" data-id="${ a.id }" title="${ esc( __( 'Duplicate', 'aegis-ads' ) ) }">${ icon( 'admin-page' ) }</button>
 					<button type="button" class="aegis-ui-icon-btn" data-action="delete-ad" data-id="${ a.id }" title="${ esc( __( 'Move to Trash', 'aegis-ads' ) ) }">${ icon( 'trash' ) }</button>
 				</span>
@@ -1162,28 +1162,28 @@
 			let body = '';
 
 			if ( a.type === 'image' ) {
-				body += `<div class="aegis-ui-field"><span>${ esc( __( 'Image', 'aegis-ads' ) ) }</span><div class="aad-image-pick">${ a.image_url ? `<img src="${ esc( a.thumb || a.image_url ) }" alt="">` : '' }<span class="aegis-ui-inline"><button type="button" class="button aegis-ui-btn" data-action="pick-image">${ icon( 'format-image' ) } ${ esc( a.image_url ? __( 'Replace Image', 'aegis-ads' ) : __( 'Choose image', 'aegis-ads' ) ) }</button></span></div></div>`;
-				body += field( __( 'Alt text', 'aegis-ads' ), input( 'alt', a.alt ), __( 'Describe the ad for screen readers, e.g. "Spring sale: 20% off at Example Store".', 'aegis-ads' ) );
+				body += `<div class="aegis-ui-field"><span>${ esc( __( 'Image', 'aegis-ads' ) ) }</span><div class="aad-image-pick">${ a.image_url ? `<img src="${ esc( a.thumb || a.image_url ) }" alt="">` : '' }<span class="aegis-ui-inline"><button type="button" class="button aegis-ui-btn" data-action="pick-image">${ icon( 'format-image' ) } ${ esc( a.image_url ? __( 'Replace Image', 'aegis-ads' ) : __( 'Choose Image', 'aegis-ads' ) ) }</button></span></div></div>`;
+				body += field( __( 'Alt Text', 'aegis-ads' ), input( 'alt', a.alt ), __( 'Describe the ad for screen readers, e.g. "Spring sale: 20% off at Example Store".', 'aegis-ads' ) );
 			}
 
 			if ( a.type === 'text' ) {
 				body += field( __( 'Headline', 'aegis-ads' ), input( 'headline', a.headline ) );
 				body += field( __( 'Text', 'aegis-ads' ), textarea( 'body', a.body, 'rows="3"' ) );
-				body += field( __( 'Button text', 'aegis-ads' ), input( 'cta', a.cta, `placeholder="${ esc( __( 'Learn more', 'aegis-ads' ) ) }"` ) );
+				body += field( __( 'Button Text', 'aegis-ads' ), input( 'cta', a.cta, `placeholder="${ esc( __( 'Learn more', 'aegis-ads' ) ) }"` ) );
 			}
 
 			if ( a.type === 'image' || a.type === 'text' ) {
 				body += field( __( 'Link', 'aegis-ads' ), input( 'url', a.url, 'type="url" placeholder="https://"' ), __( 'Amazon links get your Associates tag when the Affiliate network is on.', 'aegis-ads' ) );
-				body += check( 'new_tab', a.new_tab, __( 'Open in a new tab', 'aegis-ads' ) );
+				body += check( 'new_tab', a.new_tab, __( 'Open in a New Tab', 'aegis-ads' ) );
 				body += check( 'sponsored', a.sponsored, __( 'Mark the link as sponsored (rel="sponsored")', 'aegis-ads' ) );
-				body += check( 'nofollow', a.nofollow, __( 'Add nofollow (rel="nofollow")', 'aegis-ads' ) );
-				body += check( 'cloak', a.cloak, __( 'Hide the destination', 'aegis-ads' ) );
+				body += check( 'nofollow', a.nofollow, __( 'Add Nofollow (Rel="nofollow")', 'aegis-ads' ) );
+				body += check( 'cloak', a.cloak, __( 'Hide the Destination', 'aegis-ads' ) );
 				body += `<p class="aegis-ui-muted">${ esc( __( 'A hidden destination links to this site, which then sends the visitor on. The click is counted here.', 'aegis-ads' ) ) }</p>`;
 				body += '<div style="height:12px"></div>';
 			}
 
 			if ( a.type === 'html' ) {
-				body += field( __( 'Ad code', 'aegis-ads' ), textarea( 'html', a.html, 'class="aegis-ui-input aad-code" spellcheck="false"' ), __( 'HTML and scripts from an ad server, affiliate program, or sponsor. It runs as is on your site.', 'aegis-ads' ) );
+				body += field( __( 'Ad Code', 'aegis-ads' ), textarea( 'html', a.html, 'class="aegis-ui-input aad-code" spellcheck="false"' ), __( 'HTML and scripts from an ad server, affiliate program, or sponsor. It runs as is on your site.', 'aegis-ads' ) );
 			}
 
 			if ( a.type === 'php' ) {
@@ -1194,14 +1194,14 @@
 
 			if ( a.type === 'block' ) {
 				body += `<div class="aad-preview" data-preview="${ a.id }"><span class="spinner is-active" style="float:none"></span></div>`;
-				body += `<p><a class="button button-primary aegis-ui-btn" href="${ esc( a.edit_url ) }">${ icon( 'edit' ) } ${ esc( __( 'Design in the block editor', 'aegis-ads' ) ) }</a></p>`;
+				body += `<p><a class="button button-primary aegis-ui-btn" href="${ esc( a.edit_url ) }">${ icon( 'edit' ) } ${ esc( __( 'Design in the Block Editor', 'aegis-ads' ) ) }</a></p>`;
 				body += `<p class="aegis-ui-muted">${ esc( __( 'Use any blocks, or start from the "Ads: Block Ads" patterns. Links inside the ad count as clicks.', 'aegis-ads' ) ) }</p><div style="height:12px"></div>`;
 			}
 
 			if ( a.type === 'network' ) {
 				body += field(
 					__( 'Network', 'aegis-ads' ),
-					selectBox( 'network', a.network, [ { value: '', label: __( '— Choose a network —', 'aegis-ads' ) }, ...unitNetworks.map( ( n ) => ( { value: n.key, label: n.label + ( n.active ? '' : ' — ' + __( 'off', 'aegis-ads' ) ) } ) ) ], 'data-rerender="1"' )
+					selectBox( 'network', a.network, [ { value: '', label: __( '— Choose a Network —', 'aegis-ads' ) }, ...unitNetworks.map( ( n ) => ( { value: n.key, label: n.label + ( n.active ? '' : ' — ' + __( 'off', 'aegis-ads' ) ) } ) ) ], 'data-rerender="1"' )
 				);
 
 				if ( net && ! net.active ) {
@@ -1220,34 +1220,34 @@
 				}
 
 				if ( a.network === 'gam' ) {
-					body += field( __( 'Key values', 'aegis-ads' ), textarea( 'gam_keys', a.gam_keys, 'class="aegis-ui-input aad-code" rows="3" spellcheck="false"' ), __( 'One key=value per line, sent to this Google Ad Manager slot besides the refresh key.', 'aegis-ads' ) );
+					body += field( __( 'Key Values', 'aegis-ads' ), textarea( 'gam_keys', a.gam_keys, 'class="aegis-ui-input aad-code" rows="3" spellcheck="false"' ), __( 'One key=value per line, sent to this Google Ad Manager slot besides the refresh key.', 'aegis-ads' ) );
 				}
 			}
 
 			body += field( __( 'Size', 'aegis-ads' ), selectBox( 'size', a.size, config.sizes ), a.type === 'network' ? __( 'Reserves space before the network fills the slot.', 'aegis-ads' ) : '' );
 
 			body += `<details class="aad-fieldset">
-				<summary>${ esc( __( 'Custom code', 'aegis-ads' ) ) }</summary>
+				<summary>${ esc( __( 'Custom Code', 'aegis-ads' ) ) }</summary>
 				${ field( __( 'CSS', 'aegis-ads' ), textarea( 'css', a.css, 'class="aegis-ui-input aad-code" rows="4" spellcheck="false"' ), __( 'Printed with this ad. Use .aegis-ad to target it.', 'aegis-ads' ) ) }
 				${ config.unfiltered
 					? field( __( 'JavaScript', 'aegis-ads' ), textarea( 'js', a.js, 'class="aegis-ui-input aad-code" rows="4" spellcheck="false"' ), __( 'Runs with this ad. Only someone who can publish unfiltered HTML can change it.', 'aegis-ads' ) )
 					: `<p class="aegis-ui-muted">${ esc( __( 'JavaScript on an ad can be saved by a user who can publish unfiltered HTML.', 'aegis-ads' ) ) }</p>` }
 			</details>`;
 
-			const advertisers = [ { value: '0', label: __( 'None (house ad)', 'aegis-ads' ) }, ...state.data.advertisers.map( ( x ) => ( { value: x.id, label: x.name } ) ) ];
-			const campaignOptions = [ { value: '0', label: __( 'No campaign', 'aegis-ads' ) }, ...campaigns.map( ( c ) => ( { value: c.id, label: c.name } ) ) ];
+			const advertisers = [ { value: '0', label: __( 'None (House Ad)', 'aegis-ads' ) }, ...state.data.advertisers.map( ( x ) => ( { value: x.id, label: x.name } ) ) ];
+			const campaignOptions = [ { value: '0', label: __( 'No Campaign', 'aegis-ads' ) }, ...campaigns.map( ( c ) => ( { value: c.id, label: c.name } ) ) ];
 
 			const delivery = `
 				<details class="aad-fieldset${ config.pro ? '' : ' is-locked' }"${ a.start || a.end || Number( a.cap_session ) || Number( a.cap_day ) || a.countries ? ' open' : '' }>
-					<summary>${ esc( __( 'Schedule & delivery', 'aegis-ads' ) ) }${ proBadge() }</summary>
+					<summary>${ esc( __( 'Schedule & Delivery', 'aegis-ads' ) ) }${ proBadge() }</summary>
 					${ proLock( __( 'Schedules, places, visitor rules, frequency caps, and delivery limits come with Aegis Pro.', 'aegis-ads' ) ) }
 					<div class="aad-field-row">
 						${ field( __( 'Start', 'aegis-ads' ), input( 'start', a.start, 'type="datetime-local"' ) ) }
 						${ field( __( 'End', 'aegis-ads' ), input( 'end', a.end, 'type="datetime-local"' ) ) }
 					</div>
 					<div class="aad-field-row">
-						${ field( __( 'Max per visit', 'aegis-ads' ), input( 'cap_session', a.cap_session || '', 'type="number" min="0" placeholder="∞"' ) ) }
-						${ field( __( 'Max per day', 'aegis-ads' ), input( 'cap_day', a.cap_day || '', 'type="number" min="0" placeholder="∞"' ) ) }
+						${ field( __( 'Max per Visit', 'aegis-ads' ), input( 'cap_session', a.cap_session || '', 'type="number" min="0" placeholder="∞"' ) ) }
+						${ field( __( 'Max per Day', 'aegis-ads' ), input( 'cap_day', a.cap_day || '', 'type="number" min="0" placeholder="∞"' ) ) }
 					</div>
 					${ field(
 						__( 'Countries', 'aegis-ads' ),
@@ -1278,35 +1278,35 @@
 						${ field( __( 'Longitude', 'aegis-ads' ), input( 'radius_lng', a.radius_lng, 'placeholder="-97.74"' ) ) }
 					</div>
 					${ field(
-						__( 'Browser language', 'aegis-ads' ),
+						__( 'Browser Language', 'aegis-ads' ),
 						`<div class="aad-field-row">${ selectBox( 'language_mode', a.language_mode, [
 							{ value: 'include', label: __( 'Only', 'aegis-ads' ) },
 							{ value: 'exclude', label: __( 'Not', 'aegis-ads' ) },
 						] ) }${ input( 'languages', a.languages, 'placeholder="en, es"' ) }</div>`
 					) }
 					${ field(
-						__( 'User agent contains', 'aegis-ads' ),
+						__( 'User Agent Contains', 'aegis-ads' ),
 						`<div class="aad-field-row">${ selectBox( 'user_agent_mode', a.user_agent_mode, [
-							{ value: 'include', label: __( 'Must contain', 'aegis-ads' ) },
-							{ value: 'exclude', label: __( 'Must not contain', 'aegis-ads' ) },
+							{ value: 'include', label: __( 'Must Contain', 'aegis-ads' ) },
+							{ value: 'exclude', label: __( 'Must Not Contain', 'aegis-ads' ) },
 						] ) }${ input( 'user_agent', a.user_agent, 'placeholder="Mobile"' ) }</div>`
 					) }
 					${ field( __( 'Visitor', 'aegis-ads' ), selectBox( 'visitor', a.visitor, [
 						{ value: '', label: __( 'Anyone', 'aegis-ads' ) },
-						{ value: 'new', label: __( 'First visit', 'aegis-ads' ) },
+						{ value: 'new', label: __( 'First Visit', 'aegis-ads' ) },
 						{ value: 'returning', label: __( 'Has been here before', 'aegis-ads' ) },
 					] ) ) }
 					<div class="aad-field-row">
-						${ field( __( 'Page views at least', 'aegis-ads' ), input( 'pageviews_min', a.pageviews_min || '', 'type="number" min="0"' ) ) }
-						${ field( __( 'Page views at most', 'aegis-ads' ), input( 'pageviews_max', a.pageviews_max || '', 'type="number" min="0"' ) ) }
+						${ field( __( 'Page Views at Least', 'aegis-ads' ), input( 'pageviews_min', a.pageviews_min || '', 'type="number" min="0"' ) ) }
+						${ field( __( 'Page Views at Most', 'aegis-ads' ), input( 'pageviews_max', a.pageviews_max || '', 'type="number" min="0"' ) ) }
 					</div>
 					<div class="aad-field-row">
-						${ field( __( 'Stop after this many views', 'aegis-ads' ), input( 'seen_max', a.seen_max || '', 'type="number" min="0"' ), __( 'In this browser, across visits.', 'aegis-ads' ) ) }
-						${ field( __( 'Stop after this many clicks', 'aegis-ads' ), input( 'clicked_max', a.clicked_max || '', 'type="number" min="0"' ) ) }
+						${ field( __( 'Stop After This Many Views', 'aegis-ads' ), input( 'seen_max', a.seen_max || '', 'type="number" min="0"' ), __( 'In this browser, across visits.', 'aegis-ads' ) ) }
+						${ field( __( 'Stop After This Many Clicks', 'aegis-ads' ), input( 'clicked_max', a.clicked_max || '', 'type="number" min="0"' ) ) }
 					</div>
 					<div class="aad-field-row">
-						${ field( __( 'Impression limit', 'aegis-ads' ), input( 'limit_impressions', a.limit_impressions || '', 'type="number" min="0"' ), __( 'Stops the ad after this many impressions in Insights.', 'aegis-ads' ) ) }
-						${ field( __( 'Click limit', 'aegis-ads' ), input( 'limit_clicks', a.limit_clicks || '', 'type="number" min="0"' ) ) }
+						${ field( __( 'Impression Limit', 'aegis-ads' ), input( 'limit_impressions', a.limit_impressions || '', 'type="number" min="0"' ), __( 'Stops the ad after this many impressions in Insights.', 'aegis-ads' ) ) }
+						${ field( __( 'Click Limit', 'aegis-ads' ), input( 'limit_clicks', a.limit_clicks || '', 'type="number" min="0"' ) ) }
 					</div>
 					${ field( __( 'Pacing', 'aegis-ads' ), check( 'pace', a.pace, __( 'Spread the impression limit from the start date to the end date', 'aegis-ads' ) ) ) }
 				</details>`;
@@ -1329,12 +1329,12 @@
 					__( 'Shown when this ad is paused, expired, outside its campaign, blocked by country, over a frequency cap, or already on the page. A held-back fallback uses its own fallback.', 'aegis-ads' )
 				) }
 				${ field(
-					__( 'Once per page', 'aegis-ads' ),
-					check( 'once', a.once, __( 'Only the first spot', 'aegis-ads' ) ),
+					__( 'Once per Page', 'aegis-ads' ),
+					check( 'once', a.once, __( 'Only the First Spot', 'aegis-ads' ) ),
 					__( 'The first placement, cell, or slide on a page shows it. Any later spot on that page shows the fallback, or nothing.', 'aegis-ads' )
 				) }
 				${ field( __( 'Notes', 'aegis-ads' ), textarea( 'notes', a.notes, 'rows="2"' ), __( 'Only visible to you.', 'aegis-ads' ) ) }
-				<div class="aegis-ui-field"><span>${ esc( __( 'Place it anywhere', 'aegis-ads' ) ) }</span><span class="aad-code-line"><code>[aegis_ad id="${ a.id }"]</code><button type="button" class="aegis-ui-icon-btn" data-action="copy" data-text='[aegis_ad id="${ a.id }"]' title="${ esc( __( 'Copy', 'aegis-ads' ) ) }">${ icon( 'clipboard' ) }</button></span><small>${ esc( __( 'Or use an Ad Slot block, a placement, aegis_ads_ad() in a theme file or Aegis Code Snippet, or an Aegis Hook.', 'aegis-ads' ) ) }</small></div>
+				<div class="aegis-ui-field"><span>${ esc( __( 'Place It Anywhere', 'aegis-ads' ) ) }</span><span class="aad-code-line"><code>[aegis_ad id="${ a.id }"]</code><button type="button" class="aegis-ui-icon-btn" data-action="copy" data-text='[aegis_ad id="${ a.id }"]' title="${ esc( __( 'Copy', 'aegis-ads' ) ) }">${ icon( 'clipboard' ) }</button></span><small>${ esc( __( 'Or use an Ad Slot block, a placement, aegis_ads_ad() in a theme file or Aegis Code Snippet, or an Aegis Hook.', 'aegis-ads' ) ) }</small></div>
 				<div class="aegis-ui-item-actions">
 					<button type="button" class="button aegis-ui-btn" data-action="duplicate-ad" data-id="${ a.id }">${ icon( 'admin-page' ) } ${ esc( __( 'Duplicate', 'aegis-ads' ) ) }</button>
 					<button type="button" class="button aegis-ui-btn aegis-ui-btn--danger" data-action="delete-ad" data-id="${ a.id }">${ icon( 'trash' ) } ${ esc( __( 'Move to Trash', 'aegis-ads' ) ) }</button>
@@ -1416,8 +1416,8 @@
 					return hookLabel( p.hook );
 				case 'content': {
 					const map = {
-						before: __( 'Before the article', 'aegis-ads' ),
-						after: __( 'After the article', 'aegis-ads' ),
+						before: __( 'Before the Article', 'aegis-ads' ),
+						after: __( 'After the Article', 'aegis-ads' ),
 						/* translators: %d: paragraph number */
 						after_paragraph: sprintf( __( 'After paragraph %d', 'aegis-ads' ), p.paragraph ),
 						/* translators: 1: paragraphs, 2: maximum */
@@ -1436,7 +1436,7 @@
 						: sprintf( __( 'After every %1$d excerpts, up to %2$d times', 'aegis-ads' ), p.every, p.max );
 				case 'selector': {
 					const where = { before: __( 'Before', 'aegis-ads' ), after: __( 'After', 'aegis-ads' ), prepend: __( 'Inside, at the start of', 'aegis-ads' ), append: __( 'Inside, at the end of', 'aegis-ads' ) };
-					return p.selector ? `${ where[ p.position ] || where.after } ${ p.selector }` : __( 'No selector yet', 'aegis-ads' );
+					return p.selector ? `${ where[ p.position ] || where.after } ${ p.selector }` : __( 'No Selector Yet', 'aegis-ads' );
 				}
 				case 'archive':
 					/* translators: 1: posts, 2: maximum */
@@ -1448,18 +1448,18 @@
 					return hookLabel( p.hook );
 				case 'parallax':
 					return p.position === 'before'
-						? __( 'Before the article', 'aegis-ads' )
+						? __( 'Before the Article', 'aegis-ads' )
 						: p.position === 'after'
-							? __( 'After the article', 'aegis-ads' )
+							? __( 'After the Article', 'aegis-ads' )
 							: p.position === 'middle'
 								? __( 'In the middle of the article', 'aegis-ads' )
 								: sprintf( __( 'After paragraph %d', 'aegis-ads' ), p.paragraph );
 				case 'skin':
-					return __( 'Page wallpaper on wide screens', 'aegis-ads' );
+					return __( 'Page Wallpaper on Wide Screens', 'aegis-ads' );
 				case 'popup':
 				case 'slidein':
 					/* translators: %d: seconds */
-					return config.pro && p.trigger === 'scroll' ? sprintf( __( 'After %d%% scroll', 'aegis-ads' ), p.scroll ) : config.pro && p.trigger === 'exit' ? __( 'When leaving the page', 'aegis-ads' ) : sprintf( __( 'After %d seconds', 'aegis-ads' ), p.delay );
+					return config.pro && p.trigger === 'scroll' ? sprintf( __( 'After %d%% scroll', 'aegis-ads' ), p.scroll ) : config.pro && p.trigger === 'exit' ? __( 'When Leaving the Page', 'aegis-ads' ) : sprintf( __( 'After %d seconds', 'aegis-ads' ), p.delay );
 				default:
 					return placementType( p.type ).description;
 			}
@@ -1467,7 +1467,7 @@
 
 		function placementsView() {
 			const groups = [
-				[ 'page', __( 'On the page', 'aegis-ads' ) ],
+				[ 'page', __( 'On the Page', 'aegis-ads' ) ],
 				[ 'overlay', __( 'Overlays', 'aegis-ads' ) ],
 				[ 'other', __( 'Feeds', 'aegis-ads' ) ],
 			];
@@ -1500,8 +1500,8 @@
 					<span class="aad-thumb">${ icon( type.icon ) }</span>
 					<span class="aad-row-text"><strong>${ esc( p.name || type.label ) }</strong><small>${ esc( describePlacement( p ) ) }</small></span>
 				</button>
-				<span class="aad-row-meta">${ p.ad ? esc( refLabel( p.ad ) ) : `<em>${ esc( __( 'No ad chosen', 'aegis-ads' ) ) }</em>` }</span>
-				<span class="aegis-ui-pill ${ live ? 'aegis-ui-pill--ok' : '' }">${ esc( live ? __( 'Live', 'aegis-ads' ) : p.enabled === '1' ? __( 'Needs an ad', 'aegis-ads' ) : __( 'Off', 'aegis-ads' ) ) }</span>
+				<span class="aad-row-meta">${ p.ad ? esc( refLabel( p.ad ) ) : `<em>${ esc( __( 'No Ad Chosen', 'aegis-ads' ) ) }</em>` }</span>
+				<span class="aegis-ui-pill ${ live ? 'aegis-ui-pill--ok' : '' }">${ esc( live ? __( 'Live', 'aegis-ads' ) : p.enabled === '1' ? __( 'Needs an Ad', 'aegis-ads' ) : __( 'Off', 'aegis-ads' ) ) }</span>
 			</li>`;
 		}
 
@@ -1520,41 +1520,41 @@
 							'position',
 							p.position,
 							[
-								[ 'after_paragraph', __( 'After a paragraph', 'aegis-ads' ) ],
-								[ 'every', __( 'Every few paragraphs', 'aegis-ads' ) ],
-								[ 'middle', __( 'In the middle', 'aegis-ads' ) ],
-								[ 'before_heading', __( 'Before a heading', 'aegis-ads' ) ],
-								[ 'after_image', __( 'After an image', 'aegis-ads' ) ],
-								[ 'before', __( 'Before the content', 'aegis-ads' ) ],
-								[ 'after', __( 'After the content', 'aegis-ads' ) ],
+								[ 'after_paragraph', __( 'After a Paragraph', 'aegis-ads' ) ],
+								[ 'every', __( 'Every Few Paragraphs', 'aegis-ads' ) ],
+								[ 'middle', __( 'In the Middle', 'aegis-ads' ) ],
+								[ 'before_heading', __( 'Before a Heading', 'aegis-ads' ) ],
+								[ 'after_image', __( 'After an Image', 'aegis-ads' ) ],
+								[ 'before', __( 'Before the Content', 'aegis-ads' ) ],
+								[ 'after', __( 'After the Content', 'aegis-ads' ) ],
 							].map( ( [ value, label ] ) => ( { value, label } ) ),
 							'data-rerender="1"'
 						)
 					);
 
 					if ( [ 'after_paragraph', 'before_heading', 'after_image' ].includes( p.position ) ) {
-						where += field( p.position === 'after_paragraph' ? __( 'Paragraph number', 'aegis-ads' ) : p.position === 'before_heading' ? __( 'Heading number', 'aegis-ads' ) : __( 'Image number', 'aegis-ads' ), input( 'paragraph', p.paragraph, 'type="number" min="1"' ) );
+						where += field( p.position === 'after_paragraph' ? __( 'Paragraph Number', 'aegis-ads' ) : p.position === 'before_heading' ? __( 'Heading Number', 'aegis-ads' ) : __( 'Image Number', 'aegis-ads' ), input( 'paragraph', p.paragraph, 'type="number" min="1"' ) );
 					}
 
 					if ( p.position === 'after_paragraph' ) {
-						where += field( __( 'Random paragraph', 'aegis-ads' ), check( 'random', p.random, __( 'Pick a different paragraph each time', 'aegis-ads' ) ), __( 'The paragraph number is ignored.', 'aegis-ads' ) );
+						where += field( __( 'Random Paragraph', 'aegis-ads' ), check( 'random', p.random, __( 'Pick a different paragraph each time', 'aegis-ads' ) ), __( 'The paragraph number is ignored.', 'aegis-ads' ) );
 					}
 
 					if ( p.position === 'every' ) {
-						where += `<div class="aad-field-row">${ field( __( 'Every', 'aegis-ads' ), input( 'every', p.every, 'type="number" min="1"' ) ) }${ field( __( 'At most', 'aegis-ads' ), input( 'max', p.max, 'type="number" min="1"' ) ) }</div>`;
+						where += `<div class="aad-field-row">${ field( __( 'Every', 'aegis-ads' ), input( 'every', p.every, 'type="number" min="1"' ) ) }${ field( __( 'At Most', 'aegis-ads' ), input( 'max', p.max, 'type="number" min="1"' ) ) }</div>`;
 					}
 
 					if ( [ 'after_paragraph', 'every', 'middle' ].includes( p.position ) ) {
 						where += field(
-							__( 'Keep clear of', 'aegis-ads' ),
+							__( 'Keep Clear Of', 'aegis-ads' ),
 							selectBox(
 								'clearance',
 								p.clearance || 'off',
 								[
 									{ value: 'off', label: __( 'Nothing', 'aegis-ads' ) },
-									{ value: 'headings', label: __( 'Headings (not just before one)', 'aegis-ads' ) },
-									{ value: 'images', label: __( 'Images (not next to one)', 'aegis-ads' ) },
-									{ value: 'both', label: __( 'Headings and images', 'aegis-ads' ) },
+									{ value: 'headings', label: __( 'Headings (Not Just Before One)', 'aegis-ads' ) },
+									{ value: 'images', label: __( 'Images (Not Next to One)', 'aegis-ads' ) },
+									{ value: 'both', label: __( 'Headings and Images', 'aegis-ads' ) },
 								]
 							),
 							__( 'When the chosen paragraph is next to one, the ad moves to the nearest paragraph that is not.', 'aegis-ads' )
@@ -1563,11 +1563,11 @@
 
 					if ( ! [ 'before', 'after' ].includes( p.position ) ) {
 						where += field( __( 'Only in articles with at least', 'aegis-ads' ), input( 'min_paragraphs', p.min_paragraphs, 'type="number" min="0"' ), __( 'paragraphs. Short posts stay ad-free.', 'aegis-ads' ) );
-						where += field( __( 'And at least', 'aegis-ads' ), input( 'min_words', p.min_words || '', 'type="number" min="0"' ), __( 'words. Zero means any length.', 'aegis-ads' ) );
+						where += field( __( 'And at Least', 'aegis-ads' ), input( 'min_words', p.min_words || '', 'type="number" min="0"' ), __( 'words. Zero means any length.', 'aegis-ads' ) );
 					}
 					break;
 				case 'archive':
-					where += `<div class="aad-field-row">${ field( __( 'After every', 'aegis-ads' ), input( 'every', p.every, 'type="number" min="1"' ), __( 'posts', 'aegis-ads' ) ) }${ field( __( 'At most', 'aegis-ads' ), input( 'max', p.max, 'type="number" min="1"' ) ) }</div>`;
+					where += `<div class="aad-field-row">${ field( __( 'After Every', 'aegis-ads' ), input( 'every', p.every, 'type="number" min="1"' ), __( 'posts', 'aegis-ads' ) ) }${ field( __( 'At Most', 'aegis-ads' ), input( 'max', p.max, 'type="number" min="1"' ) ) }</div>`;
 					where += field(
 						__( 'Query Loops', 'aegis-ads' ),
 						selectBox( 'loops', p.loops, [
@@ -1584,16 +1584,16 @@
 							'trigger',
 							config.pro ? p.trigger : 'delay',
 							[
-								{ value: 'delay', label: __( 'After a delay', 'aegis-ads' ) },
-								{ value: 'scroll', label: __( 'After scrolling (Pro)', 'aegis-ads' ) },
-								{ value: 'exit', label: __( 'When leaving the page (Pro)', 'aegis-ads' ) },
+								{ value: 'delay', label: __( 'After a Delay', 'aegis-ads' ) },
+								{ value: 'scroll', label: __( 'After Scrolling (Pro)', 'aegis-ads' ) },
+								{ value: 'exit', label: __( 'When Leaving the Page (Pro)', 'aegis-ads' ) },
 							],
 							'data-rerender="1"' + ( config.pro ? '' : ' disabled' )
 						)
 					);
 					where += config.pro && p.trigger === 'scroll' ? field( __( 'Scrolled', 'aegis-ads' ), input( 'scroll', p.scroll, 'type="number" min="1" max="100"' ), __( 'Percent of the page.', 'aegis-ads' ) ) : '';
 					where += ! config.pro || p.trigger === 'delay' ? field( __( 'Delay', 'aegis-ads' ), input( 'delay', p.delay, 'type="number" min="0"' ), __( 'Seconds after the page loads.', 'aegis-ads' ) ) : '';
-					where += p.type === 'slidein' ? field( __( 'Corner', 'aegis-ads' ), segmented( 'corner', p.corner, [ [ 'left', __( 'Bottom left', 'aegis-ads' ) ], [ 'right', __( 'Bottom right', 'aegis-ads' ) ] ] ) ) : '';
+					where += p.type === 'slidein' ? field( __( 'Corner', 'aegis-ads' ), segmented( 'corner', p.corner, [ [ 'left', __( 'Bottom Left', 'aegis-ads' ) ], [ 'right', __( 'Bottom Right', 'aegis-ads' ) ] ] ) ) : '';
 				// Falls through: overlays share the frequency setting.
 				case 'sticky':
 					where += field(
@@ -1601,26 +1601,26 @@
 						selectBox( 'frequency', p.frequency, [
 							{ value: 'session', label: __( 'Once per visit after it is closed', 'aegis-ads' ) },
 							{ value: 'day', label: __( 'Once per day after it is closed', 'aegis-ads' ) },
-							{ value: 'always', label: __( 'On every page', 'aegis-ads' ) },
+							{ value: 'always', label: __( 'On Every Page', 'aegis-ads' ) },
 						] )
 					);
 					break;
 				case 'selector':
-					where += field( __( 'CSS selector', 'aegis-ads' ), input( 'selector', p.selector, 'placeholder=".entry-content h2" maxlength="200" autocomplete="off" spellcheck="false"' ), __( 'The element the ad goes next to, such as .entry-content h2 or #comments. Letters, numbers and . # > + ~ * , : [ ] = " \' ( ) only.', 'aegis-ads' ) );
+					where += field( __( 'CSS Selector', 'aegis-ads' ), input( 'selector', p.selector, 'placeholder=".entry-content h2" maxlength="200" autocomplete="off" spellcheck="false"' ), __( 'The element the ad goes next to, such as .entry-content h2 or #comments. Letters, numbers and . # > + ~ * , : [ ] = " \' ( ) only.', 'aegis-ads' ) );
 					where += field(
 						__( 'Position', 'aegis-ads' ),
 						selectBox(
 							'position',
 							[ 'before', 'after', 'prepend', 'append' ].includes( p.position ) ? p.position : 'after',
 							[
-								{ value: 'before', label: __( 'Before the element', 'aegis-ads' ) },
-								{ value: 'after', label: __( 'After the element', 'aegis-ads' ) },
+								{ value: 'before', label: __( 'Before the Element', 'aegis-ads' ) },
+								{ value: 'after', label: __( 'After the Element', 'aegis-ads' ) },
 								{ value: 'prepend', label: __( 'Inside, at the start', 'aegis-ads' ) },
 								{ value: 'append', label: __( 'Inside, at the end', 'aegis-ads' ) },
 							]
 						)
 					);
-					where += field( __( 'Which match', 'aegis-ads' ), input( 'occurrence', p.occurrence, 'type="number" min="1" max="50"' ), __( '1 is the first element that matches, 2 the second.', 'aegis-ads' ) );
+					where += field( __( 'Which Match', 'aegis-ads' ), input( 'occurrence', p.occurrence, 'type="number" min="1" max="50"' ), __( '1 is the first element that matches, 2 the second.', 'aegis-ads' ) );
 					break;
 				case 'excerpt':
 					where += field(
@@ -1629,12 +1629,12 @@
 							'position',
 							p.position === 'before' ? 'before' : 'after',
 							[
-								{ value: 'before', label: __( 'Before the excerpt', 'aegis-ads' ) },
-								{ value: 'after', label: __( 'After the excerpt', 'aegis-ads' ) },
+								{ value: 'before', label: __( 'Before the Excerpt', 'aegis-ads' ) },
+								{ value: 'after', label: __( 'After the Excerpt', 'aegis-ads' ) },
 							]
 						)
 					);
-					where += `<div class="aad-field-row">${ field( __( 'Every', 'aegis-ads' ), input( 'every', p.every, 'type="number" min="1"' ) ) }${ field( __( 'At most', 'aegis-ads' ), input( 'max', p.max, 'type="number" min="1"' ) ) }</div>`;
+					where += `<div class="aad-field-row">${ field( __( 'Every', 'aegis-ads' ), input( 'every', p.every, 'type="number" min="1"' ) ) }${ field( __( 'At Most', 'aegis-ads' ), input( 'max', p.max, 'type="number" min="1"' ) ) }</div>`;
 					break;
 				case 'rss':
 					where += field(
@@ -1643,18 +1643,18 @@
 							'position',
 							[ 'before', 'after', 'after_paragraph' ].includes( p.position ) ? p.position : 'after',
 							[
-								{ value: 'before', label: __( 'Before the item text', 'aegis-ads' ) },
-								{ value: 'after_paragraph', label: __( 'After a paragraph', 'aegis-ads' ) },
-								{ value: 'after', label: __( 'After the item text', 'aegis-ads' ) },
+								{ value: 'before', label: __( 'Before the Item Text', 'aegis-ads' ) },
+								{ value: 'after_paragraph', label: __( 'After a Paragraph', 'aegis-ads' ) },
+								{ value: 'after', label: __( 'After the Item Text', 'aegis-ads' ) },
 							],
 							'data-rerender="1"'
 						)
 					);
-					where += p.position === 'after_paragraph' ? field( __( 'Paragraph number', 'aegis-ads' ), input( 'paragraph', p.paragraph, 'type="number" min="1"' ) ) : '';
+					where += p.position === 'after_paragraph' ? field( __( 'Paragraph Number', 'aegis-ads' ), input( 'paragraph', p.paragraph, 'type="number" min="1"' ) ) : '';
 					break;
 				case 'slider':
 					where += field( __( 'Location', 'aegis-ads' ), selectBox( 'hook', p.hook, state.data.hooks.map( ( g ) => ( { group: g.label, options: g.options } ) ) ), __( 'Locations come from the Aegis theme and the Aegis plugin, the same ones Aegis Hooks uses.', 'aegis-ads' ) );
-					where += field( __( 'Each slide stays', 'aegis-ads' ), input( 'delay', p.delay, 'type="number" min="3" max="30"' ), __( 'Seconds. A group shows every ad as a slide. One ad stays on its own.', 'aegis-ads' ) );
+					where += field( __( 'Each Slide Stays', 'aegis-ads' ), input( 'delay', p.delay, 'type="number" min="3" max="30"' ), __( 'Seconds. A group shows every ad as a slide. One ad stays on its own.', 'aegis-ads' ) );
 					break;
 				case 'grid':
 					where += field( __( 'Location', 'aegis-ads' ), selectBox( 'hook', p.hook, state.data.hooks.map( ( g ) => ( { group: g.label, options: g.options } ) ) ), __( 'Locations come from the Aegis theme and the Aegis plugin, the same ones Aegis Hooks uses.', 'aegis-ads' ) );
@@ -1667,19 +1667,19 @@
 							'position',
 							[ 'after_paragraph', 'middle', 'before', 'after' ].includes( p.position ) ? p.position : 'after_paragraph',
 							[
-								{ value: 'after_paragraph', label: __( 'After a paragraph', 'aegis-ads' ) },
-								{ value: 'middle', label: __( 'In the middle', 'aegis-ads' ) },
-								{ value: 'before', label: __( 'Before the content', 'aegis-ads' ) },
-								{ value: 'after', label: __( 'After the content', 'aegis-ads' ) },
+								{ value: 'after_paragraph', label: __( 'After a Paragraph', 'aegis-ads' ) },
+								{ value: 'middle', label: __( 'In the Middle', 'aegis-ads' ) },
+								{ value: 'before', label: __( 'Before the Content', 'aegis-ads' ) },
+								{ value: 'after', label: __( 'After the Content', 'aegis-ads' ) },
 							],
 							'data-rerender="1"'
 						)
 					);
-					where += p.position === 'after_paragraph' ? field( __( 'Paragraph number', 'aegis-ads' ), input( 'paragraph', p.paragraph, 'type="number" min="1"' ) ) + field( __( 'Random paragraph', 'aegis-ads' ), check( 'random', p.random, __( 'Pick a different paragraph each time', 'aegis-ads' ) ) ) : '';
+					where += p.position === 'after_paragraph' ? field( __( 'Paragraph Number', 'aegis-ads' ), input( 'paragraph', p.paragraph, 'type="number" min="1"' ) ) + field( __( 'Random Paragraph', 'aegis-ads' ), check( 'random', p.random, __( 'Pick a different paragraph each time', 'aegis-ads' ) ) ) : '';
 					where += `<div class="aad-field-row">${ field( __( 'Height', 'aegis-ads' ), input( 'height', p.height || 420, 'type="number" min="160" max="800"' ), __( 'Pixels.', 'aegis-ads' ) ) }${ field( __( 'Movement', 'aegis-ads' ), input( 'speed', p.speed || 40, 'type="number" min="10" max="80"' ), __( '10 stays nearly still. 80 moves the most.', 'aegis-ads' ) ) }</div>`;
 					if ( ! [ 'before', 'after' ].includes( p.position ) ) {
 						where += field( __( 'Only in articles with at least', 'aegis-ads' ), input( 'min_paragraphs', p.min_paragraphs, 'type="number" min="0"' ), __( 'paragraphs. Short posts stay ad-free.', 'aegis-ads' ) );
-						where += field( __( 'And at least', 'aegis-ads' ), input( 'min_words', p.min_words || '', 'type="number" min="0"' ), __( 'words. Zero means any length.', 'aegis-ads' ) );
+						where += field( __( 'And at Least', 'aegis-ads' ), input( 'min_words', p.min_words || '', 'type="number" min="0"' ), __( 'words. Zero means any length.', 'aegis-ads' ) );
 					}
 					break;
 				case 'skin':
@@ -1688,7 +1688,7 @@
 						selectBox( 'frequency', p.frequency, [
 							{ value: 'session', label: __( 'Once per visit after it is closed', 'aegis-ads' ) },
 							{ value: 'day', label: __( 'Once per day after it is closed', 'aegis-ads' ) },
-							{ value: 'always', label: __( 'On every page', 'aegis-ads' ) },
+							{ value: 'always', label: __( 'On Every Page', 'aegis-ads' ) },
 						] ),
 						__( 'Image ads only. The wallpaper shows on screens at least 1280 pixels wide, in the space around the content column.', 'aegis-ads' )
 					);
@@ -1696,12 +1696,12 @@
 			}
 
 			const pageTypes = [
-				[ 'front', __( 'Front page', 'aegis-ads' ) ],
-				[ 'home', __( 'Blog page', 'aegis-ads' ) ],
-				[ 'singular', __( 'Single posts & pages', 'aegis-ads' ) ],
+				[ 'front', __( 'Front Page', 'aegis-ads' ) ],
+				[ 'home', __( 'Blog Page', 'aegis-ads' ) ],
+				[ 'singular', __( 'Single Posts & Pages', 'aegis-ads' ) ],
 				[ 'archive', __( 'Archives', 'aegis-ads' ) ],
-				[ 'search', __( 'Search results', 'aegis-ads' ) ],
-				[ '404', __( 'Not found', 'aegis-ads' ) ],
+				[ 'search', __( 'Search Results', 'aegis-ads' ) ],
+				[ '404', __( 'Not Found', 'aegis-ads' ) ],
 			].map( ( [ value, label ] ) => ( { value, label } ) );
 			const terms = state.data.terms.map( ( x ) => ( { value: x.id, label: x.name + ( x.taxonomy === 'post_tag' ? ' (#)' : '' ) } ) );
 			const termIds = ( s ) => String( s || '' ).split( ',' ).filter( Boolean );
@@ -1709,7 +1709,7 @@
 			return `
 				<div class="aegis-ui-item-head">${ icon( placementType( p.type ).icon ) }<strong>${ esc( placementType( p.type ).label ) }</strong>${ switchControl( `data-action="placement-toggle" data-id="${ esc( p.id ) }"`, p.enabled === '1', __( 'On', 'aegis-ads' ) ) }</div>
 				${ field( __( 'Name', 'aegis-ads' ), input( 'name', p.name ) ) }
-				${ field( __( 'Ad', 'aegis-ads' ), selectBox( 'ad', p.ad, adOptions( __( '— Choose an ad —', 'aegis-ads' ) ), 'data-rerender="1"' ), {
+				${ field( __( 'Ad', 'aegis-ads' ), selectBox( 'ad', p.ad, adOptions( __( '— Choose an Ad —', 'aegis-ads' ) ), 'data-rerender="1"' ), {
 					rss: __( 'Image, text, and block ads only.', 'aegis-ads' ),
 					slider: __( 'A group shows every ad as a slide. One ad stays on screen.', 'aegis-ads' ),
 					grid: __( 'A group shows every ad at once. One ad fills a single cell.', 'aegis-ads' ),
@@ -1726,21 +1726,21 @@
 						'label',
 						p.label,
 						[
-							{ value: 'default', label: __( 'Site default', 'aegis-ads' ) },
+							{ value: 'default', label: __( 'Site Default', 'aegis-ads' ) },
 							{ value: 'hide', label: __( 'Hide', 'aegis-ads' ) },
-							{ value: 'custom', label: __( 'Custom text', 'aegis-ads' ) },
+							{ value: 'custom', label: __( 'Custom Text', 'aegis-ads' ) },
 						],
 						'data-rerender="1"'
 					)
 				) }
-				${ p.type !== 'skin' && p.label === 'custom' ? field( __( 'Label text', 'aegis-ads' ), input( 'label_text', p.label_text ) ) : '' }
+				${ p.type !== 'skin' && p.label === 'custom' ? field( __( 'Label Text', 'aegis-ads' ), input( 'label_text', p.label_text ) ) : '' }
 				<details class="aad-fieldset"${ t.page_types.length || t.post_types.length || t.terms || t.exclude_terms || t.devices.length || t.users !== 'all' ? ' open' : '' }>
 					<summary>${ esc( __( 'Targeting', 'aegis-ads' ) ) }</summary>
 					<div class="aegis-ui-field"><span>${ esc( __( 'Pages', 'aegis-ads' ) ) }</span>${ checkList( 'targeting.page_types', t.page_types, pageTypes ) }<small>${ esc( __( 'None ticked: everywhere.', 'aegis-ads' ) ) }</small></div>
-					<div class="aegis-ui-field"><span>${ esc( __( 'Post types', 'aegis-ads' ) ) }</span>${ checkList( 'targeting.post_types', t.post_types, state.data.postTypes ) }<small>${ esc( __( 'On single pages. None ticked: all.', 'aegis-ads' ) ) }</small></div>
-					<div class="aegis-ui-field"><span>${ esc( __( 'Only in categories or tags', 'aegis-ads' ) ) }</span>${ checkList( 'targeting.terms', termIds( t.terms ), terms ) }</div>
-					<div class="aegis-ui-field"><span>${ esc( __( 'Never in categories or tags', 'aegis-ads' ) ) }</span>${ checkList( 'targeting.exclude_terms', termIds( t.exclude_terms ), terms ) }</div>
-					${ field( __( 'Never on posts', 'aegis-ads' ), input( 'targeting.exclude_posts', t.exclude_posts, 'placeholder="12, 345"' ), __( 'Comma-separated post IDs.', 'aegis-ads' ) ) }
+					<div class="aegis-ui-field"><span>${ esc( __( 'Post Types', 'aegis-ads' ) ) }</span>${ checkList( 'targeting.post_types', t.post_types, state.data.postTypes ) }<small>${ esc( __( 'On single pages. None ticked: all.', 'aegis-ads' ) ) }</small></div>
+					<div class="aegis-ui-field"><span>${ esc( __( 'Only in Categories or Tags', 'aegis-ads' ) ) }</span>${ checkList( 'targeting.terms', termIds( t.terms ), terms ) }</div>
+					<div class="aegis-ui-field"><span>${ esc( __( 'Never in Categories or Tags', 'aegis-ads' ) ) }</span>${ checkList( 'targeting.exclude_terms', termIds( t.exclude_terms ), terms ) }</div>
+					${ field( __( 'Never on Posts', 'aegis-ads' ), input( 'targeting.exclude_posts', t.exclude_posts, 'placeholder="12, 345"' ), __( 'Comma-separated post IDs.', 'aegis-ads' ) ) }
 					<div class="aegis-ui-field"><span>${ esc( __( 'Devices', 'aegis-ads' ) ) }</span>${ checkList(
 						'targeting.devices',
 						t.devices,
@@ -1754,20 +1754,20 @@
 						__( 'Visitors', 'aegis-ads' ),
 						selectBox( 'targeting.users', t.users, [
 							{ value: 'all', label: __( 'Everyone', 'aegis-ads' ) },
-							{ value: 'logged-out', label: __( 'Logged-out visitors', 'aegis-ads' ) },
-							{ value: 'logged-in', label: __( 'Logged-in users', 'aegis-ads' ) },
+							{ value: 'logged-out', label: __( 'Logged-out Visitors', 'aegis-ads' ) },
+							{ value: 'logged-in', label: __( 'Logged-in Users', 'aegis-ads' ) },
 						] )
 					) }
-					${ field( __( 'Site language', 'aegis-ads' ), input( 'targeting.languages', t.languages, 'placeholder="en, es"' ), __( 'WPML or Polylang codes. Empty shows the placement in every language.', 'aegis-ads' ) ) }
+					${ field( __( 'Site Language', 'aegis-ads' ), input( 'targeting.languages', t.languages, 'placeholder="en, es"' ), __( 'WPML or Polylang codes. Empty shows the placement in every language.', 'aegis-ads' ) ) }
 					${ state.data.membership ? field( __( 'Membership', 'aegis-ads' ), selectBox( 'targeting.membership', t.membership, [
 						{ value: '', label: __( 'Everyone', 'aegis-ads' ) },
-						{ value: 'member', label: __( 'Active members', 'aegis-ads' ) },
-						{ value: 'guest', label: __( 'Not a member', 'aegis-ads' ) },
+						{ value: 'member', label: __( 'Active Members', 'aegis-ads' ) },
+						{ value: 'guest', label: __( 'Not a Member', 'aegis-ads' ) },
 					] ), __( 'WooCommerce Memberships, Paid Memberships Pro, or MemberPress.', 'aegis-ads' ) ) : '' }
-					${ field( __( 'Ad Manager keys', 'aegis-ads' ), textarea( 'targeting.gam_keys', t.gam_keys, 'class="aegis-ui-input aad-code" rows="3" spellcheck="false"' ), __( 'key=value, one per line, added to Google Ad Manager slots in this placement.', 'aegis-ads' ) ) }
+					${ field( __( 'Ad Manager Keys', 'aegis-ads' ), textarea( 'targeting.gam_keys', t.gam_keys, 'class="aegis-ui-input aad-code" rows="3" spellcheck="false"' ), __( 'key=value, one per line, added to Google Ad Manager slots in this placement.', 'aegis-ads' ) ) }
 				</details>
 				<details class="aad-fieldset${ config.pro ? '' : ' is-locked' }"${ t.preset || t.countries ? ' open' : '' }>
-					<summary>${ esc( __( 'Advanced targeting', 'aegis-ads' ) ) }${ proBadge() }</summary>
+					<summary>${ esc( __( 'Advanced Targeting', 'aegis-ads' ) ) }${ proBadge() }</summary>
 					${ proLock( __( 'Aegis Visibility Presets and country targeting come with Aegis Pro.', 'aegis-ads' ) ) }
 					${ field(
 						__( 'Visibility Preset', 'aegis-ads' ),
@@ -1813,7 +1813,7 @@
 
 		function packagesView() {
 			if ( ! config.pro ) {
-				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'cart' ) }</div><h2>${ esc( __( 'Sell ad packages', 'aegis-ads' ) ) }${ proBadge() }</h2><p>${ esc(
+				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'cart' ) }</div><h2>${ esc( __( 'Sell Ad Packages', 'aegis-ads' ) ) }${ proBadge() }</h2><p>${ esc(
 					__( 'List placements for sale, take payment in WooCommerce, and approve each creative before it runs.', 'aegis-ads' )
 				) }</p><a class="button button-primary aegis-ui-btn" href="${ esc( config.licenseUrl ) }">${ esc( __( 'Get Aegis Pro', 'aegis-ads' ) ) }</a></div>`;
 			}
@@ -1849,7 +1849,7 @@
 
 			const form = current
 				? `<form class="aad-package-form">
-					<h3>${ esc( current.id ? __( 'Edit package', 'aegis-ads' ) : __( 'New package', 'aegis-ads' ) ) }</h3>
+					<h3>${ esc( current.id ? __( 'Edit Package', 'aegis-ads' ) : __( 'New Package', 'aegis-ads' ) ) }</h3>
 					<input type="hidden" name="id" value="${ esc( current.id ) }">
 					${ field( __( 'Name', 'aegis-ads' ), `<input class="aegis-ui-input" name="name" required value="${ esc( current.name ) }">` ) }
 					${ field( __( 'Placement', 'aegis-ads' ), `<select class="aegis-ui-input" name="placement" required>${ placementOptions }</select>`, __( 'The slot this package sells.', 'aegis-ads' ) ) }
@@ -1864,17 +1864,17 @@
 					<div class="aad-field-row">
 						${ field(
 							__( 'Goal', 'aegis-ads' ),
-							`<select class="aegis-ui-input" name="goal_type"><option value="none"${ current.goal_type === 'none' ? ' selected' : '' }>${ esc( __( 'No goal', 'aegis-ads' ) ) }</option><option value="impressions"${ current.goal_type === 'impressions' ? ' selected' : '' }>${ esc( __( 'Impressions', 'aegis-ads' ) ) }</option><option value="clicks"${ current.goal_type === 'clicks' ? ' selected' : '' }>${ esc( __( 'Clicks', 'aegis-ads' ) ) }</option></select>`,
+							`<select class="aegis-ui-input" name="goal_type"><option value="none"${ current.goal_type === 'none' ? ' selected' : '' }>${ esc( __( 'No Goal', 'aegis-ads' ) ) }</option><option value="impressions"${ current.goal_type === 'impressions' ? ' selected' : '' }>${ esc( __( 'Impressions', 'aegis-ads' ) ) }</option><option value="clicks"${ current.goal_type === 'clicks' ? ' selected' : '' }>${ esc( __( 'Clicks', 'aegis-ads' ) ) }</option></select>`,
 							__( 'Shown on the campaign as progress. Delivery stops on the end date, not when the goal is reached.', 'aegis-ads' )
 						) }
-						${ field( __( 'Goal amount', 'aegis-ads' ), `<input class="aegis-ui-input" name="goal" type="number" min="0" value="${ esc( current.goal || 0 ) }">` ) }
+						${ field( __( 'Goal Amount', 'aegis-ads' ), `<input class="aegis-ui-input" name="goal" type="number" min="0" value="${ esc( current.goal || 0 ) }">` ) }
 					</div>
 					<div class="aad-field-row">
-						${ field( __( 'Creative size', 'aegis-ads' ), `<select class="aegis-ui-input" name="size">${ sizeOptions }</select>`, __( 'Buyers must upload an image of exactly this size. Any size allows any image.', 'aegis-ads' ) ) }
+						${ field( __( 'Creative Size', 'aegis-ads' ), `<select class="aegis-ui-input" name="size">${ sizeOptions }</select>`, __( 'Buyers must upload an image of exactly this size. Any size allows any image.', 'aegis-ads' ) ) }
 						${ field( __( 'Seats', 'aegis-ads' ), `<input class="aegis-ui-input" name="max_ads" type="number" min="1" max="20" value="${ esc( current.max_ads || 4 ) }">`, __( 'Shared packages only. Includes ads already in the rotation.', 'aegis-ads' ) ) }
 					</div>
 					${ field( __( 'Summary', 'aegis-ads' ), `<textarea class="aegis-ui-input" name="summary" rows="3">${ esc( current.summary || '' ) }</textarea>`, __( 'Shown on the rate card.', 'aegis-ads' ) ) }
-					<label class="aegis-ui-check"><input type="checkbox" name="enabled"${ current.enabled === '1' ? ' checked' : '' }> ${ esc( __( 'For sale', 'aegis-ads' ) ) }</label>
+					<label class="aegis-ui-check"><input type="checkbox" name="enabled"${ current.enabled === '1' ? ' checked' : '' }> ${ esc( __( 'For Sale', 'aegis-ads' ) ) }</label>
 					<p class="aegis-ui-item-actions"><button type="submit" class="button button-primary aegis-ui-btn">${ esc( __( 'Save Package', 'aegis-ads' ) ) }</button> <button type="button" class="button aegis-ui-btn" data-action="package-cancel">${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button></p>
 				</form>`
 				: '';
@@ -1886,10 +1886,10 @@
 							return `<section class="aegis-ui-card aad-group-box"><div class="aad-group-head"><span class="aegis-ui-icon aegis-ui-icon--sm">${ icon( 'cart' ) }</span><h3>${ esc( p.name ) } <small>${ esc( p.mode === 'shared' ? __( 'Shared', 'aegis-ads' ) : __( 'Exclusive', 'aegis-ads' ) ) } · ${ esc( p.price ) } ${ esc( state.data.currency || '' ) }</small></h3>
 								<button type="button" class="button aegis-ui-btn" data-action="package-edit" data-id="${ esc( p.id ) }">${ icon( 'admin-generic' ) } ${ esc( __( 'Edit', 'aegis-ads' ) ) }</button>
 								<button type="button" class="button aegis-ui-btn aegis-ui-btn--danger" data-action="package-delete" data-id="${ esc( p.id ) }">${ icon( 'trash' ) } ${ esc( __( 'Delete', 'aegis-ads' ) ) }</button>
-							</div><ul class="aad-rows"><li class="aad-row"><span class="aad-row-text"><strong>${ esc( place ? place.name || place.id : p.placement ) }</strong><small>${ esc( sprintf( /* translators: %d: days */ __( '%d days', 'aegis-ads' ), Number( p.duration ) || 0 ) ) } · ${ p.enabled === '1' ? esc( __( 'For sale', 'aegis-ads' ) ) : esc( __( 'Hidden', 'aegis-ads' ) ) }</small></span></li></ul></section>`;
+							</div><ul class="aad-rows"><li class="aad-row"><span class="aad-row-text"><strong>${ esc( place ? place.name || place.id : p.placement ) }</strong><small>${ esc( sprintf( /* translators: %d: days */ __( '%d days', 'aegis-ads' ), Number( p.duration ) || 0 ) ) } · ${ p.enabled === '1' ? esc( __( 'For Sale', 'aegis-ads' ) ) : esc( __( 'Hidden', 'aegis-ads' ) ) }</small></span></li></ul></section>`;
 						} )
 						.join( '' )
-				: `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'cart' ) }</div><h2>${ esc( __( 'No packages yet', 'aegis-ads' ) ) }</h2><p>${ esc( __( 'A package sells one placement for a number of days. Checkout happens in WooCommerce.', 'aegis-ads' ) ) }</p></div>`;
+				: `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'cart' ) }</div><h2>${ esc( __( 'No Packages Yet', 'aegis-ads' ) ) }</h2><p>${ esc( __( 'A package sells one placement for a number of days. Checkout happens in WooCommerce.', 'aegis-ads' ) ) }</p></div>`;
 
 			const rows = bookings.length
 				? bookings
@@ -1983,14 +1983,14 @@
 		}
 
 		const modeLabels = () => ( {
-			weighted: __( 'Weighted rotation', 'aegis-ads' ),
-			ordered: __( 'Rotate in order', 'aegis-ads' ),
-			ab: __( 'A/B test', 'aegis-ads' ),
+			weighted: __( 'Weighted Rotation', 'aegis-ads' ),
+			ordered: __( 'Rotate in Order', 'aegis-ads' ),
+			ab: __( 'A/B Test', 'aegis-ads' ),
 		} );
 
 		function groupsView() {
 			if ( ! config.pro ) {
-				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'randomize' ) }</div><h2>${ esc( __( 'Rotation and A/B tests', 'aegis-ads' ) ) }${ proBadge() }</h2><p>${ esc(
+				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'randomize' ) }</div><h2>${ esc( __( 'Rotation and A/B Tests', 'aegis-ads' ) ) }${ proBadge() }</h2><p>${ esc(
 					__( 'Group ads to rotate them by weight or in order, or run an A/B test that switches to the ad with the best click-through rate once each variant has enough impressions.', 'aegis-ads' )
 				) }</p><a class="button button-primary aegis-ui-btn" href="${ esc( config.licenseUrl ) }">${ esc( __( 'Get Aegis Pro', 'aegis-ads' ) ) }</a></div>`;
 			}
@@ -1998,7 +1998,7 @@
 			const groups = scopedGroups( state.data.groups );
 
 			if ( ! state.data.groups.length ) {
-				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'randomize' ) }</div><h2>${ esc( __( 'Create a group', 'aegis-ads' ) ) }</h2><p>${ esc( __( 'Choose a rotation or an A/B test in the panel on the right, then add ads to it. Use the group in any placement or Ad Slot block.', 'aegis-ads' ) ) }</p></div>`;
+				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'randomize' ) }</div><h2>${ esc( __( 'Create a Group', 'aegis-ads' ) ) }</h2><p>${ esc( __( 'Choose a rotation or an A/B test in the panel on the right, then add ads to it. Use the group in any placement or Ad Slot block.', 'aegis-ads' ) ) }</p></div>`;
 			}
 
 			if ( ! groups.length ) {
@@ -2055,24 +2055,24 @@
 				</div>
 				${
 					g.mode === 'ab'
-						? field( __( 'Minimum impressions per variant', 'aegis-ads' ), input( 'min_impressions', g.min_impressions, 'type="number" min="100" step="100"' ) ) +
+						? field( __( 'Minimum Impressions per Variant', 'aegis-ads' ), input( 'min_impressions', g.min_impressions, 'type="number" min="100" step="100"' ) ) +
 						  field(
 								__( 'Winner', 'aegis-ads' ),
-								selectBox( 'winner', g.winner || 0, [ { value: 0, label: __( 'Still testing', 'aegis-ads' ) }, ...g.ads.map( ( x ) => ( { value: x.id, label: findAd( x.id ) ? findAd( x.id ).title : '#' + x.id } ) ) ] ),
+								selectBox( 'winner', g.winner || 0, [ { value: 0, label: __( 'Still Testing', 'aegis-ads' ) }, ...g.ads.map( ( x ) => ( { value: x.id, label: findAd( x.id ) ? findAd( x.id ).title : '#' + x.id } ) ) ] ),
 								__( 'Pick a winner yourself to end the test early, or set back to "Still testing".', 'aegis-ads' )
 						  )
 						: ''
 				}
-				<div class="aegis-ui-field"><span>${ esc( __( 'Use it', 'aegis-ads' ) ) }</span><span class="aad-code-line"><code>[aegis_ad group="${ esc( g.id ) }"]</code><button type="button" class="aegis-ui-icon-btn" data-action="copy" data-text='[aegis_ad group="${ esc( g.id ) }"]'>${ icon( 'clipboard' ) }</button></span><small>${ esc( __( 'Or choose the group in a placement or an Ad Slot block.', 'aegis-ads' ) ) }</small></div>
+				<div class="aegis-ui-field"><span>${ esc( __( 'Use It', 'aegis-ads' ) ) }</span><span class="aad-code-line"><code>[aegis_ad group="${ esc( g.id ) }"]</code><button type="button" class="aegis-ui-icon-btn" data-action="copy" data-text='[aegis_ad group="${ esc( g.id ) }"]'>${ icon( 'clipboard' ) }</button></span><small>${ esc( __( 'Or choose the group in a placement or an Ad Slot block.', 'aegis-ads' ) ) }</small></div>
 				<div class="aegis-ui-item-actions"><button type="button" class="button aegis-ui-btn aegis-ui-btn--danger" data-action="delete-group" data-id="${ esc( g.id ) }">${ icon( 'trash' ) } ${ esc( __( 'Delete Group', 'aegis-ads' ) ) }</button></div>`;
 		}
 
 		function networksView() {
 			const kinds = [
-				[ 'units', __( 'Ad networks', 'aegis-ads' ), __( 'Create a "Network unit" ad for each of their ad units, then place it.', 'aegis-ads' ) ],
-				[ 'managed', __( 'Managed networks', 'aegis-ads' ), __( 'They place and optimize ads themselves. Use one managed network at a time.', 'aegis-ads' ) ],
-				[ 'own', __( 'Affiliate & sponsors', 'aegis-ads' ), '' ],
-				[ 'bidding', __( 'Header bidding', 'aegis-ads' ), __( 'Extra demand for your Google Ad Manager slots.', 'aegis-ads' ) ],
+				[ 'units', __( 'Ad Networks', 'aegis-ads' ), __( 'Create a "Network unit" ad for each of their ad units, then place it.', 'aegis-ads' ) ],
+				[ 'managed', __( 'Managed Networks', 'aegis-ads' ), __( 'They place and optimize ads themselves. Use one managed network at a time.', 'aegis-ads' ) ],
+				[ 'own', __( 'Affiliate & Sponsors', 'aegis-ads' ), '' ],
+				[ 'bidding', __( 'Header Bidding', 'aegis-ads' ), __( 'Extra demand for your Google Ad Manager slots.', 'aegis-ads' ) ],
 			];
 
 			return kinds
@@ -2110,8 +2110,8 @@
 
 		function startChoices() {
 			return `<div class="aad-choices">
-				<button type="button" class="aad-choice" data-action="sample"><span class="aad-choice-icon">${ icon( 'welcome-learn-more' ) }</span><span><strong>${ esc( __( 'Import sample ads', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'Image, text, block, and HTML ads, an advertiser, a campaign, and placements. Nothing here needs an ad network.', 'aegis-ads' ) ) }</span></span></button>
-				<button type="button" class="aad-choice" data-action="import"><span class="aad-choice-icon">${ icon( 'upload' ) }</span><span><strong>${ esc( __( 'Import a file', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'A .json backup of ads, placements, advertisers, campaigns, and groups from another site.', 'aegis-ads' ) ) }</span></span></button>
+				<button type="button" class="aad-choice" data-action="sample"><span class="aad-choice-icon">${ icon( 'welcome-learn-more' ) }</span><span><strong>${ esc( __( 'Import Sample Ads', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'Image, text, block, and HTML ads, an advertiser, a campaign, and placements. Nothing here needs an ad network.', 'aegis-ads' ) ) }</span></span></button>
+				<button type="button" class="aad-choice" data-action="import"><span class="aad-choice-icon">${ icon( 'upload' ) }</span><span><strong>${ esc( __( 'Import a File', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'A .json backup of ads, placements, advertisers, campaigns, and groups from another site.', 'aegis-ads' ) ) }</span></span></button>
 				${ state.data.adInserter ? `<button type="button" class="aad-choice" data-action="ad-inserter"><span class="aad-choice-icon">${ icon( 'database' ) }</span><span><strong>${ esc( __( 'Import from Ad Inserter', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'Reads the settings Ad Inserter saved on this site. No file needed.', 'aegis-ads' ) ) }</span></span></button>` : '' }
 			</div>`;
 		}
@@ -2171,10 +2171,10 @@
 				<p>${ esc( intro ) }</p>
 				<ul class="aad-reset-list">
 					<li>${ icon( 'yes' ) } ${ esc( __( 'Settings, network connections, ads.txt, and the media kit page stay. The starter placements come back, turned off.', 'aegis-ads' ) ) }</li>
-					<li>${ icon( 'download' ) } <button type="button" class="aad-reset-export">${ esc( __( 'Download a backup first', 'aegis-ads' ) ) }</button></li>
+					<li>${ icon( 'download' ) } <button type="button" class="aad-reset-export">${ esc( __( 'Download a Backup First', 'aegis-ads' ) ) }</button></li>
 				</ul>
 				<label class="aegis-ui-check"><input type="checkbox" class="aad-reset-permanent"> <span>${ esc( __( 'Delete ads permanently (otherwise they go to the Trash and can be restored)', 'aegis-ads' ) ) }</span></label>
-				<label class="aegis-ui-field"><span>${ esc( __( 'Type RESET to confirm', 'aegis-ads' ) ) }</span>
+				<label class="aegis-ui-field"><span>${ esc( __( 'Type RESET to Confirm', 'aegis-ads' ) ) }</span>
 					<input type="text" class="aegis-ui-input aad-reset-confirm" autocomplete="off" spellcheck="false" placeholder="RESET"></label>
 				<p class="aad-reset-error" role="alert" hidden></p>
 				<div class="aad-dialog-foot">
@@ -2245,18 +2245,18 @@
 			const dialog = document.createElement( 'dialog' );
 			dialog.className = 'aad-dialog';
 			dialog.innerHTML = `<form class="aad-dialog-form" method="dialog">
-				<div class="aad-dialog-head"><h2>${ esc( __( 'Set up Aegis Ads', 'aegis-ads' ) ) }</h2><button type="button" class="aegis-ui-icon-btn" data-skip aria-label="${ esc( __( 'Skip setup', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
+				<div class="aad-dialog-head"><h2>${ esc( __( 'Set Up Aegis Ads', 'aegis-ads' ) ) }</h2><button type="button" class="aegis-ui-icon-btn" data-skip aria-label="${ esc( __( 'Skip Setup', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
 				<div class="aad-dialog-body"></div>
 				<div class="aad-dialog-foot"></div>
 			</form>`;
-			const names = [ __( 'Found', 'aegis-ads' ), __( 'Earn', 'aegis-ads' ), __( 'Consent', 'aegis-ads' ), __( 'First ad', 'aegis-ads' ) ];
+			const names = [ __( 'Found', 'aegis-ads' ), __( 'Earn', 'aegis-ads' ), __( 'Consent', 'aegis-ads' ), __( 'First Ad', 'aegis-ads' ) ];
 			const body = () => dialog.querySelector( '.aad-dialog-body' );
 			const foot = () => dialog.querySelector( '.aad-dialog-foot' );
 			const label = { complianz: 'Complianz', 'cookie-law-info': 'CookieYes', cookiebot: 'Cookiebot', 'real-cookie-banner': 'Real Cookie Banner', 'wp-consent-api': 'WP Consent API', woocommerce: 'WooCommerce', 'paid-memberships-pro': 'Paid Memberships Pro', memberpress: 'MemberPress', 'restrict-content': 'Restrict Content', 'ultimate-member': 'Ultimate Member', 'advanced-ads': 'Advanced Ads', 'ad-inserter': 'Ad Inserter', 'quick-adsense-reloaded': 'WP QUADS', 'wp-quads': 'WP QUADS', 'complianz-gdpr': 'Complianz' };
 			const names_of = ( list ) => ( list || [] ).map( ( item ) => label[ item.plugin ] || item.plugin ).join( ', ' );
 
 			function row( text, value ) {
-				return `<div class="aad-setup-row"><span>${ esc( text ) }</span><span class="aegis-ui-pill ${ value ? 'aegis-ui-pill--ok' : '' }">${ esc( value || __( 'Not found', 'aegis-ads' ) ) }</span></div>`;
+				return `<div class="aad-setup-row"><span>${ esc( text ) }</span><span class="aegis-ui-pill ${ value ? 'aegis-ui-pill--ok' : '' }">${ esc( value || __( 'Not Found', 'aegis-ads' ) ) }</span></div>`;
 			}
 
 			function options( key, list ) {
@@ -2270,35 +2270,35 @@
 
 				if ( view.step === 0 ) {
 					html = `<p><strong>${ esc( __( 'What we found on your site', 'aegis-ads' ) ) }</strong></p>
-						${ row( __( 'Google AdSense publisher ID', 'aegis-ads' ), f.adsense ) }
+						${ row( __( 'Google AdSense Publisher ID', 'aegis-ads' ), f.adsense ) }
 						${ row( 'WooCommerce', names_of( f.shop ) ) }
-						${ row( __( 'Membership plugin', 'aegis-ads' ), names_of( f.membership ) ) }
-						${ row( __( 'Consent tool', 'aegis-ads' ), names_of( f.consent ) ) }
-						${ row( __( 'Other ads plugin', 'aegis-ads' ), names_of( f.ads ) ) }
+						${ row( __( 'Membership Plugin', 'aegis-ads' ), names_of( f.membership ) ) }
+						${ row( __( 'Consent Tool', 'aegis-ads' ), names_of( f.consent ) ) }
+						${ row( __( 'Other Ads Plugin', 'aegis-ads' ), names_of( f.ads ) ) }
 						${ f.ads.length ? `<p class="aegis-ui-muted">${ esc( __( 'You can bring its ads over later with Tools, Import.', 'aegis-ads' ) ) }</p>` : '' }`;
 				} else if ( view.step === 1 ) {
 					html = `<p><strong>${ esc( __( 'How do you want to earn?', 'aegis-ads' ) ) }</strong></p>${ options( 'profile', [
-						[ 'network', __( 'Network ads', 'aegis-ads' ), __( 'AdSense, Ad Manager, Mediavine and others.', 'aegis-ads' ) ],
-						[ 'direct', __( 'Direct sales', 'aegis-ads' ), __( 'Sell ad space to advertisers with packages and reports.', 'aegis-ads' ) ],
+						[ 'network', __( 'Network Ads', 'aegis-ads' ), __( 'AdSense, Ad Manager, Mediavine and others.', 'aegis-ads' ) ],
+						[ 'direct', __( 'Direct Sales', 'aegis-ads' ), __( 'Sell ad space to advertisers with packages and reports.', 'aegis-ads' ) ],
 						[ 'both', __( 'Both', 'aegis-ads' ), __( 'Direct ads first, a network behind them.', 'aegis-ads' ) ],
 					] ) }`;
 				} else if ( view.step === 2 ) {
 					html = `<p><strong>${ esc( __( 'Consent', 'aegis-ads' ) ) }</strong></p>${ f.consent.length ? `<p class="aegis-ui-muted">${ esc( sprintf( __( 'Found %s.', 'aegis-ads' ), names_of( f.consent ) ) ) }</p>` : '' }${ options( 'consent', [
-						[ 'wait', __( 'Wait for consent', 'aegis-ads' ), __( 'Network ads load only after the visitor agrees.', 'aegis-ads' ) ],
-						[ 'npa', __( 'Non-personalized first', 'aegis-ads' ), __( 'Load basic ads, then personalize after consent.', 'aegis-ads' ) ],
-						[ 'off', __( 'Not needed', 'aegis-ads' ), __( 'For sites with no visitors who need consent.', 'aegis-ads' ) ],
+						[ 'wait', __( 'Wait for Consent', 'aegis-ads' ), __( 'Network ads load only after the visitor agrees.', 'aegis-ads' ) ],
+						[ 'npa', __( 'Non-personalized First', 'aegis-ads' ), __( 'Load basic ads, then personalize after consent.', 'aegis-ads' ) ],
+						[ 'off', __( 'Not Needed', 'aegis-ads' ), __( 'For sites with no visitors who need consent.', 'aegis-ads' ) ],
 					] ) }`;
 				} else {
-					html = `<p><strong>${ esc( __( 'Your first ad', 'aegis-ads' ) ) }</strong></p>${ options( 'first', [
-						[ 'sample', __( 'Try a sample ad', 'aegis-ads' ), __( 'Imports the sample ads, so you can see how each type looks.', 'aegis-ads' ) ],
-						[ 'own', __( 'Create my own', 'aegis-ads' ), __( 'Open the ads list.', 'aegis-ads' ) ],
-						[ 'import', __( 'Import from another plugin', 'aegis-ads' ), __( 'Advanced Ads, Ad Inserter, WP QUADS, WP AdCenter, or a backup.', 'aegis-ads' ) ],
+					html = `<p><strong>${ esc( __( 'Your First Ad', 'aegis-ads' ) ) }</strong></p>${ options( 'first', [
+						[ 'sample', __( 'Try a Sample Ad', 'aegis-ads' ), __( 'Imports the sample ads, so you can see how each type looks.', 'aegis-ads' ) ],
+						[ 'own', __( 'Create My Own', 'aegis-ads' ), __( 'Open the ads list.', 'aegis-ads' ) ],
+						[ 'import', __( 'Import from Another Plugin', 'aegis-ads' ), __( 'Advanced Ads, Ad Inserter, WP QUADS, WP AdCenter, or a backup.', 'aegis-ads' ) ],
 					] ) }
 					${ setup.lines.length ? `<label class="aad-setup-row"><span>${ esc( __( 'Publish ads.txt with the lines your networks need', 'aegis-ads' ) ) }</span><input type="checkbox" data-adstxt ${ view.adsTxt ? 'checked' : '' }></label>` : '' }`;
 				}
 
 				body().innerHTML = steps + html;
-				foot().innerHTML = `<button type="button" class="button" data-skip>${ esc( __( 'Skip setup', 'aegis-ads' ) ) }</button>${ view.step > 0 ? `<button type="button" class="button" data-back>${ esc( __( 'Back', 'aegis-ads' ) ) }</button>` : '' }<button type="button" class="button button-primary" data-next ${ view.busy ? 'disabled' : '' }>${ esc( view.step === 3 ? __( 'Finish setup', 'aegis-ads' ) : __( 'Next', 'aegis-ads' ) ) }</button>`;
+				foot().innerHTML = `<button type="button" class="button" data-skip>${ esc( __( 'Skip Setup', 'aegis-ads' ) ) }</button>${ view.step > 0 ? `<button type="button" class="button" data-back>${ esc( __( 'Back', 'aegis-ads' ) ) }</button>` : '' }<button type="button" class="button button-primary" data-next ${ view.busy ? 'disabled' : '' }>${ esc( view.step === 3 ? __( 'Finish Setup', 'aegis-ads' ) : __( 'Next', 'aegis-ads' ) ) }</button>`;
 
 				body().querySelectorAll( 'input[type="radio"]' ).forEach( ( input ) => input.addEventListener( 'change', () => {
 					view[ input.name ] = input.value;
@@ -2403,7 +2403,7 @@
 				const file = view.file;
 				body().innerHTML = `<p class="aegis-ui-muted">${ esc( __( 'Bring ads in from a backup, or add the sample set shipped with the plugin. Importing the same file again updates those ads.', 'aegis-ads' ) ) }</p>
 					<label class="aad-drop"><input type="file" accept="application/json,.json,text/xml,.xml,text/plain,.txt"><span class="dashicons dashicons-upload" aria-hidden="true"></span><strong>${ esc( __( 'Choose a backup, or a file from Advanced Ads, Ad Inserter, WP QUADS, or WP AdCenter', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'Or drop it here.', 'aegis-ads' ) ) }</span></label>
-					${ file ? `<div class="aad-file"><span class="dashicons dashicons-media-default" aria-hidden="true"></span><span><strong>${ esc( file.name ) }</strong><span>${ esc( formatBytes( file.size ) ) }</span></span><button type="button" class="aegis-ui-icon-btn" data-clear aria-label="${ esc( __( 'Remove file', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>` : '' }
+					${ file ? `<div class="aad-file"><span class="dashicons dashicons-media-default" aria-hidden="true"></span><span><strong>${ esc( file.name ) }</strong><span>${ esc( formatBytes( file.size ) ) }</span></span><button type="button" class="aegis-ui-icon-btn" data-clear aria-label="${ esc( __( 'Remove File', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>` : '' }
 					${ startChoices() }`;
 				foot().innerHTML = `<button type="button" class="button aegis-ui-btn" data-export>${ icon( 'download' ) } ${ esc( __( 'Download Backup', 'aegis-ads' ) ) }</button><button type="button" class="button" data-close>${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button><button type="button" class="button button-primary" data-go ${ file ? '' : 'disabled' }>${ esc( __( 'Import', 'aegis-ads' ) ) }</button>`;
 				foot().querySelector( '[data-export]' ).addEventListener( 'click', downloadPackage );
@@ -2522,12 +2522,12 @@
 			function showDone( result ) {
 				lock( false );
 				const stats = [
-					[ result.ads_created || 0, __( 'New ads', 'aegis-ads' ) ],
-					[ result.ads_updated || 0, __( 'Updated ads', 'aegis-ads' ) ],
+					[ result.ads_created || 0, __( 'New Ads', 'aegis-ads' ) ],
+					[ result.ads_updated || 0, __( 'Updated Ads', 'aegis-ads' ) ],
 					[ result.placements || 0, __( 'Placements', 'aegis-ads' ) ],
 					[ result.groups || 0, __( 'Groups', 'aegis-ads' ) ],
 				];
-				body().innerHTML = `<div class="aad-done"><span class="aad-done-check"><span class="dashicons dashicons-yes" aria-hidden="true"></span></span><div><strong>${ esc( __( 'Import finished', 'aegis-ads' ) ) }</strong><p class="aegis-ui-muted">${ esc( sprintf(
+				body().innerHTML = `<div class="aad-done"><span class="aad-done-check"><span class="dashicons dashicons-yes" aria-hidden="true"></span></span><div><strong>${ esc( __( 'Import Finished', 'aegis-ads' ) ) }</strong><p class="aegis-ui-muted">${ esc( sprintf(
 					__( '%1$s and %2$s are in this file.', 'aegis-ads' ),
 					sprintf( _n( '%d advertiser', '%d advertisers', result.advertisers || 0, 'aegis-ads' ), result.advertisers || 0 ),
 					sprintf( _n( '%d campaign', '%d campaigns', result.campaigns || 0, 'aegis-ads' ), result.campaigns || 0 )
@@ -2770,10 +2770,10 @@
 
 			const google = state.data.google || {};
 			const importer = key === 'adsense' || key === 'gam'
-				? `<details class="aad-fieldset" open><summary>${ esc( __( 'Import units', 'aegis-ads' ) ) }</summary>
+				? `<details class="aad-fieldset" open><summary>${ esc( __( 'Import Units', 'aegis-ads' ) ) }</summary>
 					<p class="aegis-ui-muted">${ esc( __( 'Paste one unit per line, or connect Google and leave this empty to import the account. AdSense wants the slot id. Ad Manager wants the unit path. New ads are paused.', 'aegis-ads' ) ) }</p>
-					${ field( __( 'Google client ID', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_id" value="${ esc( google.client_id || '' ) }">` ) }
-					${ field( __( 'Google client secret', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_secret" type="password" placeholder="${ esc( google.has_secret ? '••••' : '' ) }">`, __( 'The redirect URI in Google Cloud is this Advertising screen with &aegis_google=callback.', 'aegis-ads' ) ) }
+					${ field( __( 'Google Client ID', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_id" value="${ esc( google.client_id || '' ) }">` ) }
+					${ field( __( 'Google Client Secret', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_secret" type="password" placeholder="${ esc( google.has_secret ? '••••' : '' ) }">`, __( 'The redirect URI in Google Cloud is this Advertising screen with &aegis_google=callback.', 'aegis-ads' ) ) }
 					<p><button type="button" class="button" data-google-connect>${ esc( google.connected ? __( 'Reconnect Google', 'aegis-ads' ) : __( 'Connect Google', 'aegis-ads' ) ) }</button></p>
 					${ field( __( 'Units', 'aegis-ads' ), `<textarea class="aegis-ui-input aad-code" name="import_units" rows="4" spellcheck="false"></textarea>` ) }
 					<p><button type="button" class="button" data-import-units>${ esc( __( 'Import', 'aegis-ads' ) ) }</button></p>
@@ -2783,7 +2783,7 @@
 			dialog.innerHTML = `<form class="aad-dialog-form" method="dialog">
 				<div class="aad-dialog-head"><h2>${ esc( sprintf( /* translators: %s: network */ __( '%s Setup', 'aegis-ads' ), n.label ) ) }</h2><button type="button" class="aegis-ui-icon-btn" data-close aria-label="${ esc( __( 'Close', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
 				<p class="aegis-ui-muted">${ esc( n.description ) }</p>
-				<label class="aegis-ui-check" style="margin:12px 0"><input type="checkbox" name="enabled"${ n.values.enabled === '1' ? ' checked' : '' }> <strong>${ esc( __( 'Use this network', 'aegis-ads' ) ) }</strong></label>
+				<label class="aegis-ui-check" style="margin:12px 0"><input type="checkbox" name="enabled"${ n.values.enabled === '1' ? ' checked' : '' }> <strong>${ esc( __( 'Use This Network', 'aegis-ads' ) ) }</strong></label>
 				${ fields }
 				${ importer }
 				<div class="aad-dialog-foot">${ n.help ? `<a href="${ esc( n.help ) }" target="_blank" rel="noopener">${ esc( __( 'Where do I find these?', 'aegis-ads' ) ) }</a>` : '' }<button type="button" class="button" data-close>${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button><button type="submit" class="button button-primary">${ esc( __( 'Save', 'aegis-ads' ) ) }</button></div>
@@ -2865,11 +2865,11 @@
 			return `<li class="aad-row${ selected ? ' is-selected' : '' }">
 				<button type="button" class="aad-row-main" data-action="select" data-kind="campaign" data-id="${ c.id }">
 					<span class="aad-thumb">${ icon( 'flag' ) }</span>
-					<span class="aad-row-text"><strong>${ esc( c.name ) }</strong><small>${ esc( [ dates || __( 'No end date', 'aegis-ads' ), sprintf( /* translators: %d: number of ads */ __( '%d ads', 'aegis-ads' ), c.ads.length ) ].join( ' · ' ) ) }</small></span>
+					<span class="aad-row-text"><strong>${ esc( c.name ) }</strong><small>${ esc( [ dates || __( 'No End Date', 'aegis-ads' ), sprintf( /* translators: %d: number of ads */ __( '%d ads', 'aegis-ads' ), c.ads.length ) ].join( ' · ' ) ) }</small></span>
 				</button>
 				${ progress !== null ? `<span style="width:120px" title="${ esc( num( achieved ) + ' / ' + num( c.goal ) ) }"><span class="aegis-ui-progress aegis-ui-progress--labeled"><i style="width:${ progress }%" data-label="${ progress }%"></i></span></span>` : '' }
 				<span class="aad-row-meta"><span><b>${ num( c.stats.impressions ) }</b> ${ esc( __( 'impr.', 'aegis-ads' ) ) }</span><span><b>${ num( c.stats.clicks ) }</b> ${ esc( __( 'clicks', 'aegis-ads' ) ) }</span></span>
-				<span class="aegis-ui-pill ${ c.running ? 'aegis-ui-pill--ok' : '' }">${ esc( c.running ? __( 'Running', 'aegis-ads' ) : __( 'Not running', 'aegis-ads' ) ) }</span>
+				<span class="aegis-ui-pill ${ c.running ? 'aegis-ui-pill--ok' : '' }">${ esc( c.running ? __( 'Running', 'aegis-ads' ) : __( 'Not Running', 'aegis-ads' ) ) }</span>
 			</li>`;
 		}
 
@@ -2887,7 +2887,7 @@
 			}
 
 			if ( ! advertisers.length && ! campaigns.length ) {
-				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'businessperson' ) }</div><h2>${ esc( __( 'Add your first advertiser', 'aegis-ads' ) ) }</h2><p>${ esc(
+				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'businessperson' ) }</div><h2>${ esc( __( 'Add Your First Advertiser', 'aegis-ads' ) ) }</h2><p>${ esc(
 					__( 'Advertisers group your direct-sold ads and sponsored posts. Give each one campaigns with dates and impression or click goals, and track them in Insights.', 'aegis-ads' )
 				) }</p></div>`;
 			}
@@ -2905,7 +2905,7 @@
 							<div class="aad-group-head">
 								<span class="aad-thumb">${ a.logo ? `<img src="${ esc( a.logo ) }" alt="">` : icon( 'businessperson' ) }</span>
 								<h3>${ esc( a.name ) } <small>${ esc( sprintf( /* translators: 1: campaigns, 2: ads */ __( '%1$d campaigns · %2$d ads', 'aegis-ads' ), own.length, ads ) ) }</small></h3>
-								<button type="button" class="aegis-ui-icon-btn" data-action="new-campaign" data-advertiser="${ a.id }" title="${ esc( __( 'Add campaign', 'aegis-ads' ) ) }">${ icon( 'plus-alt2' ) }</button>
+								<button type="button" class="aegis-ui-icon-btn" data-action="new-campaign" data-advertiser="${ a.id }" title="${ esc( __( 'Add Campaign', 'aegis-ads' ) ) }">${ icon( 'plus-alt2' ) }</button>
 								<button type="button" class="button aegis-ui-btn" data-action="select" data-kind="advertiser" data-id="${ a.id }">${ icon( 'admin-generic' ) } ${ esc( __( 'Settings', 'aegis-ads' ) ) }</button>
 							</div>
 							<ul class="aad-rows">${ own.length ? own.map( campaignRow ).join( '' ) : `<li class="aad-empty-row">${ esc( __( 'No campaigns yet.', 'aegis-ads' ) ) }</li>` }</ul>
@@ -2913,7 +2913,7 @@
 					} )
 					.join( '' ) +
 				( loose.length
-					? `<section class="aegis-ui-card aad-group-box"><div class="aad-group-head"><h3>${ esc( __( 'Campaigns without an advertiser', 'aegis-ads' ) ) }</h3></div><ul class="aad-rows">${ loose.map( campaignRow ).join( '' ) }</ul></section>`
+					? `<section class="aegis-ui-card aad-group-box"><div class="aad-group-head"><h3>${ esc( __( 'Campaigns Without an Advertiser', 'aegis-ads' ) ) }</h3></div><ul class="aad-rows">${ loose.map( campaignRow ).join( '' ) }</ul></section>`
 					: '' )
 			);
 		}
@@ -2922,10 +2922,10 @@
 			return `
 				<div class="aegis-ui-item-head">${ icon( 'businessperson' ) }<strong>${ esc( __( 'Advertiser', 'aegis-ads' ) ) }</strong></div>
 				${ field( __( 'Name', 'aegis-ads' ), input( 'name', a.name ) ) }
-				<div class="aegis-ui-field"><span>${ esc( __( 'Logo', 'aegis-ads' ) ) }</span><div class="aad-image-pick">${ a.logo ? `<img src="${ esc( a.logo ) }" alt="">` : '' }<span><button type="button" class="button aegis-ui-btn" data-action="pick-logo">${ icon( 'format-image' ) } ${ esc( a.logo ? __( 'Replace Logo', 'aegis-ads' ) : __( 'Choose logo', 'aegis-ads' ) ) }</button></span></div><small>${ esc( __( 'Shown in "Sponsored by" credits and advertiser reports.', 'aegis-ads' ) ) }</small></div>
+				<div class="aegis-ui-field"><span>${ esc( __( 'Logo', 'aegis-ads' ) ) }</span><div class="aad-image-pick">${ a.logo ? `<img src="${ esc( a.logo ) }" alt="">` : '' }<span><button type="button" class="button aegis-ui-btn" data-action="pick-logo">${ icon( 'format-image' ) } ${ esc( a.logo ? __( 'Replace Logo', 'aegis-ads' ) : __( 'Choose Logo', 'aegis-ads' ) ) }</button></span></div><small>${ esc( __( 'Shown in "Sponsored by" credits and advertiser reports.', 'aegis-ads' ) ) }</small></div>
 				${ field( __( 'Website', 'aegis-ads' ), input( 'url', a.url, 'type="url" placeholder="https://"' ) ) }
-				${ field( __( 'Contact email', 'aegis-ads' ), input( 'email', a.email, 'type="email"' ) ) }
-				${ field( __( 'WordPress user', 'aegis-ads' ), input( 'user', a.user || 0, 'type="number" min="0"' ), __( 'User ID for the customer who buys packages. A completed order fills this in. Set it here to attach an existing advertiser before they buy.', 'aegis-ads' ) ) }
+				${ field( __( 'Contact Email', 'aegis-ads' ), input( 'email', a.email, 'type="email"' ) ) }
+				${ field( __( 'WordPress User', 'aegis-ads' ), input( 'user', a.user || 0, 'type="number" min="0"' ), __( 'User ID for the customer who buys packages. A completed order fills this in. Set it here to attach an existing advertiser before they buy.', 'aegis-ads' ) ) }
 				${ field( __( 'Notes', 'aegis-ads' ), textarea( 'notes', a.notes, 'rows="3"' ) ) }
 				<div class="aegis-ui-item-actions">
 					<button type="button" class="button aegis-ui-btn" data-action="new-campaign" data-advertiser="${ a.id }">${ icon( 'flag' ) } ${ esc( __( 'Add Campaign', 'aegis-ads' ) ) }</button>
@@ -2944,7 +2944,7 @@
 					${ field(
 						__( 'Goal', 'aegis-ads' ),
 						selectBox( 'goal_type', c.goal_type, [
-							{ value: 'none', label: __( 'No goal', 'aegis-ads' ) },
+							{ value: 'none', label: __( 'No Goal', 'aegis-ads' ) },
 							{ value: 'impressions', label: __( 'Impressions', 'aegis-ads' ) },
 							{ value: 'clicks', label: __( 'Clicks', 'aegis-ads' ) },
 						] )
@@ -2953,11 +2953,11 @@
 				</div>
 				${ field( __( 'Budget', 'aegis-ads' ), input( 'budget', c.budget, `placeholder="${ esc( __( 'e.g. $2,000 flat', 'aegis-ads' ) ) }"` ) ) }
 				${ field( __( 'Notes', 'aegis-ads' ), textarea( 'notes', c.notes, 'rows="2"' ) ) }
-				<div class="aegis-ui-field"><span>${ esc( __( 'Ads in this campaign', 'aegis-ads' ) ) }</span>${
+				<div class="aegis-ui-field"><span>${ esc( __( 'Ads in This Campaign', 'aegis-ads' ) ) }</span>${
 					c.ads.length ? `<ul class="aegis-ui-list">${ c.ads.map( ( id ) => `<li><span>${ esc( findAd( id ) ? findAd( id ).title : '#' + id ) }</span></li>` ).join( '' ) }</ul>` : `<small>${ esc( __( 'Pick this campaign in an ad\'s settings.', 'aegis-ads' ) ) }</small>`
 				}</div>
 				<details class="aad-fieldset${ config.pro ? '' : ' is-locked' }"${ c.report_url ? ' open' : '' }>
-					<summary>${ esc( __( 'Advertiser report link', 'aegis-ads' ) ) }${ proBadge() }</summary>
+					<summary>${ esc( __( 'Advertiser Report Link', 'aegis-ads' ) ) }${ proBadge() }</summary>
 					${ proLock( __( 'Share a live, read-only report with the advertiser. Comes with Aegis Pro.', 'aegis-ads' ) ) }
 					${
 						c.report_url
@@ -2982,7 +2982,7 @@
 			setBusy( true );
 
 			try {
-				const adv = await api( '/advertisers', { method: 'POST', data: { name: name || __( 'New advertiser', 'aegis-ads' ) } } );
+				const adv = await api( '/advertisers', { method: 'POST', data: { name: name || __( 'New Advertiser', 'aegis-ads' ) } } );
 				state.data.advertisers.push( adv );
 				state.scope = { type: 'advertiser', id: adv.id };
 				state.insights.data = null;
@@ -3006,7 +3006,7 @@
 			setBusy( true );
 
 			try {
-				const campaign = await api( '/campaigns', { method: 'POST', data: { name: __( 'New campaign', 'aegis-ads' ), advertiser } } );
+				const campaign = await api( '/campaigns', { method: 'POST', data: { name: __( 'New Campaign', 'aegis-ads' ), advertiser } } );
 				campaign.ads = campaign.ads || [];
 				campaign.stats = campaign.stats || { impressions: 0, clicks: 0, viewable: 0, ctr: 0 };
 				state.data.campaigns.push( campaign );
@@ -3050,14 +3050,14 @@
 					<section class="aegis-ui-card aegis-ui-card--wide">
 						<div class="aegis-ui-card-head"><div><h3>${ switchControl( 'data-adstxt="enabled"', s.enabled === '1', __( 'Serve ads.txt', 'aegis-ads' ) ) } ${ esc( __( 'Serve /ads.txt', 'aegis-ads' ) ) }</h3></div>
 							<div class="aegis-ui-segmented" role="group">
-								<button type="button" data-action="adstxt-mode" data-value="content" class="${ s.mode === 'content' ? 'is-active' : '' }">${ esc( __( 'Write the lines', 'aegis-ads' ) ) }</button>
-								<button type="button" data-action="adstxt-mode" data-value="redirect" class="${ s.mode === 'redirect' ? 'is-active' : '' }">${ esc( __( 'Redirect to a network', 'aegis-ads' ) ) }</button>
+								<button type="button" data-action="adstxt-mode" data-value="content" class="${ s.mode === 'content' ? 'is-active' : '' }">${ esc( __( 'Write the Lines', 'aegis-ads' ) ) }</button>
+								<button type="button" data-action="adstxt-mode" data-value="redirect" class="${ s.mode === 'redirect' ? 'is-active' : '' }">${ esc( __( 'Redirect to a Network', 'aegis-ads' ) ) }</button>
 							</div>
 						</div>
 						<div class="aegis-ui-card-body">
 							${
 								s.mode === 'redirect'
-									? `${ field( __( 'Redirect to', 'aegis-ads' ), `<input class="aegis-ui-input" data-adstxt="redirect" type="url" value="${ esc( s.redirect ) }" placeholder="https://">`, __( 'Mediavine, Raptive, and Ezoic host and update your ads.txt for you; /ads.txt then redirects there.', 'aegis-ads' ) ) }
+									? `${ field( __( 'Redirect To', 'aegis-ads' ), `<input class="aegis-ui-input" data-adstxt="redirect" type="url" value="${ esc( s.redirect ) }" placeholder="https://">`, __( 'Mediavine, Raptive, and Ezoic host and update your ads.txt for you; /ads.txt then redirects there.', 'aegis-ads' ) ) }
 									   ${ a.hints.redirect && a.hints.redirect.url !== s.redirect ? `<p><button type="button" class="button aegis-ui-btn" data-action="adstxt-use-redirect">${ icon( 'yes' ) } ${ esc( sprintf( /* translators: %s: network */ __( 'Use the %s address', 'aegis-ads' ), network( a.hints.redirect.network ).label ) ) }</button> <code>${ esc( a.hints.redirect.url ) }</code></p>` : '' }`
 									: `<textarea class="aegis-ui-input aad-code" data-adstxt="content" aria-label="${ esc( __( 'ads.txt content', 'aegis-ads' ) ) }" spellcheck="false" placeholder="google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0">${ esc( s.content ) }</textarea>
 									   ${ a.problems.length ? `<ul class="aad-problems">${ a.problems.map( ( p ) => `<li>${ esc( sprintf( /* translators: 1: line number, 2: problem */ __( 'Line %1$d: %2$s', 'aegis-ads' ), p.line, p.message ) ) }</li>` ).join( '' ) }</ul>` : '' }`
@@ -3068,13 +3068,13 @@
 					<section class="aegis-ui-card">
 						<div class="aegis-ui-card-head"><div><h3>${ esc( __( 'Ownership', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'ads.txt 1.1 lines that say who owns and who manages this site. They are added to the end of the file.', 'aegis-ads' ) ) }</p></div></div>
 						<div class="aegis-ui-card-body">
-							${ field( __( 'Owner domain', 'aegis-ads' ), `<input class="aegis-ui-input" data-adstxt="owner_domain" type="text" value="${ esc( s.owner_domain ) }" placeholder="example.com" autocomplete="off" spellcheck="false">`, __( 'The domain of the company that owns this site, from your ads.txt partners. Optional.', 'aegis-ads' ) ) }
-							${ field( __( 'Manager domain', 'aegis-ads' ), `<input class="aegis-ui-input" data-adstxt="manager_domain" type="text" value="${ esc( s.manager_domain ) }" placeholder="agency.example" autocomplete="off" spellcheck="false">`, __( 'The domain of the company that manages your ad space for you. Optional.', 'aegis-ads' ) ) }
-							${ field( __( 'Manager country', 'aegis-ads' ), `<input class="aegis-ui-input" data-adstxt="manager_country" type="text" maxlength="2" value="${ esc( s.manager_country ) }" placeholder="US" autocomplete="off" spellcheck="false">`, __( 'A two-letter country code, if the manager covers one country. Leave empty for every country.', 'aegis-ads' ) ) }
+							${ field( __( 'Owner Domain', 'aegis-ads' ), `<input class="aegis-ui-input" data-adstxt="owner_domain" type="text" value="${ esc( s.owner_domain ) }" placeholder="example.com" autocomplete="off" spellcheck="false">`, __( 'The domain of the company that owns this site, from your ads.txt partners. Optional.', 'aegis-ads' ) ) }
+							${ field( __( 'Manager Domain', 'aegis-ads' ), `<input class="aegis-ui-input" data-adstxt="manager_domain" type="text" value="${ esc( s.manager_domain ) }" placeholder="agency.example" autocomplete="off" spellcheck="false">`, __( 'The domain of the company that manages your ad space for you. Optional.', 'aegis-ads' ) ) }
+							${ field( __( 'Manager Country', 'aegis-ads' ), `<input class="aegis-ui-input" data-adstxt="manager_country" type="text" maxlength="2" value="${ esc( s.manager_country ) }" placeholder="US" autocomplete="off" spellcheck="false">`, __( 'A two-letter country code, if the manager covers one country. Leave empty for every country.', 'aegis-ads' ) ) }
 						</div>
 					</section>
 					<section class="aegis-ui-card">
-						<div class="aegis-ui-card-head"><div><h3>${ esc( __( 'Earlier versions', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'The last ten saved versions. Restoring fills the form; save to publish it.', 'aegis-ads' ) ) }</p></div></div>
+						<div class="aegis-ui-card-head"><div><h3>${ esc( __( 'Earlier Versions', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'The last ten saved versions. Restoring fills the form; save to publish it.', 'aegis-ads' ) ) }</p></div></div>
 						<div class="aegis-ui-card-body">${
 							a.history && a.history.length
 								? `<ul class="aegis-ui-list">${ a.history.map( ( h, i ) => `<li><span>${ esc( new Date( h.time * 1000 ).toLocaleString() ) }</span><button type="button" class="button-link" data-action="adstxt-restore" data-index="${ i }">${ esc( __( 'Restore', 'aegis-ads' ) ) }</button></li>` ).join( '' ) }</ul>`
@@ -3082,7 +3082,7 @@
 						}</div>
 					</section>
 					<section class="aegis-ui-card">
-						<div class="aegis-ui-card-head"><div><h3>${ icon( 'lightbulb' ) } ${ esc( __( 'From your networks', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Lines your connected networks need. Your network may ask for more (resellers); paste those too.', 'aegis-ads' ) ) }</p></div></div>
+						<div class="aegis-ui-card-head"><div><h3>${ icon( 'lightbulb' ) } ${ esc( __( 'From Your Networks', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Lines your connected networks need. Your network may ask for more (resellers); paste those too.', 'aegis-ads' ) ) }</p></div></div>
 						<div class="aegis-ui-card-body">${
 							missing.length
 								? `<ul class="aegis-ui-list">${ missing.map( ( h ) => `<li><span><code>${ esc( h.line ) }</code></span><button type="button" class="button-link" data-action="adstxt-add" data-line="${ esc( h.line ) }">${ esc( __( 'Add', 'aegis-ads' ) ) }</button></li>` ).join( '' ) }</ul>`
@@ -3121,15 +3121,15 @@
 		function insightsView() {
 			const i = state.insights;
 			const ranges = [
-				[ 7, __( '7 days', 'aegis-ads' ) ],
-				[ 30, __( '30 days', 'aegis-ads' ) ],
-				[ 90, __( '90 days', 'aegis-ads' ) ],
-				[ 365, __( '12 months', 'aegis-ads' ) ],
+				[ 7, __( '7 Days', 'aegis-ads' ) ],
+				[ 30, __( '30 Days', 'aegis-ads' ) ],
+				[ 90, __( '90 Days', 'aegis-ads' ) ],
+				[ 365, __( '12 Months', 'aegis-ads' ) ],
 			];
 
 			return `
 				<div class="aegis-ui-filters">
-					${ config.pro && window.aegisChart ? '<div class="aad-period"></div>' : `<div class="aegis-ui-segmented" role="group" aria-label="${ esc( __( 'Date range', 'aegis-ads' ) ) }">${ ranges
+					${ config.pro && window.aegisChart ? '<div class="aad-period"></div>' : `<div class="aegis-ui-segmented" role="group" aria-label="${ esc( __( 'Date Range', 'aegis-ads' ) ) }">${ ranges
 						.map( ( [ d, label ] ) => `<button type="button" data-action="insights-days" data-value="${ d }" class="${ i.days === d ? 'is-active' : '' }"${ ! config.pro && d !== 30 ? ' disabled' : '' }>${ esc( label ) }</button>` )
 						.join( '' ) }</div>` }
 					<div class="aegis-ui-segmented" role="group" aria-label="${ esc( __( 'Breakdown', 'aegis-ads' ) ) }">${ Object.entries( config.breakdowns )
@@ -3174,8 +3174,8 @@
 					/* translators: %s: percent */
 					{ label: __( 'Viewable', 'aegis-ads' ), value: num( t.viewable ), meta: sprintf( __( '%s viewability', 'aegis-ads' ), pct( viewability, 1 ) ) },
 					{ label: __( 'Clicks', 'aegis-ads' ), value: num( t.clicks ), metaHtml: ui.trend( t.clicks, p.clicks ) },
-					{ label: __( 'Click-through rate', 'aegis-ads' ), value: pct( t.ctr ) },
-					...( config.pro && r.blocked ? [ { label: __( 'Ad-blocked page views', 'aegis-ads' ), value: num( r.blocked ) } ] : [] ),
+					{ label: __( 'Click-through Rate', 'aegis-ads' ), value: pct( t.ctr ) },
+					...( config.pro && r.blocked ? [ { label: __( 'Ad-blocked Page Views', 'aegis-ads' ), value: num( r.blocked ) } ] : [] ),
 				] ) }
 				<section class="aegis-ui-card"><div class="aegis-ui-card-head"><div><h3>${ esc( title ) }</h3></div></div><div class="aegis-ui-card-body">${ lineChart( r.daily ) }</div></section>
 				<section class="aegis-ui-card"><div class="aegis-ui-card-body">
@@ -3238,17 +3238,17 @@
 
 			if ( state.tab === 'ads' ) {
 				const creatives = [
-					[ 'aegis-ads/creative-native-card', __( 'Sponsored card', 'aegis-ads' ) ],
-					[ 'aegis-ads/creative-sponsor-banner', __( 'Presented by banner', 'aegis-ads' ) ],
+					[ 'aegis-ads/creative-native-card', __( 'Sponsored Card', 'aegis-ads' ) ],
+					[ 'aegis-ads/creative-sponsor-banner', __( 'Presented by Banner', 'aegis-ads' ) ],
 					[ 'aegis-ads/creative-split-promo', __( 'Split promo', 'aegis-ads' ) ],
 					[ 'aegis-ads/creative-house-newsletter', __( 'Newsletter house ad', 'aegis-ads' ) ],
 					[ 'aegis-ads/creative-house-advertise', __( 'Advertise with us house ad', 'aegis-ads' ) ],
 				];
 
 				return `${ hint( __( 'Click an ad type to create a paused ad, then fill it in here.', 'aegis-ads' ) ) }
-					<p class="aegis-ui-palette-title">${ esc( __( 'Ad types', 'aegis-ads' ) ) }</p>
+					<p class="aegis-ui-palette-title">${ esc( __( 'Ad Types', 'aegis-ads' ) ) }</p>
 					<div class="aegis-ui-palette">${ config.adTypes.map( ( t ) => item( 'new-ad', t.icon, t.label, `data-type="${ esc( t.key ) }" title="${ esc( t.description ) }"` ) ).join( '' ) }</div>
-					<p class="aegis-ui-palette-title">${ esc( __( 'Block ads from patterns', 'aegis-ads' ) ) }</p>
+					<p class="aegis-ui-palette-title">${ esc( __( 'Block Ads from Patterns', 'aegis-ads' ) ) }</p>
 					<div class="aegis-ui-palette aegis-ui-palette--list">${ creatives.map( ( [ name, label ] ) => item( 'new-ad-pattern', 'block-default', label, `data-pattern="${ esc( name ) }"` ) ).join( '' ) }</div>`;
 			}
 
@@ -3294,7 +3294,7 @@
 				return;
 			}
 
-			const frame = window.wp.media( { title: __( 'Choose an image', 'aegis-ads' ), library: { type: 'image' }, multiple: false } );
+			const frame = window.wp.media( { title: __( 'Choose an Image', 'aegis-ads' ), library: { type: 'image' }, multiple: false } );
 			frame.on( 'select', () => onPick( frame.state().get( 'selection' ).first().toJSON() ) );
 			frame.open();
 		}
