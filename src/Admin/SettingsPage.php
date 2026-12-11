@@ -196,7 +196,7 @@ final class SettingsPage {
 	 */
 	private function checklist( string $key, array $options, bool $search = false ): string {
 		$current = array_map( 'strval', (array) Settings::get( $key ) );
-		$html    = $search ? '<input type="search" class="aegis-ui-input aad-checklist-filter" placeholder="' . esc_attr__( 'Filter…', 'aegis-ads' ) . '">' : '';
+		$html    = $search ? '<input type="search" class="aegis-ui-input aad-checklist-filter" aria-label="' . esc_attr__( 'Filter the list', 'aegis-ads' ) . '" placeholder="' . esc_attr__( 'Filter…', 'aegis-ads' ) . '">' : '';
 		$html   .= '<div class="aegis-ui-checks" data-aegis-ui-list="' . esc_attr( $key ) . '">';
 
 		foreach ( $options as $value => $label ) {

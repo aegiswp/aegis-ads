@@ -593,7 +593,7 @@
 		function scopeOption( type, id, ic, name, count, child ) {
 			const current = state.scope.type === type && Number( state.scope.id || 0 ) === Number( id );
 
-			return `<li${ child ? ' class="is-child"' : '' }><button type="button" role="option" class="aad-scope-option${ current ? ' is-current' : '' }" data-action="scope" data-type="${ type }" data-id="${ id }" aria-selected="${ current }"><span class="aegis-ui-icon aegis-ui-icon--sm">${ icon( ic ) }</span><span class="aad-scope-option-name">${ esc( name ) }</span><span class="aad-scope-option-count">${ count }</span></button></li>`;
+			return `<li role="presentation"${ child ? ' class="is-child"' : '' }><button type="button" role="option" class="aad-scope-option${ current ? ' is-current' : '' }" data-action="scope" data-type="${ type }" data-id="${ id }" aria-selected="${ current }"><span class="aegis-ui-icon aegis-ui-icon--sm">${ icon( ic ) }</span><span class="aad-scope-option-name">${ esc( name ) }</span><span class="aad-scope-option-count">${ count }</span></button></li>`;
 		}
 
 		function renderScopeList( filter = '' ) {
@@ -2313,7 +2313,9 @@
 			}
 
 			function options( key, list ) {
-				return list.map( ( [ value, title, hint ] ) => `<label class="aad-setup-opt ${ view[ key ] === value ? 'is-on' : '' }"><input type="radio" name="${ key }" value="${ esc( value ) }" ${ view[ key ] === value ? 'checked' : '' }><span><strong>${ esc( title ) }</strong><small>${ esc( hint ) }</small></span></label>` ).join( '' );
+				const questions = { profile: __( 'How do you want to earn?', 'aegis-ads' ), consent: __( 'Consent', 'aegis-ads' ), first: __( 'Your First Ad', 'aegis-ads' ) };
+
+				return `<div role="radiogroup" aria-label="${ esc( questions[ key ] || '' ) }">${ list.map( ( [ value, title, hint ] ) => `<label class="aad-setup-opt ${ view[ key ] === value ? 'is-on' : '' }"><input type="radio" name="${ key }" value="${ esc( value ) }" ${ view[ key ] === value ? 'checked' : '' }><span><strong>${ esc( title ) }</strong><small>${ esc( hint ) }</small></span></label>` ).join( '' ) }</div>`;
 			}
 
 			let html = '';
@@ -3499,7 +3501,15 @@
 			'keydown',
 			( e ) => {
 				if ( e.key === 'Escape' ) {
+					const toggle = root.querySelector( '.aad-scope-toggle' );
+					const wasOpen = toggle && toggle.getAttribute( 'aria-expanded' ) === 'true';
+
 					closeScope();
+
+					// Keyboard users land back on the button that opened the list.
+					if ( wasOpen ) {
+						toggle.focus();
+					}
 				}
 			},
 			{ signal }

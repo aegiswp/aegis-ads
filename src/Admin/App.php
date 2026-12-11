@@ -255,7 +255,7 @@ final class App {
 		<div class="wrap aegis-admin-page aegis-ui-page aegis-ads-page">
 			<h1 class="screen-reader-text"><?php esc_html_e( 'Advertising', 'aegis-ads' ); ?></h1>
 			<script type="application/json" id="aegis-ads-boot"><?php echo $state; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON_HEX_* escapes markup. ?></script>
-			<div id="aegis-ads-app" class="aegis-ui-frame aad" aria-live="polite">
+			<div id="aegis-ads-app" class="aegis-ui-frame aad">
 				<div class="aegis-ui-loading"><span class="spinner is-active"></span> <?php esc_html_e( 'Loading Ads Manager…', 'aegis-ads' ); ?></div>
 			</div>
 			<div id="aegis-ads-settings" hidden>
