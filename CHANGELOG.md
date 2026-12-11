@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - 2026-10-30
 
+- **Insights:** the new chart with daily figures and Day/Week/Month grouping; Pro can pick a month, a year or two dates.
 Initial release. Requires the Aegis theme and Aegis Dash; Pro features unlock with an Aegis Pro license. Tested up to WordPress 7.1.4.
 
 ### Added

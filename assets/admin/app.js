@@ -272,9 +272,67 @@
 			return options;
 		}
 
+		// Charts from the Aegis Dash kit need a real element, so markup holds a place and
+		// mountCharts() fills it in. Older Dash versions keep the simple SVG charts.
+		const chartData = {};
+
+		function chartHost( name, daily ) {
+			chartData[ name ] = daily;
+			return `<div class="aad-chart-host" data-chart="${ name }"></div>`;
+		}
+
+		function mountCharts() {
+			if ( ! window.aegisChart ) {
+				return;
+			}
+
+			root.querySelectorAll( '[data-chart]' ).forEach( ( host ) => {
+				const daily = chartData[ host.dataset.chart ] || [];
+
+				window.aegisChart.render( host, {
+					labels: daily.map( ( d ) => d.key ),
+					series: [
+						[ 'impressions', __( 'Impressions', 'aegis-ads' ) ],
+						[ 'viewable', __( 'Viewable', 'aegis-ads' ) ],
+						[ 'clicks', __( 'Clicks', 'aegis-ads' ) ],
+					].map( ( [ key, label ] ) => ( { label, values: daily.map( ( d ) => d[ key ] ) } ) ),
+					ariaLabel: __( 'Impressions, viewable impressions, and clicks per day', 'aegis-ads' ),
+					text: chartText(),
+				} );
+			} );
+		}
+
+		function chartText() {
+			return {
+				total: __( 'Total', 'aegis-ads' ),
+				average: __( 'Daily average', 'aegis-ads' ),
+				active: __( 'Days with activity', 'aegis-ads' ),
+				peak: __( 'Peak', 'aegis-ads' ),
+				day: __( 'Day', 'aegis-ads' ),
+				week: __( 'Week', 'aegis-ads' ),
+				month: __( 'Month', 'aegis-ads' ),
+				year: __( 'Year', 'aegis-ads' ),
+				date: __( 'Date', 'aegis-ads' ),
+				table: __( 'Show figures', 'aegis-ads' ),
+				period: __( 'Period', 'aegis-ads' ),
+				days7: __( 'Last 7 days', 'aegis-ads' ),
+				days30: __( 'Last 30 days', 'aegis-ads' ),
+				days90: __( 'Last 90 days', 'aegis-ads' ),
+				days365: __( 'Last 12 months', 'aegis-ads' ),
+				custom: __( 'Custom dates', 'aegis-ads' ),
+				from: __( 'From', 'aegis-ads' ),
+				to: __( 'To', 'aegis-ads' ),
+				apply: __( 'Apply', 'aegis-ads' ),
+			};
+		}
+
 		function chart( daily, metric = 'impressions' ) {
 			if ( ! daily || ! daily.length ) {
 				return '';
+			}
+
+			if ( window.aegisChart ) {
+				return chartHost( 'overview', daily );
 			}
 
 			const max = Math.max( 1, ...daily.map( ( d ) => d[ metric ] ) );
@@ -302,6 +360,10 @@
 		 * @param {Array<{key: string, impressions?: number, viewable?: number, clicks?: number}>} daily Days.
 		 */
 		function lineChart( daily ) {
+			if ( window.aegisChart && daily && daily.length ) {
+				return chartHost( 'insights', daily );
+			}
+
 			const series = [
 				[ 'impressions', __( 'Impressions', 'aegis-ads' ) ],
 				[ 'viewable', __( 'Viewable', 'aegis-ads' ) ],
@@ -877,10 +939,27 @@
 
 			const views = { overview, ads: adsView, placements: placementsView, groups: groupsView, networks: networksView, advertisers: advertisersView, packages: packagesView, adstxt: adsTxtView, insights: insightsView };
 			canvas.innerHTML = views[ state.tab ]();
+			mountCharts();
 
 			if ( state.tab === 'insights' ) {
+				mountPeriod();
 				loadInsights();
 			}
+		}
+
+		function mountPeriod() {
+			const i = state.insights;
+
+			window.aegisChart?.period( root.querySelector( '.aad-period' ), {
+				from: i.from || i.data?.from,
+				to: i.to || i.data?.to,
+				text: chartText(),
+				onChange( from, to ) {
+					i.from = from;
+					i.to = to;
+					loadInsights();
+				},
+			} );
 		}
 
 		let canvasTimer = null;
@@ -2787,7 +2866,7 @@
 					<span class="aad-thumb">${ icon( 'flag' ) }</span>
 					<span class="aad-row-text"><strong>${ esc( c.name ) }</strong><small>${ esc( [ dates || __( 'No end date', 'aegis-ads' ), sprintf( /* translators: %d: number of ads */ __( '%d ads', 'aegis-ads' ), c.ads.length ) ].join( ' · ' ) ) }</small></span>
 				</button>
-				${ progress !== null ? `<span style="width:120px" title="${ esc( num( achieved ) + ' / ' + num( c.goal ) ) }"><span class="aegis-ui-progress"><i style="width:${ progress }%"></i></span></span>` : '' }
+				${ progress !== null ? `<span style="width:120px" title="${ esc( num( achieved ) + ' / ' + num( c.goal ) ) }"><span class="aegis-ui-progress aegis-ui-progress--labeled"><i style="width:${ progress }%" data-label="${ progress }%"></i></span></span>` : '' }
 				<span class="aad-row-meta"><span><b>${ num( c.stats.impressions ) }</b> ${ esc( __( 'impr.', 'aegis-ads' ) ) }</span><span><b>${ num( c.stats.clicks ) }</b> ${ esc( __( 'clicks', 'aegis-ads' ) ) }</span></span>
 				<span class="aegis-ui-pill ${ c.running ? 'aegis-ui-pill--ok' : '' }">${ esc( c.running ? __( 'Running', 'aegis-ads' ) : __( 'Not running', 'aegis-ads' ) ) }</span>
 			</li>`;
@@ -3049,9 +3128,9 @@
 
 			return `
 				<div class="aegis-ui-filters">
-					<div class="aegis-ui-segmented" role="group" aria-label="${ esc( __( 'Date range', 'aegis-ads' ) ) }">${ ranges
+					${ config.pro && window.aegisChart ? '<div class="aad-period"></div>' : `<div class="aegis-ui-segmented" role="group" aria-label="${ esc( __( 'Date range', 'aegis-ads' ) ) }">${ ranges
 						.map( ( [ d, label ] ) => `<button type="button" data-action="insights-days" data-value="${ d }" class="${ i.days === d ? 'is-active' : '' }"${ ! config.pro && d !== 30 ? ' disabled' : '' }>${ esc( label ) }</button>` )
-						.join( '' ) }</div>
+						.join( '' ) }</div>` }
 					<div class="aegis-ui-segmented" role="group" aria-label="${ esc( __( 'Breakdown', 'aegis-ads' ) ) }">${ Object.entries( config.breakdowns )
 						.map( ( [ key, label ] ) => `<button type="button" data-action="insights-by" data-value="${ key }" class="${ i.by === key ? 'is-active' : '' }"${ ! config.pro && key !== 'ad' ? ' disabled' : '' }>${ esc( label ) }</button>` )
 						.join( '' ) }</div>
@@ -3063,7 +3142,13 @@
 
 		function insightsReady() {
 			const i = state.insights;
-			return !! ( i.data && i.data.by === i.by && Number( i.data.days ) === Number( i.days ) && ( i.data.scope || 'all:0' ) === scopeKey() );
+			return !! ( i.data && ( i.data.range || '' ) === rangeKey() && i.data.by === i.by && Number( i.data.days ) === Number( i.days ) && ( i.data.scope || 'all:0' ) === scopeKey() );
+		}
+
+		// The dates asked for, or none for the recent-days presets.
+		function rangeKey() {
+			const i = state.insights;
+			return i.from ? `&from=${ i.from }&to=${ i.to }` : '';
 		}
 
 		function insightsMarkup( report ) {
@@ -3115,7 +3200,8 @@
 			const box = () => root.querySelector( '.aad-insights-body' );
 
 			try {
-				let path = `/insights?days=${ i.days }&by=${ i.by }`;
+				const range = rangeKey();
+				let path = `/insights?days=${ i.days }&by=${ i.by }${ range }`;
 
 				if ( state.scope.type === 'advertiser' ) {
 					path += '&advertiser=' + state.scope.id;
@@ -3127,6 +3213,7 @@
 
 				const report = await api( path );
 				report.days = i.days;
+				report.range = range;
 				report.scope = scopeKey();
 				i.data = report;
 			} catch ( error ) {
@@ -3141,6 +3228,7 @@
 			}
 
 			box().innerHTML = insightsMarkup( i.data );
+			mountCharts();
 		}
 
 		function palette() {
@@ -3742,6 +3830,7 @@
 
 					case 'insights-days':
 						state.insights.days = Number( el.dataset.value );
+						state.insights.from = '';
 						renderCanvas();
 						break;
 
