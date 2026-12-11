@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow
+
+name: CI
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main, dev ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Reject forbidden paths
+        run: |
+          forbidden='node_modules|^vendor/|/bin/|(^|/)tmp-|(^|/)_tmp_'
+          if git ls-files | grep -E "$forbidden"; then
+            echo "::error::Forbidden paths are tracked in Git"
+            exit 1
+          fi
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          # The minimum version the plugin supports, so newer-only syntax fails here.
+          php-version: '8.1'
+          extensions: mbstring, intl, dom, curl, json, libxml, xml, xmlwriter
+          tools: composer
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: Audit Composer dependencies
+        run: composer audit --no-interaction
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish --no-interaction
+
+      - name: PHP syntax
+        run: |
+          find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: PHPCS (WordPress Coding Standards)
+        run: vendor/bin/phpcs
+
+      - name: Validate JSON
+        run: |
+          for f in sample/aegis-ads.json blocks/*/block.json; do
+            php -r 'json_decode(file_get_contents($argv[1])); exit(json_last_error() ? 1 : 0);' "$f" || { echo "::error file=$f::Invalid JSON"; exit 1; }
+          done
+
+      - name: Versions match
+        run: |
+          header=$(grep -m1 -oP '^\s*\*\s*Version:\s*\K\S+' aegis-ads.php)
+          constant=$(grep -m1 -oP "const VERSION\s*=\s*'\K[^']+" aegis-ads.php)
+          stable=$(grep -m1 -oP '^Stable tag:\s*\K\S+' readme.txt)
+          echo "header=$header constant=$constant stable=$stable"
+          test "$header" = "$constant"
+          test "$header" = "$stable"
+          grep -q "^## \[$header\]" CHANGELOG.md
+
+      - name: Required plugin files
+        run: |
+          test -f aegis-ads.php
+          test -f uninstall.php
+          test -f index.php
+          test -f readme.txt
+          test -f LICENSE
+          test -f src/autoload.php
+          test -f sample/aegis-ads.json

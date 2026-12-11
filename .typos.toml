@@ -1,0 +1,39 @@
+# Typos configuration for Aegis Ads
+# https://github.com/crate-ci/typos
+
+[files]
+extend-exclude = [
+    "vendor/",
+    "node_modules/",
+    "docs/",
+    "patterns/",
+    "sample/",
+    "*.min.js",
+    "*.min.css",
+    "*.js.map",
+    "*.css.map",
+    "*.lock",
+    "languages/*.po",
+    "languages/*.mo",
+    "languages/*.pot",
+]
+
+[default]
+extend-ignore-identifiers-re = [
+    "wpdb",
+    "wptrt",
+    "phpcs",
+    "WPCS",
+    "aad",
+    "gpt",
+    "googletag",
+]
+extend-ignore-re = [
+    "icon-[0-9a-f]+",
+    "pub-[0-9]+",
+    "ca-pub-[0-9]+",
+]
+
+[default.extend-words]
+colour = "colour"
+colours = "colours"

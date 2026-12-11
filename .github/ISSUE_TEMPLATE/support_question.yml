@@ -1,0 +1,48 @@
+name: Support/Question
+description: Ask a question about Aegis Ads.
+labels:
+  - question
+  - support
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening a support request, check the [Aegis Ads handbook](https://www.atmostfear-entertainment.com/docs/aegis/plugin/ads/).
+        **For bugs**, use the Bug Report template instead.
+        **Never paste network API keys, OAuth secrets, or advertiser report links.**
+
+  - type: textarea
+    id: help
+    attributes:
+      label: What do you need help with?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps you have tried
+    validations:
+      required: false
+
+  - type: input
+    id: wp-version
+    attributes:
+      label: WordPress Version
+    validations:
+      required: false
+
+  - type: input
+    id: ads-version
+    attributes:
+      label: Aegis Ads Version
+    validations:
+      required: false
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Free Aegis Plugin Version
+    validations:
+      required: false

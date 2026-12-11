@@ -1,0 +1,18 @@
+# Default reviewers for Aegis Ads
+* @aegiswp/core-team
+
+.github/ @aegiswp/core-team
+composer.json @aegiswp/core-team
+phpcs.xml @aegiswp/core-team
+aegis-ads.php @aegiswp/core-team
+uninstall.php @aegiswp/core-team
+src/ @aegiswp/core-team
+assets/ @aegiswp/core-team
+blocks/ @aegiswp/core-team
+patterns/ @aegiswp/core-team
+sample/ @aegiswp/core-team
+readme.txt @aegiswp/core-team
+README.md @aegiswp/core-team
+CONTRIBUTING.md @aegiswp/core-team
+CHANGELOG.md @aegiswp/core-team
+CODE_OF_CONDUCT.md @aegiswp/core-team

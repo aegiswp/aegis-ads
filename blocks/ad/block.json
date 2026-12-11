@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "aegis-ads/ad",
+	"category": "aegis-ads",
+	"textdomain": "aegis-ads",
+	"title": "Ad Slot",
+	"icon": "megaphone",
+	"description": "Show an ad or a group of ads. Without an ad it is a placeholder that only site managers see.",
+	"keywords": [
+		"ad",
+		"advertisement",
+		"banner",
+		"sponsor",
+		"adsense",
+		"ad manager",
+		"placeholder"
+	],
+	"attributes": {
+		"ad": {
+			"type": "string",
+			"default": ""
+		},
+		"size": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"enum": [
+				"default",
+				"hide",
+				"custom"
+			],
+			"default": "default"
+		},
+		"labelText": {
+			"type": "string",
+			"default": ""
+		},
+		"devices": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"left",
+			"center",
+			"right",
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "aegis-ads-blocks",
+	"style": "aegis-ads"
+}

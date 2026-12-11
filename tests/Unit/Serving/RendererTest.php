@@ -1,0 +1,154 @@
+<?php
+declare( strict_types=1 );
+
+namespace AegisAds\Tests\Unit\Serving;
+
+use Aegis\Ads\Ads\Renderer;
+use Aegis\Ads\Networks\Networks;
+use AegisTests\Framework\Wp;
+use AegisAds\Tests\Support\ServingState;
+use AegisAds\Tests\Support\ServingTestCase;
+use ReflectionProperty;
+
+/**
+ * One build per creative, safe inline CSS/JS, and the Amazon tag rule.
+ */
+final class RendererTest extends ServingTestCase {
+
+	// A PHP ad is printed by an add-on through aegis_ads_creative, so each filter run is one build.
+	private function php_ad( int $id, array $extra = array() ): void {
+		Wp::$filter_results['aegis_ads_creative'] = 'built';
+		ServingState::ad( $id, array_merge( array( 'type' => 'php' ), $extra ) );
+	}
+
+	private function runs( int $id ): int {
+		return count(
+			array_filter(
+				Wp::$filters_applied,
+				static fn ( array $applied ): bool => $applied['tag'] === 'aegis_ads_creative' && $applied['args'][1]['id'] === $id
+			)
+		);
+	}
+
+	private function amazon_tag( string $tag ): void {
+		( new ReflectionProperty( Networks::class, 'cache' ) )->setValue(
+			null,
+			array(
+				'affiliate' => array(
+					'enabled'    => '1',
+					'amazon_tag' => $tag,
+				),
+			)
+		);
+	}
+
+	public function test_a_php_ad_runs_once_per_render(): void {
+		$this->php_ad( 7 );
+
+		$html = Renderer::render( \Aegis\Ads\Ads\Ad::get( 7 ), 'manual' );
+
+		$this->assertStringContainsString( 'built', $html );
+		$this->assertSame( 1, $this->runs( 7 ), 'The creative must not be built once to test it and again to print it.' );
+	}
+
+	public function test_each_ad_in_a_fallback_chain_is_built_once(): void {
+		$this->php_ad( 7, array( 'fallback' => 8 ) );
+		$this->php_ad( 8 );
+
+		$html = Renderer::render( \Aegis\Ads\Ads\Ad::get( 7 ), 'manual' );
+
+		$this->assertStringContainsString( 'aegis-ad__fallback', $html );
+		$this->assertSame( 1, $this->runs( 7 ) );
+		$this->assertSame( 1, $this->runs( 8 ) );
+	}
+
+	public function test_a_held_ad_hands_over_to_its_fallback_without_building_it_twice(): void {
+		$this->php_ad( 7, array( 'once' => '1', 'fallback' => 8 ) );
+		$this->php_ad( 8 );
+		Renderer::claim( \Aegis\Ads\Ads\Ad::get( 7 ) );
+
+		$html = Renderer::render( \Aegis\Ads\Ads\Ad::get( 7 ), 'manual' );
+
+		$this->assertStringContainsString( 'built', $html );
+		$this->assertSame( 0, $this->runs( 7 ), 'An ad that is held back must not run at all.' );
+		$this->assertSame( 1, $this->runs( 8 ) );
+	}
+
+	public function test_choose_returns_the_creative_it_built(): void {
+		$this->php_ad( 7 );
+		$stack = array();
+
+		$picked = Renderer::choose( \Aegis\Ads\Ads\Ad::get( 7 ), true, $stack );
+
+		$this->assertSame( 'built', $picked['creative'] );
+		$this->assertSame( 7, $picked['ad']['id'] );
+		$this->assertSame( 1, $this->runs( 7 ) );
+	}
+
+	public function test_an_empty_creative_falls_through_to_the_fallback(): void {
+		ServingState::ad( 7, array( 'type' => 'html', 'html' => '', 'fallback' => 8 ) );
+		ServingState::ad( 8, array( 'type' => 'html', 'html' => '<p>backup</p>' ) );
+
+		$html = Renderer::render( \Aegis\Ads\Ads\Ad::get( 7 ), 'manual' );
+
+		$this->assertStringContainsString( '<p>backup</p>', $html );
+		$this->assertStringContainsString( 'data-aegis-ad="8"', $html );
+	}
+
+	public function test_ad_css_and_js_cannot_close_their_elements(): void {
+		ServingState::ad(
+			7,
+			array(
+				'type' => 'html',
+				'html' => '<p>x</p>',
+				'css'  => 'a{}</</stylestyle><img src=x onerror=alert(1)>',
+				'js'   => 'x();</scr</scriptipt><img src=x>',
+			)
+		);
+
+		$html = Renderer::render( \Aegis\Ads\Ads\Ad::get( 7 ), 'manual' );
+
+		$this->assertSame( 1, substr_count( strtolower( $html ), '</style' ), 'Only the closing tag the renderer prints.' );
+		$this->assertSame( 1, substr_count( strtolower( $html ), '</script' ), 'Only the closing tag the renderer prints.' );
+		$this->assertStringContainsString( '<style>a{}', $html );
+	}
+
+	public function test_amazon_links_get_the_tag_once(): void {
+		$this->amazon_tag( 'mysite-20' );
+
+		$this->assertSame( 'https://www.amazon.com/dp/B00?tag=mysite-20', Renderer::affiliate_url( 'https://www.amazon.com/dp/B00' ) );
+		$this->assertSame( 'https://www.amazon.co.uk/dp/B00?tag=mysite-20', Renderer::affiliate_url( 'https://www.amazon.co.uk/dp/B00' ) );
+		$this->assertSame( 'https://www.amazon.com/dp/B00?ref=1&tag=other-21', Renderer::affiliate_url( 'https://www.amazon.com/dp/B00?ref=1&tag=other-21' ), 'An existing tag is kept.' );
+	}
+
+	public function test_a_parameter_that_only_ends_in_tag_is_not_a_tag(): void {
+		$this->amazon_tag( 'mysite-20' );
+
+		$tagged = Renderer::affiliate_url( 'https://www.amazon.com/dp/B00?utm_tag=x&stag=y' );
+
+		$this->assertStringContainsString( 'tag=mysite-20', $tagged );
+		$this->assertStringContainsString( 'utm_tag=x', $tagged );
+	}
+
+	public function test_only_real_amazon_hosts_are_tagged(): void {
+		$this->amazon_tag( 'mysite-20' );
+
+		$this->assertSame( 'https://amzn.to/3xyz', Renderer::affiliate_url( 'https://amzn.to/3xyz' ) );
+		$this->assertSame( 'https://amazon.evil.com/dp/B00', Renderer::affiliate_url( 'https://amazon.evil.com/dp/B00' ) );
+		$this->assertSame( 'https://example.com/?x=amazon.com', Renderer::affiliate_url( 'https://example.com/?x=amazon.com' ) );
+	}
+
+	public function test_no_tag_is_added_without_a_configured_tag(): void {
+		$this->amazon_tag( '' );
+
+		$this->assertSame( 'https://www.amazon.com/dp/B00', Renderer::affiliate_url( 'https://www.amazon.com/dp/B00' ) );
+	}
+
+	public function test_cloaked_ads_link_to_the_cloak_address_and_keep_rel(): void {
+		$this->amazon_tag( 'mysite-20' );
+
+		$this->assertSame( 'https://example.test/?aegis_go=7', Renderer::href( array( 'id' => 7, 'cloak' => '1', 'url' => 'https://www.amazon.com/dp/B00' ) ) );
+		$this->assertSame( 'noopener sponsored nofollow', Renderer::rel( array( 'sponsored' => '1', 'nofollow' => '1' ) ) );
+		$this->assertSame( 'noopener', Renderer::rel( array( 'sponsored' => '0' ) ) );
+	}
+}

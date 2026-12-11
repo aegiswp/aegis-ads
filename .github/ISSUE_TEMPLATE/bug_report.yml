@@ -1,0 +1,110 @@
+name: Bug Report
+description: Report a bug in Aegis Ads.
+labels:
+  - "[Type] Bug"
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thank you for helping improve Aegis Ads.**
+        Free-plugin bugs belong in [aegiswp/plugin](https://github.com/aegiswp/plugin). Theme bugs belong in [aegiswp/theme](https://github.com/aegiswp/theme).
+        **Never paste network API keys, OAuth secrets, or advertiser report links.**
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+    validations:
+      required: true
+
+  - type: dropdown
+    id: location
+    attributes:
+      label: Where does this occur?
+      options:
+        - Frontend (Live Site)
+        - Block Editor
+        - Ads Manager (Aegis → Advertising)
+        - Settings
+        - Both frontend and admin
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Ads / ad types
+        - Placements / targeting
+        - Networks / ads.txt / consent
+        - Advertisers / campaigns / packages / sponsored content
+        - Insights / reports
+        - Blocks / patterns / Advertising panel
+        - Suppression / settings
+        - Other / unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: input
+    id: network
+    attributes:
+      label: Ad network involved
+      placeholder: "Google Ad Manager, AdSense, none…"
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: "### Environment"
+
+  - type: input
+    id: wp-version
+    attributes:
+      label: WordPress Version
+    validations:
+      required: true
+
+  - type: input
+    id: ads-version
+    attributes:
+      label: Aegis Ads Version
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Free Aegis Plugin Version
+    validations:
+      required: true
+
+  - type: input
+    id: theme-version
+    attributes:
+      label: Aegis Theme Version
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Browser console errors, caching or consent plugins, screenshots.
+    validations:
+      required: false

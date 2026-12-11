@@ -1,0 +1,55 @@
+name: Feature Request
+description: Suggest an idea for Aegis Ads.
+labels:
+  - "[Type] Feature"
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thank you for suggesting an improvement to Aegis Ads.**
+        Free-plugin features belong in [aegiswp/plugin](https://github.com/aegiswp/plugin).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your feature request related to a problem?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Feature scope
+      options:
+        - Ads / ad types
+        - Placements / targeting
+        - Ad networks / header bidding / ads.txt
+        - Direct sales (advertisers, campaigns, packages, media kit)
+        - Insights / reports
+        - Blocks / patterns
+        - Developer API (hooks, REST, template tags)
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you would like
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+    validations:
+      required: false

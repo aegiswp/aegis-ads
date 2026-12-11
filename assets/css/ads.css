@@ -1,0 +1,721 @@
+/**
+ * Aegis Ads — ads, slots, overlays, and sponsor credits.
+ *
+ * Colors and type come from theme.json presets, so ads follow the theme in light and
+ * dark mode. No gradients, animations, or transitions.
+ *
+ * @package Aegis\Ads
+ */
+
+.aegis-ad {
+	position: relative;
+	--aegis-ad-muted: var(--wp--preset--color--neutral-600, #5e5e5e);
+	--aegis-ad-border: var(--wp--preset--color--neutral-200, #e0e0e0);
+	--aegis-ad-surface: var(--wp--preset--color--neutral-50, #f6f7f7);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: var(--aegis-ad-min-height, 0);
+	/* Padding, not margin: themes clear sibling margin-top, which would let the ad touch the block above. */
+	padding-block: var(--wp--preset--spacing--sm, 1.25rem);
+	text-align: center;
+}
+
+.aegis-ad.alignleft {
+	align-items: flex-start;
+	text-align: left;
+}
+
+.aegis-ad.alignright {
+	align-items: flex-end;
+	text-align: right;
+}
+
+.aegis-click-shield {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	background: transparent;
+}
+
+.aegis-click-shield.is-fixed {
+	position: fixed;
+	inset: auto;
+	z-index: 2147483646;
+}
+
+.aegis-ad__label {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--aegis-ad-muted);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.aegis-ad__inner {
+	max-width: 100%;
+}
+
+.aegis-ad__inner > :first-child {
+	margin-top: 0;
+}
+
+.aegis-ad__inner > :last-child {
+	margin-bottom: 0;
+}
+
+.aegis-ad__link {
+	display: inline-block;
+	line-height: 0;
+}
+
+.aegis-ad__image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	/* Set from the chosen size, so the space is held even before the file arrives. */
+	aspect-ratio: var(--aegis-ad-ratio, auto);
+}
+
+.aegis-ad__slot {
+	max-width: 100%;
+}
+
+/* Network slots: center iframes and keep them inside narrow columns. */
+.aegis-ad__slot iframe {
+	max-width: 100%;
+	vertical-align: top;
+}
+
+.aegis-ad__slot:empty {
+	min-height: inherit;
+}
+
+/* Text ads take the theme's type and buttons. */
+.aegis-ad--text .aegis-ad__inner {
+	width: 100%;
+	max-width: 640px;
+	padding: var(--wp--preset--spacing--sm, 1.25rem);
+	border: 1px solid var(--aegis-ad-border);
+	border-radius: 8px;
+	text-align: left;
+}
+
+.aegis-ad__text {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.aegis-ad__text p {
+	margin: 0;
+}
+
+.aegis-ad__headline {
+	font-size: var(--wp--preset--font-size--20, 1.25rem);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.aegis-ad__body {
+	color: var(--aegis-ad-muted);
+}
+
+.aegis-ad__text .wp-block-buttons {
+	margin-top: 4px;
+}
+
+/* Block ads span their container like any section. */
+.aegis-ad--block {
+	align-items: stretch;
+	text-align: initial;
+}
+
+.aegis-ad--block .aegis-ad__label {
+	text-align: center;
+}
+
+.aegis-ad--block .aegis-ad__inner {
+	width: 100%;
+}
+
+/* Device targeting. */
+@media (max-width: 599px) {
+	.aegis-ad--hide-mobile {
+		display: none !important;
+	}
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+	.aegis-ad--hide-tablet {
+		display: none !important;
+	}
+}
+
+@media (min-width: 1024px) {
+	.aegis-ad--hide-desktop {
+		display: none !important;
+	}
+}
+
+/* Ad Slot block wrapper. */
+.aegis-ad-slot {
+	max-width: 100%;
+}
+
+.aegis-ad-slot.aligncenter,
+.aegis-ad-slot:not(.alignleft):not(.alignright) {
+	margin-inline: auto;
+}
+
+.aegis-ad-slot > .aegis-ad,
+.aegis-ad-section .aegis-ad,
+.aegis-ad-feed-item > .aegis-ad,
+.aegis-overlay .aegis-ad {
+	padding-block: 0;
+}
+
+/* A slot with no ad yet: site managers and the editor only. */
+.aegis-ad-placeholder,
+.aegis-ad__preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: min(100%, var(--aegis-ad-w, 100%));
+	min-height: var(--aegis-ad-h, 90px);
+	margin-inline: auto;
+	padding: 12px;
+	border: 1px dashed var(--wp--preset--color--neutral-400, #a7a7a7);
+	border-radius: 4px;
+	background: var(--wp--preset--color--neutral-50, #f6f7f7);
+	color: var(--wp--preset--color--neutral-600, #5e5e5e);
+	font-size: 13px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.aegis-ad__preview {
+	width: 100%;
+	min-width: 240px;
+}
+
+/* In-feed item between posts. */
+.aegis-ad-feed-item {
+	list-style: none;
+}
+
+.aegis-ad-feed-item > .aegis-ad {
+	padding-block: 0;
+}
+
+/* -------------------------------------------------------------------------- *
+ * Overlays
+ * -------------------------------------------------------------------------- */
+
+.aegis-overlay[hidden] {
+	display: none !important;
+}
+
+.aegis-overlay .aegis-ad {
+	padding-block: 0;
+}
+
+.aegis-overlay__box {
+	position: relative;
+	box-sizing: border-box;
+	max-width: 100%;
+	background: var(--wp--preset--color--neutral-0, #fff);
+	color: var(--wp--preset--color--neutral-950, #1e1e1e);
+}
+
+.aegis-overlay__close {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--wp--preset--color--neutral-0, #fff);
+	color: inherit;
+	cursor: pointer;
+}
+
+.aegis-overlay__close:hover,
+.aegis-overlay__close:focus-visible {
+	background: var(--wp--preset--color--neutral-100, #f0f0f0);
+}
+
+.aegis-overlay__close:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 1px;
+}
+
+.aegis-overlay--popup {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: color-mix(in srgb, var(--wp--preset--color--neutral-950, #1e1e1e) 60%, transparent);
+}
+
+.aegis-overlay--popup .aegis-overlay__box {
+	width: auto;
+	max-width: min(100%, 760px);
+	max-height: calc(100vh - 32px);
+	padding: 40px 16px 16px;
+	border-radius: 8px;
+	overflow: auto;
+}
+
+.aegis-overlay--slidein {
+	position: fixed;
+	bottom: 16px;
+	z-index: 99999;
+	max-width: calc(100vw - 32px);
+}
+
+.aegis-overlay--slidein.aegis-overlay--right {
+	right: 16px;
+}
+
+.aegis-overlay--slidein.aegis-overlay--left {
+	left: 16px;
+}
+
+.aegis-overlay--slidein .aegis-overlay__box {
+	padding: 36px 12px 12px;
+	border: 1px solid var(--wp--preset--color--neutral-200, #e0e0e0);
+	border-radius: 8px;
+	box-shadow: var(--wp--preset--shadow--lg, 0 8px 32px color-mix(in srgb, var(--wp--preset--color--neutral-950, #1e1e1e) 16%, transparent));
+}
+
+.aegis-overlay--sticky {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 99998;
+}
+
+.aegis-overlay--sticky .aegis-overlay__box {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	padding: 4px 44px;
+	border-top: 1px solid var(--wp--preset--color--neutral-200, #e0e0e0);
+	box-shadow: 0 -4px 16px color-mix(in srgb, var(--wp--preset--color--neutral-950, #1e1e1e) 8%, transparent);
+}
+
+.aegis-overlay--sticky .aegis-ad__label {
+	display: none;
+}
+
+/* Keep the page's last content clear of the sticky bar (themes may lock body padding). */
+body.has-aegis-sticky-ad::after {
+	content: "";
+	display: block;
+	height: var(--aegis-sticky-height, 0);
+}
+
+.aegis-overlay--rails {
+	position: fixed;
+	top: 50%;
+	z-index: 50;
+	display: none;
+	transform: translateY(-50%);
+}
+
+.aegis-overlay--rails.aegis-overlay--left {
+	left: 8px;
+}
+
+.aegis-overlay--rails.aegis-overlay--right {
+	right: 8px;
+}
+
+@media (min-width: 1600px) {
+	.aegis-overlay--rails {
+		display: block;
+	}
+}
+
+/* Ad-block message (Aegis Pro). */
+.aegis-adblock-notice {
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	left: 16px;
+	z-index: 100001;
+	box-sizing: border-box;
+	max-width: 560px;
+	margin-inline: auto;
+	padding: 20px 48px 20px 20px;
+	border: 1px solid var(--wp--preset--color--neutral-200, #e0e0e0);
+	border-radius: 8px;
+	background: var(--wp--preset--color--neutral-0, #fff);
+	color: var(--wp--preset--color--neutral-950, #1e1e1e);
+	box-shadow: var(--wp--preset--shadow--lg, 0 8px 32px color-mix(in srgb, var(--wp--preset--color--neutral-950, #1e1e1e) 16%, transparent));
+}
+
+.aegis-adblock-notice h2 {
+	margin: 0 0 6px;
+	font-size: var(--wp--preset--font-size--20, 1.25rem);
+}
+
+.aegis-adblock-notice p {
+	margin: 0;
+}
+
+/* -------------------------------------------------------------------------- *
+ * Sponsored content
+ * -------------------------------------------------------------------------- */
+
+.aegis-sponsor {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	margin-bottom: var(--wp--preset--spacing--sm, 1.25rem);
+	font-size: var(--wp--preset--font-size--14, 0.875rem);
+}
+
+.aegis-sponsor p {
+	margin: 0;
+}
+
+.aegis-sponsor__logo {
+	max-width: 140px;
+	max-height: 36px;
+	width: auto;
+	height: auto;
+}
+
+.aegis-sponsor__label {
+	color: var(--wp--preset--color--neutral-600, #5e5e5e);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.aegis-sponsor__disclosure {
+	flex-basis: 100%;
+	color: var(--wp--preset--color--neutral-600, #5e5e5e);
+}
+
+.aegis-sponsor.is-empty {
+	opacity: 0.6;
+}
+
+/* -------------------------------------------------------------------------- *
+ * Pattern helpers
+ * -------------------------------------------------------------------------- */
+
+.aegis-ad-tag {
+	color: var(--wp--preset--color--neutral-600, #5e5e5e);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.aegis-ad-note {
+	color: var(--wp--preset--color--neutral-600, #5e5e5e);
+}
+
+/*
+ * Patterns keep the theme's page margin between themselves and the next block.
+ * Inside a rendered ad, the ad's own padding is the gap, so the pattern margin is removed.
+ * A hook placement is a direct child of .wp-site-blocks, where sibling margin-top is cleared,
+ * so it is inset with padding and kept inside the wide measure.
+ */
+:root .aegis-ad-section,
+:root .aegis-ad-creative {
+	box-sizing: border-box;
+	margin-block: var(--wp--preset--spacing--sm, 1.25rem);
+}
+
+:root .aegis-ad-creative,
+:root .alignwide.aegis-ad-section,
+:root .aegis-ad-break {
+	max-width: var(--wp--style--global--wide-size, min(100% - (var(--wp--preset--spacing--sm, 1.25rem) * 2), 1360px));
+	margin-inline: auto;
+}
+
+:root .aegis-ad-break {
+	max-width: var(--wp--style--global--content-size, min(100% - (var(--wp--preset--spacing--sm, 1.25rem) * 2), 780px));
+}
+
+.aegis-ad__inner > .aegis-ad-section,
+.aegis-ad__inner > .aegis-ad-creative {
+	max-width: none;
+	margin-block: 0;
+	margin-inline: 0;
+}
+
+.wp-site-blocks > .aegis-ad {
+	box-sizing: border-box;
+	width: min(100% - (var(--wp--preset--spacing--sm, 1.25rem) * 2), var(--wp--style--global--wide-size, 1360px));
+	margin-inline: auto;
+	padding-block: var(--wp--preset--spacing--ml, 2.5rem);
+}
+
+.aegis-ad-section .aegis-ad-slot {
+	margin-block: 0;
+}
+
+.aegis-ads-icon-tile {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 48px;
+	height: 48px;
+	padding: 12px;
+	border-radius: 8px;
+	background: var(--wp--preset--color--primary-50, #eef1fd);
+	color: var(--wp--preset--color--primary-600, #3858e9);
+}
+
+.aegis-ads-icon-tile svg {
+	width: 24px;
+	height: 24px;
+	fill: currentColor;
+}
+
+.aegis-packages {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.aegis-packages__card,
+.aegis-packages__bookings li {
+	border: 1px solid var(--wp--preset--color--neutral-200, #dcdcde);
+	border-radius: 8px;
+	padding: 1.25rem;
+}
+
+.aegis-packages__price {
+	font-size: 1.5rem;
+	font-weight: 600;
+}
+
+.aegis-packages__form {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.aegis-packages__form label {
+	display: grid;
+	gap: 0.25rem;
+}
+
+.aegis-packages__form input,
+.aegis-packages__form button {
+	max-width: 28rem;
+}
+
+.aegis-packages__bookings {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 1rem;
+}
+
+.aegis-packages__bookings img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-top: 0.75rem;
+}
+
+/* Slider, grid, parallax, and page skin. Slides change instantly; parallax follows the scroll. */
+
+.aegis-slider__slide[hidden] {
+	display: none;
+}
+
+.aegis-slider__nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding-bottom: var(--wp--preset--spacing--sm, 1rem);
+}
+
+.aegis-slider__prev,
+.aegis-slider__next,
+.aegis-slider__pause,
+.aegis-slider__dot {
+	border: 1px solid var(--aegis-ad-border, #e0e0e0);
+	background: var(--wp--preset--color--neutral-0, #fff);
+	color: inherit;
+	cursor: pointer;
+}
+
+.aegis-slider__prev,
+.aegis-slider__next,
+.aegis-slider__pause {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border-radius: 999px;
+}
+
+/* A 24px target around an 8px dot. */
+.aegis-slider__dot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+}
+
+.aegis-slider__dot::before {
+	content: "";
+	width: 0.5rem;
+	height: 0.5rem;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+}
+
+.aegis-slider__dot.is-current::before {
+	background: currentColor;
+}
+
+.aegis-slider__pause[hidden],
+.aegis-slider__pause .aegis-slider__icon-play,
+.aegis-slider__pause.is-paused .aegis-slider__icon-pause {
+	display: none;
+}
+
+.aegis-slider__pause.is-paused .aegis-slider__icon-play {
+	display: inline;
+}
+
+.aegis-slider__prev:focus-visible,
+.aegis-slider__next:focus-visible,
+.aegis-slider__pause:focus-visible,
+.aegis-slider__dot:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.aegis-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--aegis-grid-columns, 3), minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--sm, 1rem);
+	align-items: start;
+}
+
+.aegis-grid > .aegis-ad {
+	padding-block: 0;
+}
+
+@media (max-width: 781px) {
+	.aegis-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.aegis-parallax {
+	position: relative;
+	overflow: hidden;
+	margin-block: var(--wp--preset--spacing--sm, 1.25rem);
+}
+
+.aegis-parallax__layer {
+	position: absolute;
+	inset: -30% 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.aegis-parallax .aegis-ad {
+	width: 100%;
+	padding-block: 0;
+}
+
+.aegis-parallax .aegis-ad__image {
+	width: 100%;
+	height: auto;
+}
+
+.aegis-overlay--skin .aegis-ad {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	display: block;
+	padding: 0;
+	min-height: 0;
+	pointer-events: none;
+}
+
+.aegis-overlay--skin .aegis-ad__inner {
+	height: 100%;
+}
+
+.aegis-skin__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+}
+
+.aegis-skin__side {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	z-index: 2;
+	width: max(0px, calc((100% - min(100%, var(--wp--style--global--wide-size, 1200px))) / 2));
+	pointer-events: auto;
+}
+
+.aegis-skin__side--left {
+	left: 0;
+}
+
+.aegis-skin__side--right {
+	right: 0;
+}
+
+.aegis-overlay--skin .aegis-overlay__close {
+	position: fixed;
+	top: 8px;
+	right: 8px;
+	z-index: 99990;
+}
+
+@media (min-width: 1280px) {
+	body.aegis-has-skin .wp-site-blocks {
+		position: relative;
+		z-index: 1;
+		max-width: var(--wp--style--global--wide-size, 1200px);
+		margin-inline: auto;
+		background-color: var(--wp--preset--color--neutral-0, #fff);
+	}
+}
+

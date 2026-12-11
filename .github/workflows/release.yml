@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow
+
+name: Release Aegis Ads
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Validate Release Tag Format
+        env:
+          GIT_REF: ${{ github.ref }}
+        run: |
+          TAG="${GIT_REF#refs/tags/}"
+
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]; then
+            echo "::error::Invalid tag format: $TAG. Expected semantic versioning like v1.2.3 or v1.2.3-rc1"
+            exit 1
+          fi
+          echo "RELEASE_TAG=$TAG" >> $GITHUB_ENV
+          echo "RELEASE_VERSION=${TAG#v}" >> $GITHUB_ENV
+
+      - name: Checkout Code
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Install System Dependencies
+        run: sudo apt-get update && sudo apt-get install gettext rsync -y
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          tools: composer
+
+      - name: Install Composer Dependencies (dev, for validation)
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Run Pre-Release Validation
+        run: |
+          vendor/bin/phpcs
+          composer validate --no-check-publish --no-interaction
+
+      - name: Tag matches plugin version
+        run: |
+          header=$(grep -m1 -oP '^\s*\*\s*Version:\s*\K\S+' aegis-ads.php)
+          constant=$(grep -m1 -oP "const VERSION\s*=\s*'\K[^']+" aegis-ads.php)
+          stable=$(grep -m1 -oP '^Stable tag:\s*\K\S+' readme.txt)
+          for v in "$header" "$constant" "$stable"; do
+            if [ "$v" != "$RELEASE_VERSION" ]; then
+              echo "::error::Tag $RELEASE_TAG does not match plugin version ($header / $constant / $stable)"
+              exit 1
+            fi
+          done
+
+      - name: Compile Translations
+        run: |
+          mkdir -p languages
+          for po in languages/*.po; do
+            if [ -f "$po" ]; then
+              msgfmt "$po" -o "${po%.po}.mo"
+            fi
+          done
+
+      - name: Package plugin (installable build only)
+        id: package_plugin
+        run: |
+          PLUGIN_SLUG="aegis-ads"
+          rm -rf "$PLUGIN_SLUG" "${PLUGIN_SLUG}.zip" "${PLUGIN_SLUG}.zip.sha256"
+
+          mkdir -p "$PLUGIN_SLUG"
+          # Excludes: .distignore. No vendor/ (Composer is dev-only for this plugin).
+          rsync -am ./ "$PLUGIN_SLUG"/ --exclude-from='.distignore'
+
+          test -f "$PLUGIN_SLUG/aegis-ads.php"
+          test -f "$PLUGIN_SLUG/uninstall.php"
+          test -f "$PLUGIN_SLUG/index.php"
+          test -f "$PLUGIN_SLUG/readme.txt"
+          test -f "$PLUGIN_SLUG/src/autoload.php"
+          test -f "$PLUGIN_SLUG/sample/aegis-ads.json"
+          test -d "$PLUGIN_SLUG/assets"
+          test -d "$PLUGIN_SLUG/blocks"
+          test -d "$PLUGIN_SLUG/patterns"
+          test ! -e "$PLUGIN_SLUG/.github"
+          test ! -e "$PLUGIN_SLUG/docs"
+          test ! -e "$PLUGIN_SLUG/vendor"
+          test ! -e "$PLUGIN_SLUG/composer.json"
+          test ! -e "$PLUGIN_SLUG/phpcs.xml"
+
+          echo "Files in dist: $(find "$PLUGIN_SLUG" -type f | wc -l)"
+          zip -r "${PLUGIN_SLUG}.zip" "$PLUGIN_SLUG"
+          unzip -l "${PLUGIN_SLUG}.zip" | grep -q "aegis-ads/aegis-ads.php"
+
+          sha256sum "${PLUGIN_SLUG}.zip" > "${PLUGIN_SLUG}.zip.sha256"
+          cat "${PLUGIN_SLUG}.zip.sha256"
+
+          echo "zip_path=${PLUGIN_SLUG}.zip" >> $GITHUB_OUTPUT
+          echo "checksum_path=${PLUGIN_SLUG}.zip.sha256" >> $GITHUB_OUTPUT
+
+      - name: Create GitHub Release (Draft)
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          files: |
+            aegis-ads.zip
+            aegis-ads.zip.sha256
+          draft: true
+          generate_release_notes: true
+          body: |
+            ## Release Information
+            **Tag**: ${{ env.RELEASE_TAG }}
+            **Status**: Draft (awaiting review)
+
+            ### Install
+            Download `aegis-ads.zip`, upload via **Plugins → Add New → Upload Plugin**, or unzip to `wp-content/plugins/aegis-ads/`.
+            Requires the Aegis theme (or a child theme of it) and the free Aegis Dash plugin, both active. Pro features need Aegis Pro.
+
+            ### Updates
+            Sites with Aegis Ads installed see this version in **Dashboard → Updates** once the release is published. The updater downloads the `aegis-ads.zip` asset, so keep that file name.
+
+            ### Package notes
+            - Zip root folder is `aegis-ads/`
+            - No `vendor/`; GitHub, docs, and Composer files excluded via `.distignore`
+            - SHA256 checksum attached
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

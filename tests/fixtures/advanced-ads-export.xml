@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<advads-export>
+  <ads type="array">
+    <item key="0" type="array">
+      <ID type="numeric">11</ID>
+      <post_title type="string"><![CDATA[Banner <b>top</b>]]></post_title>
+      <post_content type="string"><![CDATA[<div class="x">Buy & save</div>]]></post_content>
+      <post_status type="string">publish</post_status>
+      <groups type="array">
+        <item key="0" type="array">
+          <term_id type="numeric">7</term_id>
+          <slug type="string">sidebar-rotation</slug>
+          <name type="string">Rotation</name>
+          <type type="string">default</type>
+          <ad_count type="numeric">1</ad_count>
+          <options type="array"/>
+          <weight type="array">
+            <item key="11" type="numeric">10</item>
+            <item key="12" type="numeric">5</item>
+          </weight>
+        </item>
+      </groups>
+      <meta_input type="array">
+        <advanced_ads_ad_options type="array">
+          <type type="string">plain</type>
+          <width type="numeric">300</width>
+          <height type="numeric">250</height>
+          <expiry_date type="numeric">1893456000</expiry_date>
+          <conditions type="array">
+            <x type="numeric">1</x>
+          </conditions>
+          <description type="string">Spring sale</description>
+        </advanced_ads_ad_options>
+      </meta_input>
+    </item>
+    <item key="1" type="array">
+      <ID type="numeric">12</ID>
+      <post_title type="string">Image ad</post_title>
+      <post_content type="string"></post_content>
+      <post_status type="string">publish</post_status>
+      <attached_img_url type="string">https://old.example/wp-content/uploads/a.png</attached_img_url>
+      <groups type="array">
+        <item key="0" type="array">
+          <term_id type="numeric">7</term_id>
+          <slug type="string">sidebar-rotation</slug>
+          <name type="string">Rotation</name>
+          <type type="string">default</type>
+          <ad_count type="numeric">1</ad_count>
+          <options type="array"/>
+          <weight type="array">
+            <item key="11" type="numeric">10</item>
+            <item key="12" type="numeric">5</item>
+          </weight>
+        </item>
+      </groups>
+      <meta_input type="array">
+        <advanced_ads_ad_options type="array">
+          <type type="string">image</type>
+          <url type="string"><![CDATA[https://shop.example/?a=1&b=2]]></url>
+          <width type="numeric">728</width>
+          <height type="numeric">90</height>
+          <image_id type="numeric">5</image_id>
+        </advanced_ads_ad_options>
+      </meta_input>
+    </item>
+    <item key="2" type="array">
+      <ID type="numeric">13</ID>
+      <post_title type="string">PHP ad</post_title>
+      <post_content type="string"><![CDATA[<?php echo 1;]]></post_content>
+      <post_status type="string">publish</post_status>
+      <meta_input type="array">
+        <advanced_ads_ad_options type="array">
+          <type type="string">plain</type>
+          <allow_php type="string">1</allow_php>
+        </advanced_ads_ad_options>
+      </meta_input>
+    </item>
+    <item key="3" type="array">
+      <ID type="numeric">14</ID>
+      <post_title type="string">AdSense</post_title>
+      <post_content type="string"></post_content>
+      <post_status type="string">draft</post_status>
+      <meta_input type="array">
+        <advanced_ads_ad_options type="array">
+          <type type="string">adsense</type>
+        </advanced_ads_ad_options>
+      </meta_input>
+    </item>
+  </ads>
+  <groups type="array">
+    <item key="0" type="array">
+      <term_id type="numeric">7</term_id>
+      <slug type="string">sidebar-rotation</slug>
+      <name type="string">Rotation</name>
+      <type type="string">default</type>
+      <ad_count type="numeric">1</ad_count>
+      <options type="array"/>
+      <weight type="array">
+        <item key="11" type="numeric">10</item>
+        <item key="12" type="numeric">5</item>
+      </weight>
+    </item>
+  </groups>
+  <placements type="array">
+    <item key="0" type="array">
+      <ID type="numeric">21</ID>
+      <post_title type="string">Before content</post_title>
+      <post_status type="string">publish</post_status>
+      <meta_input type="array">
+        <type type="string">post_top</type>
+        <item type="string">ad_11</item>
+        <options type="array"/>
+      </meta_input>
+    </item>
+    <item key="1" type="array">
+      <ID type="numeric">22</ID>
+      <post_title type="string">After 3rd paragraph</post_title>
+      <post_status type="string">publish</post_status>
+      <meta_input type="array">
+        <type type="string">post_content</type>
+        <item type="string">group_7</item>
+        <options type="array">
+          <index type="numeric">3</index>
+          <tag type="string">p</tag>
+          <position type="string">after</position>
+        </options>
+      </meta_input>
+    </item>
+    <item key="2" type="array">
+      <ID type="numeric">23</ID>
+      <post_title type="string">Sidebar</post_title>
+      <post_status type="string">publish</post_status>
+      <meta_input type="array">
+        <type type="string">sidebar_widget</type>
+        <item type="string">ad_11</item>
+        <options type="array"/>
+      </meta_input>
+    </item>
+    <item key="3" type="array">
+      <ID type="numeric">24</ID>
+      <post_title type="string">Before 2nd paragraph</post_title>
+      <post_status type="string">draft</post_status>
+      <meta_input type="array">
+        <type type="string">post_content</type>
+        <item type="string">ad_12</item>
+        <options type="array">
+          <index type="numeric">2</index>
+          <tag type="string">p</tag>
+          <position type="string">before</position>
+          <start_from_bottom type="boolean">1</start_from_bottom>
+        </options>
+      </meta_input>
+    </item>
+    <item key="4" type="array">
+      <ID type="numeric">25</ID>
+      <post_title type="string">Gone</post_title>
+      <post_status type="string">publish</post_status>
+      <meta_input type="array">
+        <type type="string">footer</type>
+        <item type="string">ad_99</item>
+        <options type="array"/>
+      </meta_input>
+    </item>
+  </placements>
+  <options type="array">
+    <advanced-ads type="array">
+      <x type="numeric">1</x>
+    </advanced-ads>
+  </options>
+</advads-export>

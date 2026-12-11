@@ -1,0 +1,87 @@
+# Installable Aegis Ads zip — not the full dev repository.
+# Consumed by: .github/workflows/release.yml (rsync --exclude-from=.distignore).
+# Keep: aegis-ads.php, uninstall.php, index.php, LICENSE, readme.txt, src/, assets/,
+# blocks/, patterns/, languages/, and sample/ (read by Tools → Import → Import sample ads).
+# Aegis Ads has no runtime Composer packages: vendor/ only holds PHPCS and never ships.
+# After changes here, align export-ignore in .gitattributes for `git archive` parity.
+
+# Git / VCS
+.git/
+.gitattributes
+.gitignore
+.distignore
+
+# GitHub / editor metadata — not shipped in the installable zip
+.github/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.code-workspace
+
+# Node.js / build tooling (no build step; scripts ship as written)
+node_modules/
+package.json
+package-lock.json
+.nvmrc
+
+# Composer (dev-only: PHPCS)
+composer.json
+composer.lock
+vendor/
+
+# Editor, lint, env
+.editorconfig
+.prettierrc
+.typos.toml
+.wp-env.json
+.wp-env.override.json
+.env
+.env.*
+auth.json
+docker-compose*.yml
+docker-compose*.yaml
+
+# Documentation and community files (the handbook is published separately)
+README.md
+BUILD.md
+CHANGELOG.md
+CONTRIBUTING.md
+CONTRIBUTORS.md
+CODE_OF_CONDUCT.md
+STUDIO.md
+docs/
+
+# Development / test tooling
+Makefile
+phpcs.xml
+phpcs.xml.dist
+phpunit.xml
+phpunit.xml.dist
+tests/
+tools/
+scripts/
+bin/
+.nyc_output/
+coverage/
+coverage.xml
+.phpunit.result.cache
+.phpunit.cache/
+.phpcs.cache
+*.log
+
+# Source maps
+*.map
+
+# Local packaging scratch
+/aegis-ads/
+/aegis-ads.zip
+/aegis-ads.zip.sha256
+
+# Stray temp files
+*.tmp
+*.temp
+*.bak
+*.backup
+_tmp_*
+tmp-*

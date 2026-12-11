@@ -1,0 +1,54 @@
+# Dependencies (Composer is dev-only here: PHPCS. The plugin ships no vendor/.)
+node_modules/
+vendor/
+
+# IDE / agents
+.vscode/
+.idea/
+.claude/
+.cursor/
+.fleet/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets / local env
+.env
+.env.*
+auth.json
+
+# Caches and coverage
+.phpunit.result.cache
+.phpunit.cache/
+.phpcs.cache
+.eslintcache
+.stylelintcache
+.nyc_output/
+coverage/
+coverage.xml
+*.log
+
+# Ephemeral
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Local packaging output
+/aegis-ads/
+/aegis-ads.zip
+/aegis-ads.zip.sha256
+
+# Stray temp/scratch files
+_tmp_*
+tmp-*
+
+# Documentation is published at https://www.atmostfear-entertainment.com/docs/, not in the repository
+/docs/

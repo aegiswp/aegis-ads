@@ -1,0 +1,421 @@
+{
+    "format": "aegis-ads",
+    "version": 1,
+    "sample": true,
+    "placement_mode": "assign",
+    "images": {
+        "leaderboard": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAtgAAABaCAIAAAANVraoAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAEDUlEQVR4nO3dXU7jMBgF0DKabcCCQIK18sCGWMk8MIqs/PVzkuZW9JynIU1sxx3Vt47TPD2/v14AABL+pBsAADwuQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAICYUhD5/vz6/vxa33KUnSVnDwcAunTMiBw+Qhv1AeDB9V2auf/c8PLx9vLxlm4FAFDy95BS2oAy5ICfjS8fb9NX2y3DbktlTgtcOnZ6yGwzRnUtbQcAbq1jRmSaIX4MI/1oh/bP0avtvMXsHMb359e0wGILZy0V2Lbn/ud7AOCX2XvXzGhOYjY6rGeOWesFblhcMlvgbOMBgNP0BZHeKQoAgBXdMyKmDQCAo+y9NDOaI1laeXpV/WrLqK49ZhsPAJxmSxAZ5YxhOO9NIb0Hzq41aW+ZaSNFMVW0bTDZAwAne3p+f023AQB4UJ41AwDECCIAQIwgAgDECCIAQIwgAgDECCIAQIwgAgDECCIAQMzf02ra/Ovv6wUeW+Z+J7Tq8J6MV9TVhj09fA9nBECrOiPy8yPo9Z9OP8EdDiftOHc/HVV0izf3FmXe4fsOwGalGZHR+LrtsSyPMH5Mn4DDTnoS4HfrvjTTPmRuun1242VuOr2y54bE0xbbNmnp312Nv1wbF+t71i2Vud6l62e0UkvlUkjxNGfL7Orknde5zuk6APYoXZpp50KmH9Cz4/po49Ln+GjPYcT6SSH9p/P/2KsXR9qK1hu/sufm2usOaWelSbNPNu6taHOZl4Wu2zP8n9Z1AOxRnRFpvzsWJyoiXyK7BoziIDqc8tUzusV6iHrtZzrkTGdnKY5yt10HQOu8u2YqhsFj+LPr8N61osXyp5d1Dqm9qFj7yY5tyUN1HQCt0qWZlXsfhpcO+aBvJ8mPGjna60pLla5fxAneC3NI7b3vUf1Wl1vseZRI1wHQ6+n5/bWy3/oi0NFusxtbwxKQyhrSq+2ZtmqphMpi1Wml2xarXt25aP/y23ozRnNRO9+jq2Uuneal+R9S2Xi16g1nJH8AnKMaRKZu8Um9NE7covxH8GjneyBdB3COX7VGZEnXN3gA4DTbZ0QAAHby0DsAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIOYfUWzRhUhsOdsAAAAASUVORK5CYII="
+        },
+        "leaderboard-alt": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAtgAAABaCAIAAAANVraoAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAD9ElEQVR4nO3dwVKrMBgG0HrHh9G9LvXhu/UBfJ276FyGCyFNKO1X2nN2Ukh+Ysd8E0Bevj7eDgAACX/SBQAAz0sQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIEYQAQBiBBEAIKYpiBx/fo8/v/UtW7mw5ezhAECXjhWRzWdosz4APLm+SzP3nxu+P9+/P9/TVQAATV43aWUcUIYccNr4/fk+/3S8Zdhtqc15g0vHzg8pljHpa2k7AHBtHSsi8wxxMsz0kx3GP04+Ha9bFNcwjj+/8wYbKyxaanBcz/2v9wDAg7n0qZnJmkQxOtQzR1G9wRU3lxQbLBYPANxMXxDpXaIAAKjoXhGxbAAAbOXSSzOTNZKlO0/Par/aMunrEsXiAYCbWRNEJjljmM57U0jvgcV7TcaPzIwjRWOqGNdgsQcAbuzl6+MtXQMA8KS8awYAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAIAYQQQAiBFEAICYHQSRyr9JXfEa3g0PvyvXOJfrjfxqj/QrA+BwOLy27DT/0++/oT+e1e8JAoDVmoLIyR1OUReWdIdntBeGDoBNdASRickyyfjlc40bzzY73nPYPm+z2Mth9nLddYdP9qy/G29e/FKb9WOXqmocz/HaRuPIV96f3DLyvR2Na6vU2X6aAOxUxz0ip8vz8/lyPJEMc8PZjUtdLO0537g0A217+Lik+t0JXcUvKdbZNZ7Fmf5s78U3G1dKaj/3Fiu+NlIIwGPY5tLM5KPiPNQyOZ0m+9OqgznmpD5uxZEfp4rbjOcmHbV/baQQgIex/tJMRXGGaJw25ov2WcMUO/x4y96XLl60u9l4dnVUPJdLvjYA7NQVH98tPmlZf/xy+PSSqXfSSGVjY2uH/6+PXFVvnZPxnIzbuvFc8YjsJr+4Su/10wRgv16+Pt7O7lScGpfmy81vVi3e9FB8ori9zrOHr7jfs734yrH18ayUdHnx4517R76ro+O/G36Pozt/G7827eMJwC40BZG96ApMK9q86sxnWgXgCe3gP6tmDRFEUACAzT3UiggAsC9WRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAGEEEAIgRRACAmL8kjLd7g1J/9wAAAABJRU5ErkJggg=="
+        },
+        "rectangle": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAASwAAAD6CAIAAACUD+2kAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAEVUlEQVR4nO3cTU7bQACA0VD1GnCgIsFZWXAhTtIFUmT5j9gJ+QJ5b9WaZDILf5pgMfPw+PLvAHT+1BOAeydCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYidF+PH2/vH2vn7lUs4cuX077LBhJbz43emOh8PWr6O338zT6/PT63M9C9jg70VGGcZ5bODz4tPr8/SnwyvHly2NOR1w6b3Tt8xOY/RZS9fhOjashNN+Ph3v8tELhv8d/XS4Xs2uXR9v79MBT5zhrKUBh/O5/XWeX+ncp6OjtWg2m/XeZq0PuOOXydkBZycPV7Ytwq1LE/ClzSuh5QIu69yvo6O1cekpy5dO/4Y5+qxzzE4ermxPhKPGjrfy1gK3vnH2d8vho9FhTicWNZyDRZ7Ew+PLv3oOcNf87SjERAgxEUJMhBATIcRECDERQkyEELuJCHfsirArn19j8xkzP/Hu/4lz5n6UZ8wcOZOCe3bW8RZL51ZM/33KONPNitNzK2YHXH/70g6P9THhavYf9LR0qsWZPgec3f++tMv+8NVRGsORv3XysMOGlXD2FJbvOAdxfQ7TFy8d3LQ+znH7kmWQ1rmnrc3ewbvLXPpief6Ull62excyXMqeM2amrvb4cfRBK7nOTul4cbST2NdRQidt6l163LL0EOX40xNXmJUe1h+3nDil4XUPZrg12c76fc9R4fcpj7ewFsHBGTOQu4m/HYV7JkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYv8BRhaMLJCJhn8AAAAASUVORK5CYII="
+        },
+        "halfpage": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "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"
+        },
+        "skyscraper": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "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"
+        },
+        "mobile": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAUAAAAAyCAIAAACib5WDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAACPUlEQVR4nO3cTZLaMBAGUCaVa4QDhapwVhZciJNkQZVL0Y+RbIPdk/dWg8GyFvNVCxv1168/v09ATD/2ngCwnABDYAIMgQkwBCbAEJgAQ2ACDIEJMAQmwBCYAENgAgyBdQX4cbs/bvf5I1tZOfK+p8OHDVTgzf+zpQVWGltCHz9v5+vlfL3sPQv4kJ+bjJIGe8rP8+D5einfTY9MH2uNWQ7YOrc8pTqN7Fqt43B8AxW4zN7TlJDsA+nL7N20TlZr5uN2LwfsnGFVa8B0PsdfX0Bm7V3orAZWIzef1ar5ARd8ea4OWJ08BDIW4NGSCLzVcAVWpuA41i6hs5rcuiP1Uv+qOLvWGtXJQyBLApzlc4rBaHpHT6x+l05vQadR7ExjOgeLC8L50pUS4vJbaAhMgCEwAYbABBgCE2AITIAhMAGGwAQYAttmP3CPxb+y3OrSe10d3qc3wNUt+1HY68t31dvU7lTbsj9EsxvY3PASuuxfkx5vbeVv9ceZ/+T8BoOZPj7Zwf7TIZauCpxu2SmDV0a31V6nOnK1RcbLRe9MH5+elcImawrYXW8Fznbt9ZSst5a1Z8LTTlfT9PoHkVui+9xd6B5TLKeX8x8+/Xtzu/z75eVWTxn21BXgmSdA2z6h6X/UlC2212zH3/H5FqzUu6G/1du52mO51Xg5HaGnci64C1V+Ra9efehCcFjLO3K8o3C1Ug1UHeunlIvba8H/SU8sCOxYFRgYIsAQmABDYAIMgQkwBCbAEJgAQ2B/AXFGfHbtVT/KAAAAAElFTkSuQmCC"
+        },
+        "native": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAFoCAIAAABIUN0GAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAHjUlEQVR4nO3dUVLqSABAUZya9egKdCW6OnfiDtzRfFhFZUKCSQhc1HO+nhE6DR/vVkObPLw+Px4AgNv6p54AAPxFAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQWBTg94/P94/P80f2cuHI7dMBYKEVK+Ddy6R2APxZ6z6Cvv9evr08vb081bMAgG/8u8sowzAf+/d18O3l6fS3wyPHh82NeTrg3HNPnzI5jdG55o4DwPWsWAGftvPLsXCjBwx/HP12uE6dXLO+f3yeDrhwhpPmBhzO5/7X9wD8Gpfugh6tQSeTeb61k84PuOHL48kBJycPADewLsBrl6QAwKTVK2DLRAC43KUfQY/WxHM7qr61/FPl0bkuMTl5ALiBLQEe9fWYsbX1XfvEye+Sh1ughyldWNPhHCzuAbiZh9fnx3oOAPDnuBY0AAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAjscz/gSRsuS7n5SpYLR77S4MNTtJfTmrtl8qGeGAAjS1fAXxdr3HAfwOtZe/nofW/ldI234hpj6i7AfVq0Ah4FbOFlk+/wv/47nNK+fv0LBPg1bvQR9HBhN7x9wunBhU/f5f5Lc2POTen0uUs+8j3/Ms+POTel8++nDAPcvxttwvq6f9EwKsfMTJbmNEKjR07eGWnS5N0Gz5x9bkqjlzN39lUvc9uYh6n386C7AD/KihXwJV9Pnn/uqByTi9rNZ397edqwSt43Zrt8szu5zgbgh1oR4M2bmHbZA/Wjl3fXyPm+e8oAuLG7+Dvg0e7fM2mZ3Cfc7s1etRl790cC8EPdIsDD7dNzB0+/9TxM7b4+/P+70sPM59Vrp7Rhhbrw7KtOtG3ML8Mfj/+ePAjAPXh4fX7ccbjJzVM7jg8Av8POAT4s/qsbAPjL9g8wAPCtu9iEBQB/jQADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANA4D8gJvNuxu5LSQAAAABJRU5ErkJggg=="
+        },
+        "split": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAIAAAC6s0uzAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAJKklEQVR4nO3dy1HjSgBAUZh68UAEEAlERyZkQEazoMpPZbVlyb/L4HNWM0Jqt9ncalm4H99enh4AgNv6U08AAO6RAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQGBVgD8+vz4+v5aPXMqZI7eXA8BKG1bAFy+T2gFwt7bdgv75vXx/fX5/fa5nAQBH/HeRUaZh3vXv++D76/P8p9Mju9MOjTkf8NC180uG09h7rUPHAeB6NqyA5+38tivc3gnT/+79dLpOHa5ZPz6/5gOunOHQoQGn8/n563sAfo1zn4LeW4MOk7nc2qHlAU/48Hg44HDyAHAD2wK8dUkKAAxtXgFbJgLA+c69Bb23Jj70RNVR6+8q773WOYaTB4AbOCXAe33dZWxrfbdeOPwsefoI9DSlK2s6nYPFPQA38/j28lTPAQDuju+CBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDACBy+wHPHTO11J+/+N6X0118tyuOgc7EwPcj1Ur4PlugNeZzP+DX3bbpRO2L0zG1F2A+7F2Bbz7quSb7Vjw62v0698gAAs23IKep3d6ZLopwvK159yUfjiwOF4Yc2Gnpvkt35XzHI55aErLvyUZBrhPZz2E9b0r0TQ/uyDNO7d35tBwZ8CFy9eMOdxDaXj5+nmuH/Nh9Ft60F2Au7dhBTzP0qbb0WtOfn99PuHxqMvG7CL32IfrbADYOf0p6K1PS/0ra75r5PzGH58D8PPd+u+Ar/Hw8DVe/RpnAsDO49vL09GT5su4hceOjh5cXmIOb0Efeghr/Wp178PXNe/o6OALYx6a/MPkNvuag0feFQD/rFUBBgAuy1dRAkBAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoDAX0XyqEbD06wyAAAAAElFTkSuQmCC"
+        },
+        "logo": {
+            "filename": "aegis-ads-sample.png",
+            "mime": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAARgAAABQCAIAAABNkP1uAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABy0lEQVR4nO3dTYriQACA0elhrtEeaITxrC68kCeZRYOE/NiJ+UBp39sZTVmL+qwYBD8+//39Bezz+9kTgJ9ASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBBYFdL1fLmeL/ePVHaO/NzTeVsbdqR8hVm1/BjbLu1ef90fTsfD6fjsWfB2/iSjDAO7reOvg4fTcfrs8MjtZUtjTgdcOnd6yuw0Ru+1dBzW27AjTRv4clupoxcMH46eHe4bs3vI9XyZDrhyhrOWBhzO5/X3W17W3rt2oz1hdunfb2bW/QEf+HI1O+Ds5OEB20LaukXAm9i8I/nYhqm9l3ajPWrpzsG31l+tjd5rj9nJwwMeCWnUyW05bq1o64mz37WGt+yGSaysYjgHmy0P+/BnzLCf39pBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBD4D9mKurvmqyUfAAAAAElFTkSuQmCC"
+        }
+    },
+    "advertisers": [
+        {
+            "key": "northwind",
+            "name": "Northwind Outfitters",
+            "url": "https://example.com",
+            "email": "ads@example.com",
+            "notes": "Sample advertiser. It is not a real company.",
+            "image": "logo"
+        }
+    ],
+    "campaigns": [
+        {
+            "key": "spring",
+            "name": "Spring collection",
+            "advertiser": "northwind",
+            "start": "{{today}}",
+            "end": "{{today+60}}",
+            "goal_type": "impressions",
+            "goal": 25000,
+            "budget": "2400",
+            "notes": "Sample campaign for the Northwind ads."
+        }
+    ],
+    "ads": [
+        {
+            "key": "leaderboard",
+            "title": "Northwind leaderboard",
+            "status": "publish",
+            "content": "",
+            "image": "leaderboard",
+            "settings": {
+                "size": "728x90",
+                "alt": "Northwind spring sale, leaderboard",
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "image"
+            }
+        },
+        {
+            "key": "leaderboard-alt",
+            "title": "Northwind leaderboard — shipping",
+            "status": "publish",
+            "content": "",
+            "image": "leaderboard-alt",
+            "settings": {
+                "size": "728x90",
+                "alt": "Northwind free shipping, leaderboard",
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "image"
+            }
+        },
+        {
+            "key": "rectangle",
+            "title": "Northwind rectangle",
+            "status": "publish",
+            "content": "",
+            "image": "rectangle",
+            "settings": {
+                "size": "300x250",
+                "alt": "Northwind jackets, medium rectangle",
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "image"
+            }
+        },
+        {
+            "key": "halfpage",
+            "title": "Northwind half page",
+            "status": "publish",
+            "content": "",
+            "image": "halfpage",
+            "settings": {
+                "size": "300x600",
+                "alt": "Northwind spring edit, half page",
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "image"
+            }
+        },
+        {
+            "key": "skyscraper",
+            "title": "Northwind skyscraper",
+            "status": "publish",
+            "content": "",
+            "image": "skyscraper",
+            "settings": {
+                "size": "160x600",
+                "alt": "Northwind, wide skyscraper",
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "image"
+            }
+        },
+        {
+            "key": "mobile",
+            "title": "Northwind mobile banner",
+            "status": "publish",
+            "content": "",
+            "image": "mobile",
+            "settings": {
+                "size": "320x50",
+                "alt": "Northwind spring sale, mobile banner",
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "image"
+            }
+        },
+        {
+            "key": "text",
+            "title": "Northwind text ad",
+            "status": "publish",
+            "content": "",
+            "image": "",
+            "settings": {
+                "headline": "Spring layers, made for the trail",
+                "body": "Lightweight jackets and packs, in stock this week.",
+                "cta": "Shop Northwind",
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "text"
+            }
+        },
+        {
+            "key": "newsletter",
+            "title": "Newsletter house ad",
+            "status": "publish",
+            "content": "<!-- wp:group {\"metadata\":{\"name\":\"Newsletter House Ad\"},\"align\":\"wide\",\"className\":\"aegis-ad-creative\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|md\",\"right\":\"var:preset|spacing|md\",\"bottom\":\"var:preset|spacing|md\",\"left\":\"var:preset|spacing|md\"},\"blockGap\":\"var:preset|spacing|sm\"},\"border\":{\"width\":\"1px\",\"color\":\"var:preset|color|neutral-200\",\"radius\":\"8px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\",\"justifyContent\":\"center\"}} -->\n<div class=\"wp-block-group alignwide aegis-ad-creative has-border-color\" style=\"border-color:var(--wp--preset--color--neutral-200);border-width:1px;border-radius:8px;padding-top:var(--wp--preset--spacing--md);padding-right:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--md);padding-left:var(--wp--preset--spacing--md)\"><!-- wp:icon {\"icon\":\"core/envelope\",\"className\":\"aegis-ads-icon-tile\"} /-->\n\n<!-- wp:heading {\"textAlign\":\"center\",\"level\":3,\"fontSize\":\"22\"} -->\n<h3 class=\"wp-block-heading has-text-align-center has-22-font-size\">Get the best stories in your inbox</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"align\":\"center\",\"fontSize\":\"15\"} -->\n<p class=\"has-text-align-center has-15-font-size\">One email a week. No spam, unsubscribe anytime.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons {\"layout\":{\"type\":\"flex\",\"justifyContent\":\"center\"}} -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"#\">Subscribe</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></div>\n<!-- /wp:group -->\n",
+            "image": "",
+            "settings": {
+                "url": "",
+                "sponsored": "0",
+                "advertiser": "",
+                "campaign": "",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "block"
+            }
+        },
+        {
+            "key": "advertise",
+            "title": "Advertise with us",
+            "status": "publish",
+            "content": "<!-- wp:group {\"metadata\":{\"name\":\"Advertise With Us House Ad\"},\"align\":\"wide\",\"className\":\"aegis-ad-creative\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|md\",\"right\":\"var:preset|spacing|md\",\"bottom\":\"var:preset|spacing|md\",\"left\":\"var:preset|spacing|md\"},\"blockGap\":\"var:preset|spacing|sm\"},\"border\":{\"width\":\"1px\",\"color\":\"var:preset|color|neutral-200\",\"radius\":\"8px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<div class=\"wp-block-group alignwide aegis-ad-creative has-border-color\" style=\"border-color:var(--wp--preset--color--neutral-200);border-width:1px;border-radius:8px;padding-top:var(--wp--preset--spacing--md);padding-right:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--md);padding-left:var(--wp--preset--spacing--md)\"><!-- wp:icon {\"icon\":\"core/chart-bar\",\"className\":\"aegis-ads-icon-tile\"} /-->\n\n<!-- wp:heading {\"level\":3,\"fontSize\":\"22\"} -->\n<h3 class=\"wp-block-heading has-22-font-size\">Your brand could be here</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"fontSize\":\"15\"} -->\n<p class=\"has-15-font-size\">Reach an engaged audience with display ads, sponsored stories, and newsletters.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button {\"className\":\"is-style-ghost\"} -->\n<div class=\"wp-block-button is-style-ghost\"><a class=\"wp-block-button__link wp-element-button\" href=\"/advertise/\">See our media kit</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></div>\n<!-- /wp:group -->\n",
+            "image": "",
+            "settings": {
+                "url": "",
+                "sponsored": "0",
+                "advertiser": "",
+                "campaign": "",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "block"
+            }
+        },
+        {
+            "key": "native",
+            "title": "Northwind sponsored card",
+            "status": "publish",
+            "content": "<!-- wp:group {\"metadata\":{\"name\":\"Sponsored Card\"},\"align\":\"wide\",\"className\":\"aegis-ad-creative\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|sm\",\"right\":\"var:preset|spacing|sm\",\"bottom\":\"var:preset|spacing|sm\",\"left\":\"var:preset|spacing|sm\"},\"blockGap\":\"var:preset|spacing|xs\"},\"border\":{\"width\":\"1px\",\"color\":\"var:preset|color|neutral-200\",\"radius\":\"8px\"}},\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group alignwide aegis-ad-creative has-border-color\" style=\"border-color:var(--wp--preset--color--neutral-200);border-width:1px;border-radius:8px;padding-top:var(--wp--preset--spacing--sm);padding-right:var(--wp--preset--spacing--sm);padding-bottom:var(--wp--preset--spacing--sm);padding-left:var(--wp--preset--spacing--sm)\"><!-- wp:image {\"aspectRatio\":\"16/9\",\"scale\":\"cover\",\"sizeSlug\":\"large\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"{{image:native}}\" alt=\"Northwind jacket on a trail\" style=\"aspect-ratio:16/9;object-fit:cover\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph {\"className\":\"aegis-ad-tag\",\"fontSize\":\"12\"} -->\n<p class=\"aegis-ad-tag has-12-font-size\">Sponsored</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3,\"fontSize\":\"20\"} -->\n<h3 class=\"wp-block-heading has-20-font-size\">A headline that tells readers what they get</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"fontSize\":\"15\"} -->\n<p class=\"has-15-font-size\">One or two sentences about the offer, written for your readers.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"#\" rel=\"sponsored noopener\">Learn more</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></div>\n<!-- /wp:group -->\n",
+            "image": "",
+            "settings": {
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "block"
+            }
+        },
+        {
+            "key": "sponsor",
+            "title": "Presented by Northwind",
+            "status": "publish",
+            "content": "<!-- wp:group {\"metadata\":{\"name\":\"Presented By Banner\"},\"align\":\"wide\",\"className\":\"aegis-ad-creative\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|sm\",\"right\":\"var:preset|spacing|md\",\"bottom\":\"var:preset|spacing|sm\",\"left\":\"var:preset|spacing|md\"}},\"border\":{\"width\":\"1px\",\"color\":\"var:preset|color|neutral-200\",\"radius\":\"8px\"}},\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\",\"justifyContent\":\"space-between\",\"verticalAlignment\":\"center\"}} -->\n<div class=\"wp-block-group alignwide aegis-ad-creative has-border-color\" style=\"border-color:var(--wp--preset--color--neutral-200);border-width:1px;border-radius:8px;padding-top:var(--wp--preset--spacing--sm);padding-right:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--sm);padding-left:var(--wp--preset--spacing--md)\"><!-- wp:group {\"style\":{\"spacing\":{\"blockGap\":\"var:preset|spacing|sm\"}},\"layout\":{\"type\":\"flex\",\"flexWrap\":\"nowrap\",\"verticalAlignment\":\"center\"}} -->\n<div class=\"wp-block-group\"><!-- wp:paragraph {\"className\":\"aegis-ad-tag\",\"fontSize\":\"12\"} -->\n<p class=\"aegis-ad-tag has-12-font-size\">Presented by</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"width\":\"140px\",\"sizeSlug\":\"medium\"} -->\n<figure class=\"wp-block-image size-medium is-resized\"><img src=\"{{image:logo}}\" alt=\"Northwind\" style=\"width:140px\"/></figure>\n<!-- /wp:image --></div>\n<!-- /wp:group -->\n\n<!-- wp:paragraph -->\n<p>This section is made possible by our partner.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button {\"className\":\"is-style-ghost\"} -->\n<div class=\"wp-block-button is-style-ghost\"><a class=\"wp-block-button__link wp-element-button\" href=\"#\" rel=\"sponsored noopener\">Visit sponsor</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></div>\n<!-- /wp:group -->\n",
+            "image": "",
+            "settings": {
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "block"
+            }
+        },
+        {
+            "key": "split",
+            "title": "Northwind split promo",
+            "status": "publish",
+            "content": "<!-- wp:columns {\"verticalAlignment\":\"center\",\"metadata\":{\"name\":\"Split Promo\"},\"align\":\"wide\",\"className\":\"aegis-ad-creative\",\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|sm\",\"right\":\"var:preset|spacing|sm\",\"bottom\":\"var:preset|spacing|sm\",\"left\":\"var:preset|spacing|sm\"},\"blockGap\":{\"left\":\"var:preset|spacing|md\"}},\"border\":{\"width\":\"1px\",\"color\":\"var:preset|color|neutral-200\",\"radius\":\"8px\"}}} -->\n<div class=\"wp-block-columns alignwide are-vertically-aligned-center aegis-ad-creative has-border-color\" style=\"border-color:var(--wp--preset--color--neutral-200);border-width:1px;border-radius:8px;padding-top:var(--wp--preset--spacing--sm);padding-right:var(--wp--preset--spacing--sm);padding-bottom:var(--wp--preset--spacing--sm);padding-left:var(--wp--preset--spacing--sm)\"><!-- wp:column {\"verticalAlignment\":\"center\",\"width\":\"45%\"} -->\n<div class=\"wp-block-column is-vertically-aligned-center\" style=\"flex-basis:45%\"><!-- wp:image {\"aspectRatio\":\"4/3\",\"scale\":\"cover\",\"sizeSlug\":\"large\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"{{image:split}}\" alt=\"Northwind spring collection\" style=\"aspect-ratio:4/3;object-fit:cover\"/></figure>\n<!-- /wp:image --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {\"verticalAlignment\":\"center\",\"width\":\"55%\"} -->\n<div class=\"wp-block-column is-vertically-aligned-center\" style=\"flex-basis:55%\"><!-- wp:paragraph {\"className\":\"aegis-ad-tag\",\"fontSize\":\"12\"} -->\n<p class=\"aegis-ad-tag has-12-font-size\">Sponsored</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3,\"fontSize\":\"28\"} -->\n<h3 class=\"wp-block-heading has-28-font-size\">Make the offer the headline</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Say what it is, who it is for, and why now, in two short sentences.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"#\" rel=\"sponsored noopener\">Get the offer</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->\n",
+            "image": "",
+            "settings": {
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "block"
+            }
+        },
+        {
+            "key": "html",
+            "title": "Northwind HTML ad",
+            "status": "publish",
+            "content": "",
+            "image": "",
+            "settings": {
+                "html": "<aside class=\"aegis-ad-creative\" style=\"padding:16px;border:1px solid currentColor;border-radius:8px\"><p style=\"margin:0 0 8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase\">Sponsored</p><p style=\"margin:0 0 12px\"><strong>Northwind</strong> — spring layers for the trail, from a shop you can visit.</p><p style=\"margin:0\"><a href=\"https://example.com\" rel=\"sponsored noopener\">Shop the collection</a></p></aside>",
+                "url": "https://example.com",
+                "new_tab": "1",
+                "sponsored": "1",
+                "advertiser": "northwind",
+                "campaign": "spring",
+                "notes": "Sample ad. Edit it or move it to the Trash any time.",
+                "type": "html"
+            }
+        }
+    ],
+    "placements": [
+        {
+            "id": "below_header",
+            "name": "Global: Below Header",
+            "type": "hook",
+            "enabled": "1",
+            "ad": "group:sample_rotation",
+            "hook": "aegis_after_header"
+        },
+        {
+            "id": "above_content",
+            "name": "Article above content",
+            "type": "hook",
+            "enabled": "0",
+            "ad": "ad:sponsor",
+            "hook": "aegis_before_content",
+            "targeting": {
+                "page_types": [
+                    "singular"
+                ]
+            }
+        },
+        {
+            "id": "in_article",
+            "name": "In-article",
+            "type": "content",
+            "enabled": "1",
+            "ad": "ad:rectangle"
+        },
+        {
+            "id": "below_content",
+            "name": "Article below content",
+            "type": "hook",
+            "enabled": "0",
+            "ad": "ad:split",
+            "hook": "aegis_after_content",
+            "targeting": {
+                "page_types": [
+                    "singular"
+                ]
+            }
+        },
+        {
+            "id": "sidebar",
+            "name": "Sidebar",
+            "type": "hook",
+            "enabled": "1",
+            "ad": "ad:halfpage",
+            "hook": "aegis_after_sidebar"
+        },
+        {
+            "id": "in_feed",
+            "name": "In feed",
+            "type": "archive",
+            "enabled": "1",
+            "ad": "ad:native"
+        },
+        {
+            "id": "above_footer",
+            "name": "Global: Above Footer",
+            "type": "hook",
+            "enabled": "0",
+            "ad": "ad:advertise",
+            "hook": "aegis_before_footer"
+        },
+        {
+            "id": "sticky_footer",
+            "name": "Sticky Footer",
+            "type": "sticky",
+            "enabled": "0",
+            "ad": "ad:mobile"
+        },
+        {
+            "id": "popup",
+            "name": "Popup",
+            "type": "popup",
+            "enabled": "0",
+            "ad": "ad:newsletter"
+        },
+        {
+            "id": "slide_in",
+            "name": "Slide-in",
+            "type": "slidein",
+            "enabled": "0",
+            "ad": "ad:html"
+        },
+        {
+            "id": "side_rails",
+            "name": "Side rails",
+            "type": "rails",
+            "enabled": "0",
+            "ad": "ad:skyscraper"
+        },
+        {
+            "id": "rss",
+            "name": "RSS feed",
+            "type": "rss",
+            "enabled": "1",
+            "ad": "ad:text",
+            "position": "after"
+        }
+    ],
+    "groups": [
+        {
+            "id": "sample_rotation",
+            "name": "Header rotation",
+            "mode": "weighted",
+            "ads": [
+                {
+                    "key": "leaderboard",
+                    "weight": 2
+                },
+                {
+                    "key": "leaderboard-alt",
+                    "weight": 1
+                }
+            ],
+            "min_impressions": 1000,
+            "winner": 0
+        }
+    ]
+}

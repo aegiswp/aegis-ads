@@ -1,0 +1,21 @@
+/**
+ * Block editor sidebar.
+ */
+
+.aegis-ads-panel__stack {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.aegis-ads-placements__list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.aegis-ads-panel .components-form-toggle {
+	flex: 0 0 auto;
+	width: 32px;
+	min-width: 32px;
+}

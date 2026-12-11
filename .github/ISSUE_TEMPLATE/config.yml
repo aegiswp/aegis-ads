@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/aegiswp/aegis-ads/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.
+  - name: Documentation
+    url: https://www.atmostfear-entertainment.com/docs/aegis/plugin/ads/
+    about: Read the Aegis Ads handbook before opening a new issue.
+  - name: Free plugin repository
+    url: https://github.com/aegiswp/plugin
+    about: Issues that belong to the free Aegis plugin.
+  - name: Theme repository
+    url: https://github.com/aegiswp/theme
+    about: Issues that belong to the Aegis block theme.

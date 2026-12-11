@@ -1,0 +1,57 @@
+name: Documentation Issue
+description: Report missing, unclear, or outdated Aegis Ads documentation.
+labels:
+  - "[Type] Docs"
+  - triage
+body:
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Documentation issue type
+      options:
+        - Missing documentation
+        - Unclear or confusing explanation
+        - Outdated information
+        - Broken or dead links
+        - Missing code examples
+        - Outdated screenshot
+        - Typos or grammar issues
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: doc-location
+    attributes:
+      label: Where is the documentation issue?
+      options:
+        - Handbook (atmostfear-entertainment.com/docs)
+        - README.md
+        - readme.txt
+        - CONTRIBUTING.md
+        - Inline code comments
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: doc-page
+    attributes:
+      label: Documentation page or file
+      placeholder: "https://www.atmostfear-entertainment.com/docs/aegis/plugin/ads/"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Why is this an issue?
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+    validations:
+      required: true
