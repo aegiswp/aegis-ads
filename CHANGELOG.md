@@ -32,7 +32,7 @@ Initial release. Requires the Aegis theme and Aegis Dash; Pro features unlock wi
 - **Clearance rules**: keep in-content ads off headings and images.
 - **Placement by CSS selector**: put an ad before, after, or inside any element of the page, for themes with no location for it.
 - **Blocks and patterns**: Ad Slot, Sponsored By, and Ad Packages blocks; an Advertising panel on every post; 17 ad slot, block ad, and media kit patterns.
-- **Direct sales**: advertisers, campaigns with goals, sponsored content credits, a media kit page, and ad packages sold through WooCommerce (Aegis Pro).
+- **Direct sales**: advertisers, campaigns with goals (an end date before the start date is refused), sponsored content credits, a media kit page, and ad packages sold through WooCommerce (Aegis Pro).
 - **Insights**: cookieless impressions, viewable impressions, clicks, and CTR, and a Looker Studio feed; date ranges, breakdowns, CSV export, email reports, GA4 forwarding, and shareable advertiser reports with Aegis Pro, on links that expire.
 - **Settings**: ad label, lazy loading (never for image ads at the top of the page), fixed slot height, consent (IAB TCF, Google Consent Mode, WP Consent API, Global Privacy Control, and common consent plugins), suppression rules, and roles that see no ads.
 - **Aegis Pro features**: ad refresh, rotation and A/B tests, schedules and geo and frequency rules, ad-block recovery (its message still appears when a blocker stops the plugin's script), and click-fraud protection.

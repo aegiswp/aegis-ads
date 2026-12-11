@@ -1081,6 +1081,14 @@ final class Controller {
 		$params = (array) $request->get_json_params();
 		$post   = array( 'ID' => $id );
 
+		if ( is_array( $params['settings'] ?? null ) ) {
+			$problem = self::schedule_problem( Ad::sanitize( $params['settings'], $ad ) );
+
+			if ( $problem ) {
+				return $problem;
+			}
+		}
+
 		if ( isset( $params['title'] ) ) {
 			$post['post_title'] = sanitize_text_field( (string) $params['title'] );
 		}
@@ -1411,6 +1419,12 @@ final class Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function save_campaign( WP_REST_Request $request ) {
+		$problem = self::schedule_problem( (array) $request->get_json_params() );
+
+		if ( $problem ) {
+			return $problem;
+		}
+
 		$result = Advertisers::save_campaign( (array) $request->get_json_params(), absint( $request['id'] ?? 0 ) );
 
 		if ( is_wp_error( $result ) ) {
@@ -1424,6 +1438,22 @@ final class Controller {
 		}
 
 		return rest_ensure_response( $result );
+	}
+
+	/**
+	 * A schedule that ends before it starts never runs, so it is refused instead of saved.
+	 *
+	 * @param array<string, mixed> $fields Fields with `start` and `end`, as a date or a date and time.
+	 */
+	private static function schedule_problem( array $fields ): ?WP_Error {
+		$start = substr( (string) ( $fields['start'] ?? '' ), 0, 10 );
+		$end   = substr( (string) ( $fields['end'] ?? '' ), 0, 10 );
+
+		if ( $start !== '' && $end !== '' && $end < $start ) {
+			return new WP_Error( 'aegis_ads_schedule', __( 'The end date is before the start date.', 'aegis-ads' ), array( 'status' => 400 ) );
+		}
+
+		return null;
 	}
 
 	/**
