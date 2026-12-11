@@ -85,7 +85,7 @@ final class GitHubUpdaterTest extends TestCase {
 	/**
 	 * @dataProvider asset_urls
 	 */
-	public function test_only_this_repositorys_release_assets_on_github_are_trusted( string $url, bool $trusted ): void {
+	public function test_only_release_assets_of_this_repository_on_github_are_trusted( string $url, bool $trusted ): void {
 		$this->assertSame( $trusted, GitHubUpdater::is_trusted_asset_url( $url, 'aegiswp/aegis-ads', 'aegis-ads.zip' ) );
 	}
 
