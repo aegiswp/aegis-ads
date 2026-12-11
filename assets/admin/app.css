@@ -1018,11 +1018,6 @@ ul#adminmenu > li.current > a.current::after {
 	font-size: 13px;
 }
 
-/* Aegis Dash 1.2 drops its top bar here, so the screen reaches the admin bar. */
-body.aegis-no-topbar #aegis-ads-app.aad-shell {
-	min-height: calc(100vh - 32px);
-}
-
 #aegis-ads-app.aad-shell.is-dark {
 	--ap-bg: #161617;
 	--ap-bg-2: #1f1f21;

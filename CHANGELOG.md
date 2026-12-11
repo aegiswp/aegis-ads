@@ -11,7 +11,7 @@ Initial release. Requires the Aegis theme and Aegis Dash; Pro features unlock wi
 
 ### Added
 
-- **Ads Manager** at **Aegis → Advertising**: an icon rail, section list and breadcrumbs, with a dark appearance shared with other Aegis screens and only Aegis notices on the screen (with Aegis Dash 1.2 or later, no top bar above it); an All Ads dashboard, Ads, Placements, Groups, Networks, ads.txt, Advertisers, Packages, Insights and Settings sections; and **Tools** for import, export, and reset.
+- **Ads Manager** at **Aegis → Advertising**: an icon rail, section list and breadcrumbs, with a dark appearance shared with other Aegis screens and only Aegis notices on the screen (with Aegis Dash 1.2 or later, under the shared Aegis bar); an All Ads dashboard, Ads, Placements, Groups, Networks, ads.txt, Advertisers, Packages, Insights and Settings sections; and **Tools** for import, export, and reset.
 - **Ad types**: image, text, HTML / code, block, and network unit ads (PHP ads with Aegis Pro), with fallbacks (also shown when AdSense or Ad Manager leaves a unit unfilled), once-per-page, link cloaking, and "Create ad from blocks" in the block editor.
 - **Keyboard and screen readers**: popups keep focus until closed, the ad slider has a pause button, and the Ads Manager keeps your place when it redraws.
 - **Placements**: 17 starter placements, all off — theme locations, in content, in feed, sticky footer, popup, slide-in, side rails, ad slider, ad grid, parallax, background skin, and RSS — with page, post type, term, device, and visitor targeting, plus an on-page placer.
