@@ -22,7 +22,7 @@ Initial release. Requires the Aegis theme and Aegis Dash; Pro features unlock wi
 - **WP-CLI and Command Palette**: `wp aegis-ads` lists ads and placements, shows stats, exports, imports and prunes. The Command Palette opens each Ads Manager section.
 - **Faster tracking**: impressions and clicks are written in one statement per hundred rows, after the visitor has its answer, instead of one statement per row during the request. A small database migration runner keeps table changes in order.
 - **Page debugger**: an Ads item in the admin bar opens a panel that lists every placement as shown, not shown or off, with the reason, plus the consent mode and reserved space.
-- **Guided setup**: a four-step first-run screen that finds consent tools, WooCommerce, membership plugins, AdSense and other ads plugins, then sets the consent mode, an ads.txt starting point and a first ad.
+- **Onboarding**: a four-step setup wizard on first run that finds consent tools, WooCommerce, membership plugins, AdSense and other ads plugins, then sets the consent mode, an ads.txt starting point and a first ad. Administrators can skip it and run it again from the Tools menu or the Onboarding card, which lists the next steps and keeps count.
 - **Import from WP AdCenter**: a WordPress export file (Tools, Export, all content) brings over image, code, text and AdSense ads and ad groups, with their dates.
 - **Import from WP QUADS**: its settings export brings over code, loop and image ads, random groups, the matching placements and simple "show on" rules.
 - **Import from Ad Inserter**: its saved settings, read from this site or from a file, bring over code blocks as ads, with the matching placements, page types and devices.

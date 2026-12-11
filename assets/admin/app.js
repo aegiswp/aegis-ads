@@ -438,7 +438,7 @@
 
 			render();
 
-			if ( data.setup && data.setup.done !== '1' && ! ( data.ads || [] ).length ) {
+			if ( config.canSetup && data.setup && data.setup.done !== '1' ) {
 				window.setTimeout( openSetup, 0 );
 			}
 		}
@@ -879,6 +879,7 @@
 					{ action: 'import', icon: 'upload', label: __( 'Import', 'aegis-ads' ), desc: __( 'A .json backup, or the sample ads shipped with the plugin.', 'aegis-ads' ) },
 					{ action: 'export', icon: 'download', label: __( 'Export', 'aegis-ads' ), desc: __( 'Ads, placements, advertisers, campaigns, and groups from this site.', 'aegis-ads' ) },
 					'-',
+					...( config.canSetup ? [ { action: 'setup', icon: 'welcome-learn-more', label: __( 'Setup Wizard', 'aegis-ads' ), desc: __( 'Run the guided setup again.', 'aegis-ads' ) } ] : [] ),
 					{ action: 'reset', danger: true, icon: 'warning', label: __( 'Reset Ads…', 'aegis-ads' ), desc: __( 'Remove every ad, advertiser, campaign, and group, and start again.', 'aegis-ads' ) },
 				],
 			} );
@@ -1009,9 +1010,26 @@
 				[ active > 0 || networksOn.length > 0, __( 'Create an ad or connect a network', 'aegis-ads' ), __( 'Image, text, block, and HTML ads, or units from Google Ad Manager, AdSense, and more.', 'aegis-ads' ), 'ads' ],
 				[ placementsOn.length > 0, __( 'Turn on a Placement', 'aegis-ads' ), __( 'Choose where ads show: header, in articles, between posts, sticky footer, and more.', 'aegis-ads' ), 'placements' ],
 				[ d.adsTxt.settings.enabled === '1', __( 'Publish ads.txt', 'aegis-ads' ), __( 'Networks pay only for inventory listed in your ads.txt.', 'aegis-ads' ), 'adstxt' ],
-				[ false, __( 'Add ad slots to your templates', 'aegis-ads' ), __( 'Insert the "Ads: Ad Slots" patterns in the Site Editor, or place Ad Slot blocks anywhere.', 'aegis-ads' ), '' ],
+				[ null, __( 'Add ad slots to your templates', 'aegis-ads' ), __( 'Insert the "Ads: Ad Slots" patterns in the Site Editor, or place Ad Slot blocks anywhere.', 'aegis-ads' ), 'patterns' ],
 				[ !! kit.id, __( 'Create a Media Kit', 'aegis-ads' ), __( 'An "Advertise with us" page for direct sales.', 'aegis-ads' ), 'mediakit' ],
 			];
+
+			// The ad slot step cannot be detected, so it is left out of the count and never marked as next.
+			const tracked = steps.filter( ( [ done ] ) => done !== null );
+			const next = steps.findIndex( ( [ done ] ) => done === false );
+			const stepButton = ( target, i ) => {
+				const css = i === next ? 'button button-primary aegis-ui-btn' : 'button-link';
+
+				if ( target === 'patterns' ) {
+					return `<a class="${ css }" href="${ esc( config.patternsUrl ) }">${ esc( __( 'Open', 'aegis-ads' ) ) }</a>`;
+				}
+
+				if ( target === 'mediakit' ) {
+					return kit.id ? '' : `<button type="button" class="${ css }" data-action="media-kit">${ esc( __( 'Create', 'aegis-ads' ) ) }</button>`;
+				}
+
+				return `<button type="button" class="${ css }" data-action="tab" data-tab="${ esc( target ) }">${ esc( __( 'Open', 'aegis-ads' ) ) }</button>`;
+			};
 
 			return `
 				${
@@ -1031,13 +1049,13 @@
 						<div class="aegis-ui-card-body">${ chart( d.overview.daily ) }</div>
 					</section>
 					<section class="aegis-ui-card">
-						<div class="aegis-ui-card-head"><div><h3>${ icon( 'yes-alt' ) } ${ esc( __( 'Get Started', 'aegis-ads' ) ) }</h3></div></div>
+						<div class="aegis-ui-card-head"><div><h3>${ icon( 'yes-alt' ) } ${ esc( __( 'Onboarding', 'aegis-ads' ) ) }</h3><p>${ esc( sprintf( /* translators: 1: steps done, 2: steps in total */ __( '%1$d of %2$d steps done.', 'aegis-ads' ), tracked.filter( ( [ done ] ) => done ).length, tracked.length ) ) }</p></div>${
+							config.canSetup ? `<button type="button" class="button aegis-ui-btn" data-action="setup">${ esc( __( 'Setup Wizard', 'aegis-ads' ) ) }</button>` : ''
+						}</div>
 						<div class="aegis-ui-card-body"><ol class="aegis-ui-steps">${ steps
 							.map(
 								( [ done, title, help, target ], i ) =>
-									`<li class="${ done ? 'is-done' : '' }"><span class="aegis-ui-step-dot">${ done ? icon( 'yes' ) : i + 1 }</span><span><strong>${ esc( title ) }</strong><small>${ esc( help ) }</small></span>${
-										target && target !== 'mediakit' ? `<button type="button" class="button-link" data-action="tab" data-tab="${ target }">${ esc( __( 'Open', 'aegis-ads' ) ) }</button>` : ''
-									}</li>`
+									`<li class="${ done ? 'is-done' : '' }"><span class="aegis-ui-step-dot">${ done ? icon( 'yes' ) : i + 1 }</span><span><strong>${ esc( title ) }</strong><small>${ esc( help ) }</small></span>${ stepButton( target, i ) }</li>`
 							)
 							.join( '' ) }</ol></div>
 					</section>
@@ -2241,7 +2259,9 @@
 
 		function openSetup() {
 			const setup = state.data.setup;
-			const view = { step: 0, profile: setup.profile || 'network', consent: setup.suggest.mode, first: 'sample', adsTxt: setup.lines.length > 0, busy: false };
+			// A re-run starts from the saved consent mode, and does not offer to import the samples by default.
+			const keep = setup.done === '1' || setup.consent !== 'off';
+			const view = { step: 0, profile: setup.profile || 'network', consent: keep ? setup.consent : setup.suggest.mode, first: ( state.data.ads || [] ).length ? 'own' : 'sample', adsTxt: setup.lines.length > 0, busy: false };
 			const dialog = document.createElement( 'dialog' );
 			dialog.className = 'aad-dialog';
 			dialog.innerHTML = `<form class="aad-dialog-form" method="dialog">
@@ -2345,6 +2365,13 @@
 					await api( '/setup', { method: 'POST', data: { profile: view.profile, consent: view.consent, first: view.first, ads_txt: view.adsTxt ? '1' : '0' } } );
 					state.data = await api( '/state' );
 					state.selected = null;
+
+					// The Settings tab is drawn once by PHP. Without this, saving it would put the old values back.
+					[ [ 'consent', state.data.setup.consent ], [ 'consent_cmp', state.data.setup.consentCmp ] ].forEach( ( [ key, value ] ) => {
+						document.querySelectorAll( `[data-aad="${ key }"]` ).forEach( ( field ) => {
+							field.value = value;
+						} );
+					} );
 					toast( __( 'Setup finished.', 'aegis-ads' ) );
 					dialog.close();
 
@@ -3817,6 +3844,10 @@
 
 					case 'sample':
 						openImport( 'sample' );
+						break;
+
+					case 'setup':
+						openSetup();
 						break;
 
 					case 'media-kit':

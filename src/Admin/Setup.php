@@ -166,12 +166,15 @@ final class Setup {
 		$found   = self::detect();
 		$suggest = self::suggest_consent( $found );
 
-		Settings::save(
-			array(
-				'consent'     => $mode,
-				'consent_cmp' => $mode === 'off' ? 'auto' : $suggest['cmp'],
-			)
-		);
+		// A re-run that keeps the mode leaves the consent tool the site owner picked in Settings.
+		if ( $mode !== (string) Settings::get( 'consent' ) ) {
+			Settings::save(
+				array(
+					'consent'     => $mode,
+					'consent_cmp' => $mode === 'off' ? 'auto' : $suggest['cmp'],
+				)
+			);
+		}
 		$done['consent'] = $mode;
 
 		if ( ! empty( $answers['ads_txt'] ) ) {
@@ -235,9 +238,11 @@ final class Setup {
 		$found = self::detect();
 
 		return self::get() + array(
-			'found'   => $found,
-			'suggest' => self::suggest_consent( $found ),
-			'lines'   => array_column( Networks::ads_txt_hints()['lines'], 'line' ),
+			'found'      => $found,
+			'suggest'    => self::suggest_consent( $found ),
+			'consent'    => (string) Settings::get( 'consent' ),
+			'consentCmp' => (string) Settings::get( 'consent_cmp' ),
+			'lines'      => array_column( Networks::ads_txt_hints()['lines'], 'line' ),
 		);
 	}
 }

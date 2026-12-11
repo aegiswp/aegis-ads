@@ -231,6 +231,8 @@ final class App {
 			'presetsUrl'     => admin_url( 'admin.php?page=aegis-presets' ),
 			'hooksUrl'       => admin_url( 'admin.php?page=aegis-hooks' ),
 			'homeUrl'        => home_url( '/' ),
+			'patternsUrl'    => admin_url( 'site-editor.php?path=%2Fpatterns' ),
+			'canSetup'       => current_user_can( 'manage_options' ),
 			'unfiltered'     => current_user_can( 'unfiltered_html' ),
 			'phpAllowed'     => \Aegis\Ads\Ads\Ad::can_manage_php(),
 			'exportUrl'      => admin_url( 'admin-post.php?action=aegis_ads_export&_wpnonce=' . wp_create_nonce( 'aegis_ads_export' ) ),
