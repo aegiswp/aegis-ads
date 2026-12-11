@@ -4,9 +4,9 @@ Thank you for your interest in contributing to Aegis Ads ([github.com/aegiswp/ae
 
 ## Prerequisites
 
-- Free **Aegis** plugin ([aegiswp/plugin](https://github.com/aegiswp/plugin)) — required; Aegis Ads loads nothing without it
-- **Aegis** theme ([aegiswp/theme](https://github.com/aegiswp/theme)) — recommended; theme locations come from it
-- **Aegis Pro** ([aegiswp/pro](https://github.com/aegiswp/pro)) — to work on Pro-gated features
+- Free **Aegis** plugin ([aegiswp/aegis-dash](https://github.com/aegiswp/aegis-dash)) — required; Aegis Ads loads nothing without it
+- **Aegis** theme ([aegiswp/aegis](https://github.com/aegiswp/aegis)) — recommended; theme locations come from it
+- **Aegis Pro** — to work on Pro-gated features
 - **WooCommerce** — only to work on ad packages
 - WordPress 7.0+ and PHP 8.1+
 
@@ -62,9 +62,8 @@ See [.github/WORKFLOWS.md](.github/WORKFLOWS.md). Tagging `vX.Y.Z` builds `aegis
 
 ## Related Repositories
 
-- Theme: [aegiswp/theme](https://github.com/aegiswp/theme)
-- Free plugin: [aegiswp/plugin](https://github.com/aegiswp/plugin)
-- Pro: [aegiswp/pro](https://github.com/aegiswp/pro)
+- Theme: [aegiswp/aegis](https://github.com/aegiswp/aegis)
+- Free plugin: [aegiswp/aegis-dash](https://github.com/aegiswp/aegis-dash)
 
 ## License
 

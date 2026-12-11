@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         **Thank you for helping improve Aegis Ads.**
-        Free-plugin bugs belong in [aegiswp/plugin](https://github.com/aegiswp/plugin). Theme bugs belong in [aegiswp/theme](https://github.com/aegiswp/theme).
+        Free-plugin bugs belong in [aegiswp/aegis-dash](https://github.com/aegiswp/aegis-dash). Theme bugs belong in [aegiswp/aegis](https://github.com/aegiswp/aegis).
         **Never paste network API keys, OAuth secrets, or advertiser report links.**
 
   - type: textarea

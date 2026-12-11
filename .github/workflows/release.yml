@@ -36,7 +36,7 @@ jobs:
           echo "RELEASE_VERSION=${TAG#v}" >> $GITHUB_ENV
 
       - name: Checkout Code
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install System Dependencies
         run: sudo apt-get update && sudo apt-get install gettext rsync -y
@@ -112,7 +112,7 @@ jobs:
           echo "checksum_path=${PLUGIN_SLUG}.zip.sha256" >> $GITHUB_OUTPUT
 
       - name: Create GitHub Release (Draft)
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             aegis-ads.zip

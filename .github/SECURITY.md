@@ -33,6 +33,6 @@
 
 ## Out of Scope
 
-Third-party ad networks and their scripts, WooCommerce checkout, custom site code, modified Aegis Ads files, and the separate [theme](https://github.com/aegiswp/theme), and [free plugin](https://github.com/aegiswp/plugin) repositories (report those upstream).
+Third-party ad networks and their scripts, WooCommerce checkout, custom site code, modified Aegis Ads files, and the separate [theme](https://github.com/aegiswp/aegis), and [free plugin](https://github.com/aegiswp/aegis-dash) repositories (report those upstream).
 
 For non-security bugs, use the [Bug Report](https://github.com/aegiswp/aegis-ads/issues/new?template=bug_report.yml) template.

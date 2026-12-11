@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         **Thank you for suggesting an improvement to Aegis Ads.**
-        Free-plugin features belong in [aegiswp/plugin](https://github.com/aegiswp/plugin).
+        Free-plugin features belong in [aegiswp/aegis-dash](https://github.com/aegiswp/aegis-dash).
 
   - type: textarea
     id: problem

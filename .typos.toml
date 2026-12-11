@@ -35,5 +35,8 @@ extend-ignore-re = [
 ]
 
 [default.extend-words]
+# Google Ad Manager
+gam = "gam"
+GAM = "GAM"
 colour = "colour"
 colours = "colours"

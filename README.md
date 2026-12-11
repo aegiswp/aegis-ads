@@ -1,6 +1,6 @@
 # Aegis Ads
 
-Ads add-on for the [Aegis block theme](https://github.com/aegiswp/theme) and [Aegis free plugin](https://github.com/aegiswp/plugin). Run your own image, text, HTML, and block ads, connect ad networks, place ads anywhere on the page, manage advertisers and sponsored posts, and see how every ad performs. [Aegis Pro](https://github.com/aegiswp/pro) unlocks the Pro features.
+Ads add-on for the [Aegis block theme](https://github.com/aegiswp/aegis) and [Aegis free plugin](https://github.com/aegiswp/aegis-dash). Run your own image, text, HTML, and block ads, connect ad networks, place ads anywhere on the page, manage advertisers and sponsored posts, and see how every ad performs. [Aegis Pro](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/) unlocks the Pro features.
 
 **Canonical repository:** [github.com/aegiswp/aegis-ads](https://github.com/aegiswp/aegis-ads)
 

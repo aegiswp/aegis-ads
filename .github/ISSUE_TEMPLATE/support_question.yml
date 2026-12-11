@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before opening a support request, check the [Aegis Ads handbook](https://www.atmostfear-entertainment.com/docs/aegis/plugin/ads/).
+        Before opening a support request, check the [Aegis Ads handbook](https://www.atmostfear-entertainment.com/docs/aegis/plugins/ads/).
         **For bugs**, use the Bug Report template instead.
         **Never paste network API keys, OAuth secrets, or advertiser report links.**
 

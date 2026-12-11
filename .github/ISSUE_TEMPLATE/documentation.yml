@@ -38,7 +38,7 @@ body:
     id: doc-page
     attributes:
       label: Documentation page or file
-      placeholder: "https://www.atmostfear-entertainment.com/docs/aegis/plugin/ads/"
+      placeholder: "https://www.atmostfear-entertainment.com/docs/aegis/plugins/ads/"
     validations:
       required: true
 
