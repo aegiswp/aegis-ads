@@ -1519,10 +1519,19 @@ body:has(#aegis-ads-app.is-dark) dialog.aad-dialog :is(select, textarea) {
 	color: var(--ap-text);
 }
 
-.aad-setup-steps{display:flex;gap:8px;list-style:none;margin:0 0 var(--aegis-ui-space-4,16px);padding:0;flex-wrap:wrap}
-.aad-setup-steps li{padding:4px 10px;border:1px solid var(--aegis-border,#dcdcde);border-radius:var(--aegis-ui-radius-sm,6px);color:var(--aegis-text-muted,#646970);font-size:var(--aegis-ui-font-sm,13px)}
-.aad-setup-steps li.is-current{border-color:var(--aegis-accent,#3858e9);color:var(--aegis-text,#1e1e1e)}
-.aad-setup-steps li.is-done{color:var(--aegis-success-text,#00a32a)}
+.aad-onboarding{margin-bottom:var(--aegis-ui-space-4,16px)}
+.aad-onboarding:focus{outline:none}
+.aad-setup{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:var(--aegis-ui-space-6,32px)}
+.aad-setup-steps{list-style:none;margin:0;padding:0}
+.aad-setup-steps li{display:flex;gap:10px;margin:0;padding:10px 12px;border-radius:var(--aegis-ui-radius-sm,6px)}
+.aad-setup-steps li.is-current{background:color-mix(in srgb,var(--aegis-accent,#3858e9) 10%,transparent)}
+.aad-setup-steps li.is-done .aegis-ui-step-dot{color:var(--aegis-success-text,#00a32a)}
+.aad-setup-steps small{display:block;color:var(--aegis-text-muted,#646970)}
+.aad-setup-body{max-width:640px}
+.aad-setup-body>p:first-child{margin-top:0}
+.aad-setup-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:var(--aegis-ui-space-4,16px);padding-top:var(--aegis-ui-space-3,12px);border-top:1px solid var(--aegis-border,#dcdcde)}
+.aad-setup-foot [data-setup-skip]{margin-right:auto}
+@media(max-width:782px){.aad-setup{grid-template-columns:minmax(0,1fr)}}
 .aad-setup-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--aegis-border,#dcdcde)}
 .aad-setup-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:0 0 8px;border:1px solid var(--aegis-border,#dcdcde);border-radius:var(--aegis-ui-radius-sm,6px);cursor:pointer}
 .aad-setup-opt.is-on{border-color:var(--aegis-accent,#3858e9)}

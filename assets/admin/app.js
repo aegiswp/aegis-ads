@@ -70,6 +70,7 @@
 
 		const state = {
 			data: null,
+			onboarding: null,
 			tab,
 			section: window.location.hash.replace( /^#/, '' ) || 'general',
 			scope,
@@ -436,11 +437,12 @@
 				state.insights.data = data.insights;
 			}
 
+			if ( config.canSetup && data.setup && data.setup.done !== '1' ) {
+				state.onboarding = state.onboarding || newSetupView();
+			}
+
 			render();
 
-			if ( config.canSetup && data.setup && data.setup.done !== '1' ) {
-				window.setTimeout( openSetup, 0 );
-			}
 		}
 
 		async function save() {
@@ -942,6 +944,10 @@
 			canvas.innerHTML = views[ state.tab ]();
 			mountCharts();
 
+			if ( state.tab === 'overview' ) {
+				drawSetup();
+			}
+
 			if ( state.tab === 'insights' ) {
 				mountPeriod();
 				loadInsights();
@@ -1032,8 +1038,9 @@
 			};
 
 			return `
+				${ state.onboarding ? '<section class="aegis-ui-card aegis-ui-card--wide aad-onboarding" data-onboarding tabindex="-1"></section>' : '' }
 				${
-					d.ads.length
+					d.ads.length || state.onboarding
 						? ''
 						: `<section class="aegis-ui-card aegis-ui-card--wide"><div class="aegis-ui-card-head"><div><h3>${ icon( 'upload' ) } ${ esc( __( 'Start with Ads', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Import sample ads, or bring a backup from another site.', 'aegis-ads' ) ) }</p></div></div><div class="aegis-ui-card-body">${ startChoices() }</div></section>`
 				}
@@ -2257,21 +2264,47 @@
 			input.focus();
 		}
 
-		function openSetup() {
+		// Onboarding is a panel at the top of Overview, so it can be left and picked up again at the same step.
+		function newSetupView() {
 			const setup = state.data.setup;
 			// A re-run starts from the saved consent mode, and does not offer to import the samples by default.
 			const keep = setup.done === '1' || setup.consent !== 'off';
-			const view = { step: 0, profile: setup.profile || 'network', consent: keep ? setup.consent : setup.suggest.mode, first: ( state.data.ads || [] ).length ? 'own' : 'sample', adsTxt: setup.lines.length > 0, busy: false };
-			const dialog = document.createElement( 'dialog' );
-			dialog.className = 'aad-dialog';
-			dialog.innerHTML = `<form class="aad-dialog-form" method="dialog">
-				<div class="aad-dialog-head"><h2>${ esc( __( 'Set Up Aegis Ads', 'aegis-ads' ) ) }</h2><button type="button" class="aegis-ui-icon-btn" data-skip aria-label="${ esc( __( 'Skip Setup', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
-				<div class="aad-dialog-body"></div>
-				<div class="aad-dialog-foot"></div>
-			</form>`;
-			const names = [ __( 'Found', 'aegis-ads' ), __( 'Earn', 'aegis-ads' ), __( 'Consent', 'aegis-ads' ), __( 'First Ad', 'aegis-ads' ) ];
-			const body = () => dialog.querySelector( '.aad-dialog-body' );
-			const foot = () => dialog.querySelector( '.aad-dialog-foot' );
+
+			return { step: 0, profile: setup.profile || 'network', consent: keep ? setup.consent : setup.suggest.mode, first: ( state.data.ads || [] ).length ? 'own' : 'sample', adsTxt: setup.lines.length > 0, busy: false };
+		}
+
+		function openSetup() {
+			state.onboarding = state.onboarding || newSetupView();
+			state.tab = 'overview';
+			state.selected = null;
+			state.panel = 'add';
+			syncUrl();
+			render();
+
+			const panel = root.querySelector( '[data-onboarding]' );
+
+			if ( panel ) {
+				panel.scrollIntoView( { block: 'nearest' } );
+				panel.focus( { preventScroll: true } );
+			}
+		}
+
+		function drawSetup() {
+			const panel = root.querySelector( '[data-onboarding]' );
+			const view = state.onboarding;
+
+			if ( ! panel || ! view ) {
+				return;
+			}
+
+			const setup = state.data.setup;
+			const f = setup.found;
+			const names = [
+				[ __( 'Found', 'aegis-ads' ), __( 'What is already on your site', 'aegis-ads' ) ],
+				[ __( 'Earn', 'aegis-ads' ), __( 'Networks, direct sales, or both', 'aegis-ads' ) ],
+				[ __( 'Consent', 'aegis-ads' ), __( 'When network ads may load', 'aegis-ads' ) ],
+				[ __( 'First Ad', 'aegis-ads' ), __( 'Start with a sample or your own', 'aegis-ads' ) ],
+			];
 			const label = { complianz: 'Complianz', 'cookie-law-info': 'CookieYes', cookiebot: 'Cookiebot', 'real-cookie-banner': 'Real Cookie Banner', 'wp-consent-api': 'WP Consent API', woocommerce: 'WooCommerce', 'paid-memberships-pro': 'Paid Memberships Pro', memberpress: 'MemberPress', 'restrict-content': 'Restrict Content', 'ultimate-member': 'Ultimate Member', 'advanced-ads': 'Advanced Ads', 'ad-inserter': 'Ad Inserter', 'quick-adsense-reloaded': 'WP QUADS', 'wp-quads': 'WP QUADS', 'complianz-gdpr': 'Complianz' };
 			const names_of = ( list ) => ( list || [] ).map( ( item ) => label[ item.plugin ] || item.plugin ).join( ', ' );
 
@@ -2283,128 +2316,122 @@
 				return list.map( ( [ value, title, hint ] ) => `<label class="aad-setup-opt ${ view[ key ] === value ? 'is-on' : '' }"><input type="radio" name="${ key }" value="${ esc( value ) }" ${ view[ key ] === value ? 'checked' : '' }><span><strong>${ esc( title ) }</strong><small>${ esc( hint ) }</small></span></label>` ).join( '' );
 			}
 
-			function draw() {
-				const f = setup.found;
-				const steps = `<ol class="aad-setup-steps">${ names.map( ( n, i ) => `<li class="${ i === view.step ? 'is-current' : i < view.step ? 'is-done' : '' }">${ esc( n ) }</li>` ).join( '' ) }</ol>`;
-				let html = '';
+			let html = '';
 
-				if ( view.step === 0 ) {
-					html = `<p><strong>${ esc( __( 'What we found on your site', 'aegis-ads' ) ) }</strong></p>
-						${ row( __( 'Google AdSense Publisher ID', 'aegis-ads' ), f.adsense ) }
-						${ row( 'WooCommerce', names_of( f.shop ) ) }
-						${ row( __( 'Membership Plugin', 'aegis-ads' ), names_of( f.membership ) ) }
-						${ row( __( 'Consent Tool', 'aegis-ads' ), names_of( f.consent ) ) }
-						${ row( __( 'Other Ads Plugin', 'aegis-ads' ), names_of( f.ads ) ) }
-						${ f.ads.length ? `<p class="aegis-ui-muted">${ esc( __( 'You can bring its ads over later with Tools, Import.', 'aegis-ads' ) ) }</p>` : '' }`;
-				} else if ( view.step === 1 ) {
-					html = `<p><strong>${ esc( __( 'How do you want to earn?', 'aegis-ads' ) ) }</strong></p>${ options( 'profile', [
-						[ 'network', __( 'Network Ads', 'aegis-ads' ), __( 'AdSense, Ad Manager, Mediavine and others.', 'aegis-ads' ) ],
-						[ 'direct', __( 'Direct Sales', 'aegis-ads' ), __( 'Sell ad space to advertisers with packages and reports.', 'aegis-ads' ) ],
-						[ 'both', __( 'Both', 'aegis-ads' ), __( 'Direct ads first, a network behind them.', 'aegis-ads' ) ],
-					] ) }`;
-				} else if ( view.step === 2 ) {
-					html = `<p><strong>${ esc( __( 'Consent', 'aegis-ads' ) ) }</strong></p>${ f.consent.length ? `<p class="aegis-ui-muted">${ esc( sprintf( __( 'Found %s.', 'aegis-ads' ), names_of( f.consent ) ) ) }</p>` : '' }${ options( 'consent', [
-						[ 'wait', __( 'Wait for Consent', 'aegis-ads' ), __( 'Network ads load only after the visitor agrees.', 'aegis-ads' ) ],
-						[ 'npa', __( 'Non-personalized First', 'aegis-ads' ), __( 'Load basic ads, then personalize after consent.', 'aegis-ads' ) ],
-						[ 'off', __( 'Not Needed', 'aegis-ads' ), __( 'For sites with no visitors who need consent.', 'aegis-ads' ) ],
-					] ) }`;
-				} else {
-					html = `<p><strong>${ esc( __( 'Your First Ad', 'aegis-ads' ) ) }</strong></p>${ options( 'first', [
-						[ 'sample', __( 'Try a Sample Ad', 'aegis-ads' ), __( 'Imports the sample ads, so you can see how each type looks.', 'aegis-ads' ) ],
-						[ 'own', __( 'Create My Own', 'aegis-ads' ), __( 'Open the ads list.', 'aegis-ads' ) ],
-						[ 'import', __( 'Import from Another Plugin', 'aegis-ads' ), __( 'Advanced Ads, Ad Inserter, WP QUADS, WP AdCenter, or a backup.', 'aegis-ads' ) ],
-					] ) }
-					${ setup.lines.length ? `<label class="aad-setup-row"><span>${ esc( __( 'Publish ads.txt with the lines your networks need', 'aegis-ads' ) ) }</span><input type="checkbox" data-adstxt ${ view.adsTxt ? 'checked' : '' }></label>` : '' }`;
-				}
-
-				body().innerHTML = steps + html;
-				foot().innerHTML = `<button type="button" class="button" data-skip>${ esc( __( 'Skip Setup', 'aegis-ads' ) ) }</button>${ view.step > 0 ? `<button type="button" class="button" data-back>${ esc( __( 'Back', 'aegis-ads' ) ) }</button>` : '' }<button type="button" class="button button-primary" data-next ${ view.busy ? 'disabled' : '' }>${ esc( view.step === 3 ? __( 'Finish Setup', 'aegis-ads' ) : __( 'Next', 'aegis-ads' ) ) }</button>`;
-
-				body().querySelectorAll( 'input[type="radio"]' ).forEach( ( input ) => input.addEventListener( 'change', () => {
-					view[ input.name ] = input.value;
-					draw();
-				} ) );
-				body().querySelector( '[data-adstxt]' )?.addEventListener( 'change', ( event ) => {
-					view.adsTxt = event.target.checked;
-				} );
-				foot().querySelector( '[data-back]' )?.addEventListener( 'click', () => {
-					view.step--;
-					draw();
-				} );
-				foot().querySelector( '[data-next]' ).addEventListener( 'click', next );
+			if ( view.step === 0 ) {
+				html = `<p><strong>${ esc( __( 'What we found on your site', 'aegis-ads' ) ) }</strong></p>
+					${ row( __( 'Google AdSense Publisher ID', 'aegis-ads' ), f.adsense ) }
+					${ row( 'WooCommerce', names_of( f.shop ) ) }
+					${ row( __( 'Membership Plugin', 'aegis-ads' ), names_of( f.membership ) ) }
+					${ row( __( 'Consent Tool', 'aegis-ads' ), names_of( f.consent ) ) }
+					${ row( __( 'Other Ads Plugin', 'aegis-ads' ), names_of( f.ads ) ) }
+					${ f.ads.length ? `<p class="aegis-ui-muted">${ esc( __( 'You can bring its ads over later with Tools, Import.', 'aegis-ads' ) ) }</p>` : '' }`;
+			} else if ( view.step === 1 ) {
+				html = `<p><strong>${ esc( __( 'How do you want to earn?', 'aegis-ads' ) ) }</strong></p>${ options( 'profile', [
+					[ 'network', __( 'Network Ads', 'aegis-ads' ), __( 'AdSense, Ad Manager, Mediavine and others.', 'aegis-ads' ) ],
+					[ 'direct', __( 'Direct Sales', 'aegis-ads' ), __( 'Sell ad space to advertisers with packages and reports.', 'aegis-ads' ) ],
+					[ 'both', __( 'Both', 'aegis-ads' ), __( 'Direct ads first, a network behind them.', 'aegis-ads' ) ],
+				] ) }`;
+			} else if ( view.step === 2 ) {
+				html = `<p><strong>${ esc( __( 'Consent', 'aegis-ads' ) ) }</strong></p>${ f.consent.length ? `<p class="aegis-ui-muted">${ esc( sprintf( __( 'Found %s.', 'aegis-ads' ), names_of( f.consent ) ) ) }</p>` : '' }${ options( 'consent', [
+					[ 'wait', __( 'Wait for Consent', 'aegis-ads' ), __( 'Network ads load only after the visitor agrees.', 'aegis-ads' ) ],
+					[ 'npa', __( 'Non-personalized First', 'aegis-ads' ), __( 'Load basic ads, then personalize after consent.', 'aegis-ads' ) ],
+					[ 'off', __( 'Not Needed', 'aegis-ads' ), __( 'For sites with no visitors who need consent.', 'aegis-ads' ) ],
+				] ) }`;
+			} else {
+				html = `<p><strong>${ esc( __( 'Your First Ad', 'aegis-ads' ) ) }</strong></p>${ options( 'first', [
+					[ 'sample', __( 'Try a Sample Ad', 'aegis-ads' ), __( 'Imports the sample ads, so you can see how each type looks.', 'aegis-ads' ) ],
+					[ 'own', __( 'Create My Own', 'aegis-ads' ), __( 'Open the ads list.', 'aegis-ads' ) ],
+					[ 'import', __( 'Import from Another Plugin', 'aegis-ads' ), __( 'Advanced Ads, Ad Inserter, WP QUADS, WP AdCenter, or a backup.', 'aegis-ads' ) ],
+				] ) }
+				${ setup.lines.length ? `<label class="aad-setup-row"><span>${ esc( __( 'Publish ads.txt with the lines your networks need', 'aegis-ads' ) ) }</span><input type="checkbox" data-adstxt ${ view.adsTxt ? 'checked' : '' }></label>` : '' }`;
 			}
 
-			async function skip() {
-				if ( view.busy ) {
-					return;
-				}
+			const steps = `<ol class="aad-setup-steps">${ names.map( ( [ name, help ], i ) => `<li class="${ i === view.step ? 'is-current' : i < view.step ? 'is-done' : '' }"${ i === view.step ? ' aria-current="step"' : '' }><span class="aegis-ui-step-dot">${ i < view.step ? icon( 'yes' ) : i + 1 }</span><span><strong>${ esc( name ) }</strong><small>${ esc( help ) }</small></span></li>` ).join( '' ) }</ol>`;
+			const off = view.busy ? ' disabled' : '';
 
-				view.busy = true;
+			panel.innerHTML = `<div class="aegis-ui-card-head"><div><h3>${ icon( 'welcome-learn-more' ) } ${ esc( __( 'Set Up Aegis Ads', 'aegis-ads' ) ) }</h3><p>${ esc( sprintf( /* translators: 1: current step, 2: steps in total */ __( 'Step %1$d of %2$d. You can run this again from Tools.', 'aegis-ads' ), view.step + 1, names.length ) ) }</p></div><button type="button" class="aegis-ui-icon-btn" data-setup-skip aria-label="${ esc( __( 'Skip Setup', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
+				<div class="aegis-ui-card-body aad-setup">${ steps }<div class="aad-setup-body">${ html }
+					<div class="aad-setup-foot"><button type="button" class="button aegis-ui-btn" data-setup-skip${ off }>${ esc( __( 'Skip Setup', 'aegis-ads' ) ) }</button>${ view.step > 0 ? `<button type="button" class="button aegis-ui-btn" data-setup-back${ off }>${ esc( __( 'Back', 'aegis-ads' ) ) }</button>` : '' }<button type="button" class="button button-primary aegis-ui-btn" data-setup-next${ off }>${ esc( view.step < 3 ? __( 'Next', 'aegis-ads' ) : __( 'Finish Setup', 'aegis-ads' ) ) }</button></div>
+				</div></div>`;
 
-				try {
-					await api( '/setup', { method: 'POST', data: { skip: '1' } } );
-					state.data.setup.done = '1';
-				} catch ( error ) {
-					toast( error.message || __( 'Something went wrong.', 'aegis-ads' ), 'error' );
-				}
+			panel.querySelectorAll( 'input[type="radio"]' ).forEach( ( input ) => input.addEventListener( 'change', () => {
+				view[ input.name ] = input.value;
+				drawSetup();
+				panel.querySelector( `input[name="${ input.name }"]:checked` )?.focus();
+			} ) );
+			panel.querySelector( '[data-adstxt]' )?.addEventListener( 'change', ( event ) => {
+				view.adsTxt = event.target.checked;
+			} );
+			panel.querySelectorAll( '[data-setup-skip]' ).forEach( ( button ) => button.addEventListener( 'click', skipSetup ) );
+			panel.querySelector( '[data-setup-back]' )?.addEventListener( 'click', () => stepSetup( -1 ) );
+			panel.querySelector( '[data-setup-next]' ).addEventListener( 'click', () => ( view.step < 3 ? stepSetup( 1 ) : finishSetup() ) );
+		}
 
-				dialog.close();
+		function stepSetup( by ) {
+			state.onboarding.step += by;
+			drawSetup();
+			root.querySelector( '[data-setup-next]' )?.focus();
+		}
+
+		async function skipSetup() {
+			const view = state.onboarding;
+
+			if ( ! view || view.busy ) {
+				return;
 			}
 
-			async function next() {
-				if ( view.step < 3 ) {
-					view.step++;
-					draw();
-					return;
-				}
+			view.busy = true;
 
-				view.busy = true;
-				draw();
+			try {
+				await api( '/setup', { method: 'POST', data: { skip: '1' } } );
+				state.data.setup.done = '1';
+			} catch ( error ) {
+				toast( error.message || __( 'Something went wrong.', 'aegis-ads' ), 'error' );
+			}
 
-				try {
-					await api( '/setup', { method: 'POST', data: { profile: view.profile, consent: view.consent, first: view.first, ads_txt: view.adsTxt ? '1' : '0' } } );
-					state.data = await api( '/state' );
-					state.selected = null;
+			state.onboarding = null;
+			renderCanvas();
+		}
 
-					// The Settings tab is drawn once by PHP. Without this, saving it would put the old values back.
-					[ [ 'consent', state.data.setup.consent ], [ 'consent_cmp', state.data.setup.consentCmp ] ].forEach( ( [ key, value ] ) => {
-						document.querySelectorAll( `[data-aad="${ key }"]` ).forEach( ( field ) => {
-							field.value = value;
-						} );
+		async function finishSetup() {
+			const view = state.onboarding;
+
+			if ( view.busy ) {
+				return;
+			}
+
+			view.busy = true;
+			drawSetup();
+
+			try {
+				await api( '/setup', { method: 'POST', data: { profile: view.profile, consent: view.consent, first: view.first, ads_txt: view.adsTxt ? '1' : '0' } } );
+				state.data = await api( '/state' );
+				state.selected = null;
+				state.onboarding = null;
+
+				// The Settings tab is drawn once by PHP. Without this, saving it would put the old values back.
+				[ [ 'consent', state.data.setup.consent ], [ 'consent_cmp', state.data.setup.consentCmp ] ].forEach( ( [ key, value ] ) => {
+					document.querySelectorAll( `[data-aad="${ key }"]` ).forEach( ( field ) => {
+						field.value = value;
 					} );
-					toast( __( 'Setup finished.', 'aegis-ads' ) );
-					dialog.close();
+				} );
+				toast( __( 'Setup finished.', 'aegis-ads' ) );
 
-					if ( view.first === 'import' ) {
-						openImport();
-					} else if ( view.profile === 'direct' ) {
-						state.tab = 'packages';
-					} else {
-						state.tab = 'ads';
-					}
-
-					render();
-				} catch ( error ) {
-					view.busy = false;
-					toast( error.message || __( 'Something went wrong.', 'aegis-ads' ), 'error' );
-					draw();
+				if ( view.first === 'import' ) {
+					openImport();
+				} else if ( view.profile === 'direct' ) {
+					state.tab = 'packages';
+				} else {
+					state.tab = 'ads';
 				}
+
+				render();
+			} catch ( error ) {
+				view.busy = false;
+				toast( error.message || __( 'Something went wrong.', 'aegis-ads' ), 'error' );
+				drawSetup();
 			}
-
-			dialog.addEventListener( 'cancel', ( event ) => {
-				event.preventDefault();
-				skip();
-			} );
-			dialog.addEventListener( 'click', ( event ) => {
-				if ( event.target.closest( '[data-skip]' ) ) {
-					skip();
-				}
-			} );
-			dialog.addEventListener( 'close', () => dialog.remove() );
-			dialog.querySelector( 'form' ).addEventListener( 'submit', ( event ) => event.preventDefault() );
-			document.body.appendChild( dialog );
-			dialog.showModal();
-			draw();
 		}
 
 		function openImport( preset ) {
