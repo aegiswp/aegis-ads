@@ -42,7 +42,7 @@ textarea.aad-code {
 	gap: 10px;
 	min-width: 220px;
 	max-width: 320px;
-	height: 32px;
+	height: 40px;
 	padding: 0 10px 0 6px;
 	border: 1px solid var(--aegis-border);
 	border-radius: var(--aegis-ui-radius-control, 4px);
@@ -987,6 +987,7 @@ ul#adminmenu > li.current > a.current::after {
 	--ap-hover: #f4f4f5;
 	--ap-track: #d4d4d8;
 	/* The shared components follow these. */
+	--aegis-text: var(--ap-text);
 	--aegis-text-secondary: var(--ap-muted);
 	--aegis-text-muted: var(--ap-muted);
 	--aegis-ui-text-secondary: var(--ap-muted);
@@ -1010,6 +1011,9 @@ ul#adminmenu > li.current > a.current::after {
 }
 
 #aegis-ads-app.aad-shell.is-dark {
+	--aegis-accent-soft: var(--ap-hover);
+	--aegis-accent-dim-10: var(--ap-hover);
+	--aegis-accent-dim-20: var(--ap-hover);
 	--ap-bg: #161617;
 	--ap-bg-2: #1f1f21;
 	--ap-line: #303033;
@@ -1447,15 +1451,11 @@ dialog.aad-dialog {
 	--ap-bg: #fff;
 	--ap-bg-2: #fafafa;
 	--ap-line: #e4e4e7;
-	--ap-text: #18181b;
+	--ap-text: #1e1e1e;
 	--ap-muted: #6b6b73;
 	--ap-hover: #f4f4f5;
 	--ap-track: #d4d4d8;
 	/* The shared components follow these. */
-	--aegis-accent: var(--ap-text);
-	--aegis-accent-hover: var(--ap-text);
-	--aegis-accent-ring: var(--ap-text);
-	--aegis-accent-soft: var(--ap-hover);
 	--aegis-text: var(--ap-text);
 	--aegis-text-secondary: var(--ap-muted);
 	--aegis-text-muted: var(--ap-muted);
@@ -1466,11 +1466,7 @@ dialog.aad-dialog {
 	--aegis-surface: var(--ap-bg);
 	--aegis-surface-muted: var(--ap-bg-2);
 	--aegis-page: var(--ap-bg);
-	--aegis-ui-radius-card: 10px;
-	--aegis-ui-radius-control: 8px;
-	--aegis-ui-shadow-card: none;
 	--aegis-ui-panel-width: 300px;
-	--wp-admin-theme-color: var(--ap-text);
 	border: 1px solid var(--ap-line);
 	border-radius: 12px;
 	background: var(--ap-bg);
@@ -1478,6 +1474,9 @@ dialog.aad-dialog {
 }
 
 body:has(#aegis-ads-app.is-dark) dialog.aad-dialog {
+	--aegis-accent-soft: var(--ap-hover);
+	--aegis-accent-dim-10: var(--ap-hover);
+	--aegis-accent-dim-20: var(--ap-hover);
 	--ap-bg: #161617;
 	--ap-bg-2: #1f1f21;
 	--ap-line: #303033;
@@ -1513,39 +1512,12 @@ dialog.aad-dialog .description {
 	color: var(--ap-muted);
 }
 
-dialog.aad-dialog input:not([type="checkbox"], [type="radio"]),
-dialog.aad-dialog select,
-dialog.aad-dialog textarea {
+body:has(#aegis-ads-app.is-dark) dialog.aad-dialog input:not([type="checkbox"], [type="radio"]),
+body:has(#aegis-ads-app.is-dark) dialog.aad-dialog :is(select, textarea) {
 	border-color: var(--ap-line);
-	border-radius: 8px;
 	background-color: var(--ap-bg);
 	color: var(--ap-text);
 }
-
-dialog.aad-dialog input:is([type="checkbox"], [type="radio"]) {
-	appearance: auto;
-	accent-color: var(--ap-text);
-}
-
-dialog.aad-dialog input[type="checkbox"]::before,
-dialog.aad-dialog input[type="radio"]::before {
-	content: none;
-}
-
-dialog.aad-dialog .button:not(.button-link) {
-	border: 1px solid var(--ap-line);
-	border-radius: 8px;
-	background: var(--ap-bg);
-	color: var(--ap-text);
-	font-weight: 600;
-}
-
-dialog.aad-dialog .button.button-primary {
-	border-color: var(--ap-text);
-	background: var(--ap-text);
-	color: var(--ap-bg);
-}
-
 
 .aad-setup-steps{display:flex;gap:8px;list-style:none;margin:0 0 var(--aegis-ui-space-4,16px);padding:0;flex-wrap:wrap}
 .aad-setup-steps li{padding:4px 10px;border:1px solid var(--aegis-border,#dcdcde);border-radius:var(--aegis-ui-radius-sm,6px);color:var(--aegis-text-muted,#646970);font-size:var(--aegis-ui-font-sm,13px)}
