@@ -222,6 +222,17 @@ namespace Aegis\Ads\Ads {
 	}
 }
 
+namespace Aegis\Ads\Networks {
+
+	use AegisAds\Tests\Support\ServingState;
+
+	if ( ! function_exists( __NAMESPACE__ . '\\current_user_can' ) ) {
+		function current_user_can( $capability, ...$args ) { // phpcs:ignore
+			return ! empty( ServingState::$caps[ $capability ] );
+		}
+	}
+}
+
 namespace Aegis\Ads\Placements {
 
 	use AegisAds\Tests\Support\ServingState;

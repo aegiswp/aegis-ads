@@ -438,6 +438,12 @@ final class Networks {
 
 			$value = $input[ $field ];
 
+			// A script address runs on every page, so setting one takes the same right as raw HTML. Clearing it
+			// stays open to anyone who may save the network.
+			if ( $field === 'script_url' && trim( (string) $value ) !== '' && ! current_user_can( 'unfiltered_html' ) ) {
+				continue;
+			}
+
 			switch ( $def['type'] ) {
 				case 'toggle':
 					$values[ $field ] = ! empty( $value ) ? '1' : '0';
