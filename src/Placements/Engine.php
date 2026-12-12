@@ -337,7 +337,8 @@ final class Engine {
 	 * @param array<string, mixed> $extra     Extra wrapper options.
 	 */
 	private function markup( array $placement, array $extra = array() ): string {
-		if ( ! Suppression::ads_allowed() || ! self::matches( $placement ) ) {
+		// A theme location can fire while a feed is built. Feeds have their own RSS placement.
+		if ( is_feed() || ! Suppression::ads_allowed() || ! self::matches( $placement ) ) {
 			return '';
 		}
 
@@ -923,7 +924,7 @@ final class Engine {
 	 * @param array<string, mixed> $placement Placement.
 	 */
 	private function showcase( array $placement ): string {
-		if ( ! Suppression::ads_allowed() || ! self::matches( $placement ) ) {
+		if ( is_feed() || ! Suppression::ads_allowed() || ! self::matches( $placement ) ) {
 			return '';
 		}
 

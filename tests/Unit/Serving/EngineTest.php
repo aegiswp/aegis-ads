@@ -76,6 +76,26 @@ final class EngineTest extends ServingTestCase {
 		);
 	}
 
+	public function test_theme_locations_print_nothing_in_a_feed(): void {
+		$this->html_ad( 7 );
+		$this->raw_placements(
+			array(
+				array( 'id' => 'top', 'type' => 'hook', 'enabled' => '1', 'ad' => 'ad:7', 'hook' => 'aegis_before_content' ),
+				array( 'id' => 'grid', 'type' => 'grid', 'enabled' => '1', 'ad' => 'ad:7', 'hook' => 'aegis_after_content' ),
+			)
+		);
+		$this->attach();
+		ServingState::$request['feed'] = true;
+
+		ob_start();
+
+		foreach ( array_merge( $this->callbacks( 'aegis_before_content' ), $this->callbacks( 'aegis_after_content' ) ) as $callback ) {
+			$callback();
+		}
+
+		$this->assertSame( '', ob_get_clean() );
+	}
+
 	/* ------------------------------------------------------------------ counting */
 
 	public function test_only_top_level_elements_are_counted(): void {
