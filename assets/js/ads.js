@@ -24,7 +24,11 @@
 		return w < 600 ? 'mobile' : w < 1024 ? 'tablet' : 'desktop';
 	};
 
-	const today = () => new Date().toISOString().slice( 0, 10 );
+	// The visitor's own calendar day, so "per day" limits reset at their midnight.
+	const today = () => {
+		const d = new Date();
+		return d.getFullYear() + '-' + ( d.getMonth() + 1 ) + '-' + d.getDate();
+	};
 
 	const storage = ( type ) => {
 		try {
@@ -404,9 +408,10 @@
 		}
 
 		if ( el.dataset.lang ) {
-			const tongues = ( navigator.languages || [ navigator.language ] ).join( ',' ).toLowerCase();
-			const codes = el.dataset.lang.split( ',' ).map( ( code ) => code.trim().toLowerCase() ).filter( Boolean );
-			const match = codes.some( ( code ) => tongues.includes( code ) );
+			const tongues = ( navigator.languages || [ navigator.language ] ).map( ( tag ) => String( tag ).toLowerCase() );
+			const codes = el.dataset.lang.split( ',' ).map( ( code ) => code.trim().toLowerCase().replace( /_/g, '-' ) ).filter( Boolean );
+			// A code matches its whole tag or a regional form of it: "ca" is not "en-ca".
+			const match = codes.some( ( code ) => tongues.some( ( tag ) => tag === code || tag.startsWith( code + '-' ) ) );
 			if ( ( el.dataset.langMode === 'exclude' ) === match ) {
 				return false;
 			}
