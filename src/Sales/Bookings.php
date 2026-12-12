@@ -601,6 +601,7 @@ final class Bookings {
 				&& (string) ( $placement['ad'] ?? '' ) === 'group:' . $booking['group']
 				&& ! self::running_beside( $booking ) ) {
 				self::assign_placement( (string) $placement['id'], (string) ( $booking['previous'] ?? '' ), '0' );
+				GroupStore::forget_empty( (string) $booking['group'] );
 			}
 		}
 	}

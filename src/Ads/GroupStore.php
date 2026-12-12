@@ -146,4 +146,25 @@ final class GroupStore {
 		unset( $group );
 		update_option( self::OPTION, $groups, true );
 	}
+
+	/**
+	 * Delete a rotation that has no ads left in it.
+	 *
+	 * @param string $id Group ID.
+	 */
+	public static function forget_empty( string $id ): void {
+		$groups = self::all();
+		$kept   = array_values(
+			array_filter(
+				$groups,
+				static function ( $group ) use ( $id ): bool {
+					return ( $group['id'] ?? '' ) !== $id || ! empty( $group['ads'] );
+				}
+			)
+		);
+
+		if ( count( $kept ) !== count( $groups ) ) {
+			update_option( self::OPTION, $kept, true );
+		}
+	}
 }
