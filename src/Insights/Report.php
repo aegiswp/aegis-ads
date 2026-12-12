@@ -103,6 +103,11 @@ final class Report {
 				$key = (string) ( $ad ? (int) $ad[ $by ] : 0 );
 			}
 
+			// Every position that is not a placement shares one label, so it is one row.
+			if ( $by === 'placement' && $key !== 'block' && ! Placements::get( (string) $key ) ) {
+				$key = 'manual';
+			}
+
 			if ( ! isset( $rows[ $key ] ) ) {
 				$rows[ $key ] = array(
 					'key'         => $key,
