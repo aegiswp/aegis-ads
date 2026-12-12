@@ -265,7 +265,19 @@ final class Bookings {
 	 * @param list<array<string, mixed>> $rows    Every booking.
 	 */
 	public static function restore_target( array $booking, array $rows ): string {
-		$ref = (string) ( $booking['previous'] ?? '' );
+		return self::restore_state( $booking, $rows )['ad'];
+	}
+
+	/**
+	 * What an exclusive placement held before a flight, skipping ads of flights that are over.
+	 *
+	 * @param array<string, mixed>             $booking Booking that is ending.
+	 * @param array<int, array<string, mixed>> $rows    All bookings.
+	 * @return array{ad: string, enabled: string} `enabled` is '' when it was not recorded.
+	 */
+	public static function restore_state( array $booking, array $rows ): array {
+		$ref     = (string) ( $booking['previous'] ?? '' );
+		$enabled = (string) ( $booking['previous_enabled'] ?? '' );
 
 		for ( $depth = 0; $depth < 10; ++$depth ) {
 			if ( ! preg_match( '/^ad:(\d+)$/', $ref, $match ) ) {
@@ -287,10 +299,33 @@ final class Bookings {
 				break;
 			}
 
-			$ref = (string) ( $earlier['previous'] ?? '' );
+			$ref     = (string) ( $earlier['previous'] ?? '' );
+			$enabled = (string) ( $earlier['previous_enabled'] ?? $enabled );
 		}
 
-		return $ref;
+		return array(
+			'ad'      => $ref,
+			'enabled' => $enabled,
+		);
+	}
+
+	/**
+	 * Another placed, running flight in the same placement.
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 * @return array<string, mixed>|null
+	 */
+	private static function running_beside( array $booking ): ?array {
+		foreach ( self::all() as $row ) {
+			if ( ( $row['id'] ?? '' ) !== ( $booking['id'] ?? '' )
+				&& ( $row['placement'] ?? '' ) === ( $booking['placement'] ?? '' )
+				&& ( $row['status'] ?? '' ) === 'live'
+				&& ( $row['placed'] ?? true ) !== false ) {
+				return $row;
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -459,15 +494,25 @@ final class Bookings {
 	 */
 	public static function place( array $booking, array $placement ): array {
 		$ad_id = (int) $booking['ad_id'];
+		$on    = (string) ( $placement['enabled'] ?? '0' ) === '1';
 
 		if ( ( $booking['mode'] ?? '' ) === 'exclusive' ) {
-			$booking['previous'] = (string) ( $placement['ad'] ?? '' );
+			$booking['previous']         = (string) ( $placement['ad'] ?? '' );
+			$booking['previous_enabled'] = $on ? '1' : '0';
 			self::assign_placement( (string) $placement['id'], 'ad:' . $ad_id );
 		} else {
 			$package = Packages::get( (string) ( $booking['package'] ?? '' ) );
-			$plan    = self::shared_plan(
-				(string) ( $placement['ad'] ?? '' ),
-				(string) ( $package['group'] ?? $booking['group'] ?? '' ),
+			$beside  = self::running_beside( $booking );
+
+			// What the placement held before the first flight of this rotation, to put back after the last.
+			$booking['previous']         = (string) ( $beside['previous'] ?? $placement['ad'] ?? '' );
+			$booking['previous_enabled'] = (string) ( $beside['previous_enabled'] ?? ( $on ? '1' : '0' ) );
+
+			// A switched-off placement's ads were taken off the site, so selling the slot starts a clean rotation.
+			$keep = $on || $beside;
+			$plan = self::shared_plan(
+				$keep ? (string) ( $placement['ad'] ?? '' ) : '',
+				$keep ? (string) ( $package['group'] ?? $booking['group'] ?? '' ) : '',
 				static function ( string $group ): bool {
 					return GroupStore::get( $group ) !== null;
 				},
@@ -534,7 +579,13 @@ final class Bookings {
 			$placement = Placements::get( (string) ( $booking['placement'] ?? '' ) );
 
 			if ( $placement && (string) ( $placement['ad'] ?? '' ) === 'ad:' . $ad_id ) {
-				self::assign_placement( (string) $placement['id'], self::restore_target( $booking, self::all() ) );
+				$before = self::restore_state( $booking, self::all() );
+				self::assign_placement(
+					(string) $placement['id'],
+					$before['ad'],
+					// Switched off by the owner during the flight stays off.
+					(string) ( $placement['enabled'] ?? '0' ) === '1' ? $before['enabled'] : '0'
+				);
 			}
 
 			return;
@@ -542,6 +593,15 @@ final class Bookings {
 
 		if ( (string) ( $booking['group'] ?? '' ) !== '' && $ad_id ) {
 			GroupStore::remove_variant( (string) $booking['group'], $ad_id );
+
+			$placement = Placements::get( (string) ( $booking['placement'] ?? '' ) );
+
+			if ( $placement
+				&& (string) ( $booking['previous_enabled'] ?? '' ) === '0'
+				&& (string) ( $placement['ad'] ?? '' ) === 'group:' . $booking['group']
+				&& ! self::running_beside( $booking ) ) {
+				self::assign_placement( (string) $placement['id'], (string) ( $booking['previous'] ?? '' ), '0' );
+			}
 		}
 	}
 
@@ -552,8 +612,9 @@ final class Bookings {
 	 *
 	 * @param string $id  Placement ID.
 	 * @param string $ref `ad:123`, `group:abc`, or empty.
+	 * @param string $enabled '1' or '0' to set it; '' switches on a placement that gets an ad.
 	 */
-	private static function assign_placement( string $id, string $ref ): void {
+	private static function assign_placement( string $id, string $ref, string $enabled = '' ): void {
 		$placements = Placements::all();
 
 		foreach ( $placements as &$placement ) {
@@ -563,6 +624,7 @@ final class Bookings {
 
 			$placement['ad']      = $ref;
 			$placement['enabled'] = $ref !== '' ? '1' : (string) ( $placement['enabled'] ?? '0' );
+			$placement['enabled'] = $enabled !== '' ? $enabled : $placement['enabled'];
 		}
 
 		unset( $placement );

@@ -75,11 +75,17 @@ final class GroupStore {
 			$found = true;
 			$ids   = array_map( 'intval', array_column( (array) ( $group['ads'] ?? array() ), 'id' ) );
 
-			if ( ! in_array( $ad_id, $ids, true ) ) {
-				$group['ads'][] = array(
-					'id'     => $ad_id,
-					'weight' => 1,
-				);
+			// A rotation is reused between flights, so the slot's current ad may not be in it yet.
+			foreach ( array_merge( $also, array( $ad_id ) ) as $extra ) {
+				$extra = absint( $extra );
+
+				if ( $extra && ! in_array( $extra, $ids, true ) ) {
+					$ids[]          = $extra;
+					$group['ads'][] = array(
+						'id'     => $extra,
+						'weight' => 1,
+					);
+				}
 			}
 		}
 
