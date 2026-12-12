@@ -1280,13 +1280,18 @@ final class Controller {
 				continue;
 			}
 
-			$found = true;
+			$found    = true;
+			$parallax = $placement['type'] === 'parallax';
 
 			if ( ( $params['type'] ?? '' ) === 'hook' ) {
+				if ( $parallax ) {
+					return new WP_Error( 'aegis_ads_parallax', __( 'Parallax shows inside the post. Click a paragraph, heading, or image.', 'aegis-ads' ), array( 'status' => 400 ) );
+				}
+
 				$placement['type'] = 'hook';
 				$placement['hook'] = sanitize_key( (string) ( $params['hook'] ?? '' ) );
 			} else {
-				$placement['type']      = 'content';
+				$placement['type']      = $parallax ? 'parallax' : 'content';
 				$placement['position']  = (string) ( $params['position'] ?? 'after_paragraph' );
 				$placement['paragraph'] = absint( $params['paragraph'] ?? 1 );
 			}

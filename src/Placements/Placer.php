@@ -53,6 +53,9 @@ final class Placer {
 
 		$placement = Placements::get( $id );
 
+		// Parallax lives inside the post content, so it gets no theme locations.
+		$parallax = ( $placement['type'] ?? '' ) === 'parallax';
+
 		wp_register_script( 'aegis-ads-placer', false, array(), '1.0.0', true );
 		wp_enqueue_script( 'aegis-ads-placer' );
 		wp_add_inline_script(
@@ -65,10 +68,12 @@ final class Placer {
 					'rest'    => rest_url( 'aegis-ads/v1/place' ),
 					'nonce'   => wp_create_nonce( 'wp_rest' ),
 					'missing' => __( 'Save this placement in Ads Manager, then open this page again.', 'aegis-ads' ),
-					'hint'    => __( 'Click a paragraph, heading, or image to put the ad there. Or choose a theme location below.', 'aegis-ads' ),
+					'hint'    => $parallax
+						? __( 'Click a paragraph, heading, or image in a post to put the ad there.', 'aegis-ads' )
+						: __( 'Click a paragraph, heading, or image to put the ad there. Or choose a theme location below.', 'aegis-ads' ),
 					'outside' => __( 'Click a paragraph, heading, or image in the post content, not nested in another block.', 'aegis-ads' ),
 					'saved'   => __( 'Saved. This placement now uses that spot.', 'aegis-ads' ),
-					'hooks'   => array(
+					'hooks'   => $parallax ? array() : array(
 						'aegis_before_header'  => __( 'Above the header', 'aegis-ads' ),
 						'aegis_after_header'   => __( 'Below the header', 'aegis-ads' ),
 						'aegis_before_content' => __( 'Above the content', 'aegis-ads' ),

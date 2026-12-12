@@ -1758,7 +1758,7 @@
 				${ where }
 				${ [ 'hook', 'content', 'archive', 'slider', 'grid', 'parallax', 'selector' ].includes( p.type ) ? field( __( 'Alignment', 'aegis-ads' ), segmented( 'align', p.align, [ [ 'left', __( 'Left', 'aegis-ads' ) ], [ 'center', __( 'Center', 'aegis-ads' ) ], [ 'right', __( 'Right', 'aegis-ads' ) ], [ 'wide', __( 'Wide', 'aegis-ads' ) ] ] ) ) : '' }
 				${ [ 'hook', 'content', 'parallax', 'slider', 'grid', 'archive', 'selector' ].includes( p.type ) ? field( __( 'Margin', 'aegis-ads' ), input( 'margin', p.margin, 'placeholder="24px 0"' ), __( 'Space around the ad, as a CSS margin.', 'aegis-ads' ) ) : '' }
-				${ [ 'hook', 'content', 'parallax' ].includes( p.type ) ? `<p><a class="button aegis-ui-btn" href="${ esc( config.homeUrl + '?aegis_place=' + p.id ) }" target="_blank" rel="noopener">${ icon( 'location' ) } ${ esc( __( 'Place on the Page', 'aegis-ads' ) ) }</a></p><p class="aegis-ui-muted">${ esc( __( 'Save first. Then click a paragraph, heading, image, or a theme location.', 'aegis-ads' ) ) }</p>` : '' }
+				${ [ 'hook', 'content', 'parallax' ].includes( p.type ) ? `<p><a class="button aegis-ui-btn" href="${ esc( config.placeUrl + ( config.placeUrl.includes( '?' ) ? '&' : '?' ) + 'aegis_place=' + p.id ) }" target="_blank" rel="noopener">${ icon( 'location' ) } ${ esc( __( 'Place on the Page', 'aegis-ads' ) ) }</a></p><p class="aegis-ui-muted">${ esc( __( 'Save first. Then click a paragraph, heading, image, or a theme location.', 'aegis-ads' ) ) }</p>` : '' }
 				${ p.type === 'skin' ? '' : field(
 					__( 'Label', 'aegis-ads' ),
 					selectBox(

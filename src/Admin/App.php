@@ -28,6 +28,8 @@ use function array_merge;
 use function current_user_can;
 use function esc_html_e;
 use function get_current_screen;
+use function get_permalink;
+use function get_posts;
 use function home_url;
 use function number_format_i18n;
 use function plugins_url;
@@ -231,6 +233,7 @@ final class App {
 			'presetsUrl'     => admin_url( 'admin.php?page=aegis-presets' ),
 			'hooksUrl'       => admin_url( 'admin.php?page=aegis-hooks' ),
 			'homeUrl'        => home_url( '/' ),
+			'placeUrl'       => self::place_url(),
 			'patternsUrl'    => admin_url( 'site-editor.php?path=%2Fpatterns' ),
 			'canPhp'         => \Aegis\Ads\Ads\Ad::can_manage_php(),
 			'canAdminister'  => current_user_can( 'manage_options' ),
@@ -244,6 +247,24 @@ final class App {
 		);
 
 		wp_add_inline_script( 'aegis-ads-app', 'window.aegisAdsApp = ' . wp_json_encode( $config ) . ';', 'before' );
+	}
+
+	/**
+	 * Page the on-page placer opens: the newest post, which has text to click. The front page often has none.
+	 */
+	private static function place_url(): string {
+		$posts = get_posts(
+			array(
+				'numberposts'  => 1,
+				'post_type'    => 'post',
+				'post_status'  => 'publish',
+				'has_password' => false,
+				'fields'       => 'ids',
+			)
+		);
+		$url   = $posts ? get_permalink( (int) $posts[0] ) : false;
+
+		return $url ? (string) $url : home_url( '/' );
 	}
 
 	/**

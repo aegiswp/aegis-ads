@@ -285,12 +285,22 @@ namespace {
 	}
 
 	if ( ! class_exists( 'WP_REST_Request' ) ) {
-		/** Minimal stand-in: method, route and params only. */
+		/** Minimal stand-in: method, route, params and a JSON body. */
 		class WP_REST_Request { // phpcs:ignore
 			/** @var array<string, mixed> */
 			private array $params = [];
 
+			private string $body = '';
+
 			public function __construct( private string $method = 'GET', private string $route = '' ) {}
+
+			public function set_body( $body ) {
+				$this->body = (string) $body;
+			}
+
+			public function get_json_params() {
+				return json_decode( $this->body, true );
+			}
 
 			public function get_method() {
 				return $this->method;
