@@ -12,12 +12,14 @@ declare( strict_types=1 );
 
 namespace Aegis\Ads\Sales;
 
+use Aegis\Ads\Admin\App;
 use Aegis\Ads\Ads\ReportLinks;
 use Aegis\Ads\Ads\GroupStore;
 use Aegis\Ads\Ads\Ad;
 use Aegis\Ads\Ads\Advertisers;
 use Aegis\Ads\Placements\Placements;
 use function __;
+use function admin_url;
 use function add_option;
 use function function_exists;
 use function current_time;
@@ -701,14 +703,52 @@ final class Bookings {
 		$admin = sanitize_email( (string) get_option( 'admin_email' ) );
 
 		if ( $admin !== '' ) {
-			$link   = ReportLinks::link_for( (int) ( $booking['campaign_id'] ?? 0 ) );
-			$report = $link === '' ? '' : "\n" . $link;
-
 			wp_mail(
 				$admin,
 				sprintf( /* translators: 1: site name, 2: package name */ __( '[%1$s] Ad booking: %2$s', 'aegis-ads' ), $site, $name ),
-				( $lines[ $event ] ?? '' ) . $report . "\n"
+				self::owner_body( $booking, $event, $name, $user )
 			);
 		}
+	}
+
+	/**
+	 * The site owner's copy: who bought the ad, which order it is, and what there is to do.
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 * @param string               $event   pending, live, rejected, cancelled, or conflict.
+	 * @param string               $name    Package name.
+	 * @param \WP_User|false       $user    Buyer.
+	 */
+	private static function owner_body( array $booking, string $event, string $name, $user ): string {
+		$buyer = $user
+			? sprintf( '%1$s (%2$s)', wp_specialchars_decode( (string) $user->display_name, ENT_QUOTES ), $user->user_email )
+			: __( '(deleted account)', 'aegis-ads' );
+
+		$lines = array(
+			'pending'   => sprintf( /* translators: 1: buyer, 2: package name, 3: start date, 4: end date */ __( '%1$s bought %2$s, %3$s through %4$s. The ad is waiting for your review.', 'aegis-ads' ), $buyer, $name, (string) $booking['start'], (string) $booking['end'] ),
+			'live'      => sprintf( /* translators: 1: buyer, 2: package name, 3: start date, 4: end date */ __( 'The ad from %1$s for %2$s is approved. It runs %3$s through %4$s.', 'aegis-ads' ), $buyer, $name, (string) $booking['start'], (string) $booking['end'] ),
+			'rejected'  => sprintf( /* translators: 1: buyer, 2: package name */ __( 'The ad from %1$s for %2$s was not approved. Refund the order in the store.', 'aegis-ads' ), $buyer, $name ),
+			'cancelled' => sprintf( /* translators: 1: buyer, 2: package name */ __( 'The ad from %1$s for %2$s was cancelled and has been paused.', 'aegis-ads' ), $buyer, $name ),
+			'conflict'  => sprintf( /* translators: 1: buyer, 2: package name */ __( '%1$s paid for %2$s, but the dates were already sold. Refund the order in the store.', 'aegis-ads' ), $buyer, $name ),
+		);
+
+		$body  = ( $lines[ $event ] ?? '' ) . "\n";
+		$order = function_exists( 'wc_get_order' ) ? wc_get_order( (int) ( $booking['order_id'] ?? 0 ) ) : false;
+
+		if ( $order ) {
+			$body .= "\n" . sprintf( /* translators: 1: order number, 2: URL */ __( 'Order %1$s: %2$s', 'aegis-ads' ), $order->get_order_number(), $order->get_edit_order_url() );
+		}
+
+		if ( $event === 'pending' ) {
+			$body .= "\n" . sprintf( /* translators: %s: URL */ __( 'Approve or reject it: %s', 'aegis-ads' ), admin_url( 'admin.php?page=' . App::PAGE . '&tab=packages' ) );
+		}
+
+		$link = ReportLinks::link_for( (int) ( $booking['campaign_id'] ?? 0 ) );
+
+		if ( $link !== '' ) {
+			$body .= "\n" . sprintf( /* translators: %s: URL */ __( 'Report for the advertiser: %s', 'aegis-ads' ), $link );
+		}
+
+		return $body . "\n";
 	}
 }
