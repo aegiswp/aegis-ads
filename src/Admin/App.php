@@ -232,6 +232,7 @@ final class App {
 			'hooksUrl'       => admin_url( 'admin.php?page=aegis-hooks' ),
 			'homeUrl'        => home_url( '/' ),
 			'patternsUrl'    => admin_url( 'site-editor.php?path=%2Fpatterns' ),
+			'canPhp'         => \Aegis\Ads\Ads\Ad::can_manage_php(),
 			'canAdminister'  => current_user_can( 'manage_options' ),
 			'unfiltered'     => current_user_can( 'unfiltered_html' ),
 			'phpAllowed'     => \Aegis\Ads\Ads\Ad::can_manage_php(),

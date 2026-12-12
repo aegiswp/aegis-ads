@@ -97,6 +97,8 @@
 
 		const proBadge = ( show = ! config.pro ) => ( show ? ` <span class="aegis-pro-badge">${ esc( __( 'Pro', 'aegis-ads' ) ) }</span>` : '' );
 
+		// A code ad is only offered to someone whose code the server will keep.
+		const canWrite = ( type ) => ( type.key !== 'php' || config.canPhp ) && ( type.key !== 'html' || config.unfiltered );
 		const typeOf = ( key ) => config.adTypes.find( ( t ) => t.key === key ) || { label: key, icon: 'megaphone' };
 		const placementType = ( key ) => config.placementTypes.find( ( t ) => t.key === key ) || { label: key, icon: 'layout', description: '' };
 		const network = ( key ) => state.data.networks.find( ( n ) => n.key === key );
@@ -3319,7 +3321,7 @@
 
 				return `${ hint( __( 'Click an ad type to create a paused ad, then fill it in here.', 'aegis-ads' ) ) }
 					<p class="aegis-ui-palette-title">${ esc( __( 'Ad Types', 'aegis-ads' ) ) }</p>
-					<div class="aegis-ui-palette">${ config.adTypes.map( ( t ) => item( 'new-ad', t.icon, t.label, `data-type="${ esc( t.key ) }" title="${ esc( t.description ) }"` ) ).join( '' ) }</div>
+					<div class="aegis-ui-palette">${ config.adTypes.filter( canWrite ).map( ( t ) => item( 'new-ad', t.icon, t.label, `data-type="${ esc( t.key ) }" title="${ esc( t.description ) }"` ) ).join( '' ) }</div>
 					<p class="aegis-ui-palette-title">${ esc( __( 'Block Ads from Patterns', 'aegis-ads' ) ) }</p>
 					<div class="aegis-ui-palette aegis-ui-palette--list">${ creatives.map( ( [ name, label ] ) => item( 'new-ad-pattern', 'block-default', label, `data-pattern="${ esc( name ) }"` ) ).join( '' ) }</div>`;
 			}
