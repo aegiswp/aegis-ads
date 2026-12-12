@@ -155,7 +155,7 @@ final class Cli {
 	public function export( array $args ): void {
 		$json = wp_json_encode( Transfer::export(), JSON_PRETTY_PRINT );
 
-		if ( false === file_put_contents( $args[0], (string) $json ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- A path the person running WP-CLI chose.
+		if ( ! is_dir( dirname( $args[0] ) ) || false === file_put_contents( $args[0], (string) $json ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- A path the person running WP-CLI chose.
 			WP_CLI::error( 'Could not write ' . $args[0] );
 		}
 
