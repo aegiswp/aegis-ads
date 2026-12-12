@@ -7,14 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - 2026-10-30
 
-- Buttons, fields, switches and save notices follow the sizes and colours of the WordPress admin (with Aegis Dash 1.2 or later), and labels are in Title Case.
-- **Insights:** the new chart with daily figures and Day/Week/Month grouping; Pro can pick a month, a year or two dates.
 Initial release. Requires the Aegis theme and Aegis Dash; Pro features unlock with an Aegis Pro license. Tested up to WordPress 7.1.4.
 
 ### Added
 
 - **Ads Manager** at **Aegis → Advertising**: an icon rail, section list and breadcrumbs, with a dark appearance shared with other Aegis screens and only Aegis notices on the screen (with Aegis Dash 1.2 or later, under the shared Aegis bar); an All Ads dashboard, Ads, Placements, Groups, Networks, ads.txt, Advertisers, Packages, Insights and Settings sections; and **Tools** for import, export, and reset.
 - **Ad types**: image, text, HTML / code, block, and network unit ads (PHP ads with Aegis Pro), with fallbacks (also shown when AdSense or Ad Manager leaves a unit unfilled), once-per-page, link cloaking, and "Create ad from blocks" in the block editor.
+- **WordPress admin look**: buttons, fields, switches and save notices follow the sizes and colours of the admin (with Aegis Dash 1.2 or later), with labels in Title Case.
 - **Keyboard and screen readers**: popups keep focus until closed, the ad slider has a pause button, and the Ads Manager keeps your place when it redraws, does not read whole screens aloud after a change, names its filter boxes and setup choices, and returns focus to the scope picker button when you press Escape.
 - **Placements**: 17 starter placements, all off — theme locations, in content, in feed, sticky footer, popup, slide-in, side rails, ad slider, ad grid, parallax, background skin, and RSS — with page, post type, term, device, and visitor targeting, plus an on-page placer.
 - **Networks**: Google Ad Manager (with AdSense and Ad Manager unit import), AdSense, Media.net, Ezoic, Broadstreet, Mediavine, Raptive, and affiliate and sponsor deals; Prebid.js and Amazon Publisher Services header bidding with Aegis Pro.
@@ -33,7 +32,7 @@ Initial release. Requires the Aegis theme and Aegis Dash; Pro features unlock wi
 - **Placement by CSS selector**: put an ad before, after, or inside any element of the page, for themes with no location for it.
 - **Blocks and patterns**: Ad Slot, Sponsored By, and Ad Packages blocks; an Advertising panel on every post; 17 ad slot, block ad, and media kit patterns.
 - **Direct sales**: advertisers, campaigns with goals (an end date before the start date is refused), sponsored content credits, a media kit page, and ad packages sold through WooCommerce (Aegis Pro).
-- **Insights**: cookieless impressions, viewable impressions, clicks, and CTR, and a Looker Studio feed; date ranges, breakdowns, CSV export, email reports, GA4 forwarding, and shareable advertiser reports with Aegis Pro, on links that expire.
+- **Insights**: cookieless impressions, viewable impressions, clicks, and CTR, a chart with daily figures and Day/Week/Month grouping, and a Looker Studio feed; date ranges (with Pro, also a month, a year or two dates), breakdowns, CSV export, email reports, GA4 forwarding, and shareable advertiser reports with Aegis Pro, on links that expire.
 - **Settings**: ad label, lazy loading (never for image ads at the top of the page), fixed slot height, consent (IAB TCF, Google Consent Mode, WP Consent API, Global Privacy Control, and common consent plugins), suppression rules, and roles that see no ads.
 - **Aegis Pro features**: ad refresh, rotation and A/B tests, schedules and geo and frequency rules, ad-block recovery (its message still appears when a blocker stops the plugin's script), and click-fraud protection.
 - **Matching versions**: if Aegis Pro is too old for Aegis Ads, administrators are told to update it. Add-ons switch features on through the `aegis_ads_capabilities` filter.
