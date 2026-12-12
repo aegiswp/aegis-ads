@@ -106,10 +106,10 @@ final class MediaKit {
 		[ $from, $to ] = Stats::range( 30 );
 		$totals        = Stats::totals( $from, $to );
 
-		// The pattern ships example figures. Swap in real ones; with no Insights data show a dash, never an invented number.
+		// The pattern ships example figures. Swap in the real ones; what is not measured shows a dash, never an invented number.
 		$audience = str_replace(
-			array( '1,250', '2.4M' ),
-			array( number_format_i18n( (int) ( $posts->publish ?? 0 ) ), $totals['impressions'] > 0 ? number_format_i18n( $totals['impressions'] ) : '—' ),
+			array( '1,250', '2.4M', '68%', '4 min' ),
+			array( number_format_i18n( (int) ( $posts->publish ?? 0 ) ), $totals['impressions'] > 0 ? number_format_i18n( $totals['impressions'] ) : '—', '—', '—' ),
 			$audience
 		);
 
