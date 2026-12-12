@@ -179,6 +179,22 @@ final class AdWriteGatesTest extends ServingTestCase {
 		$this->assertArrayNotHasKey( 'title', $stored, 'Only settings are stored in the meta.' );
 	}
 
+	public function test_only_a_user_who_may_write_php_turns_an_ad_into_a_php_ad(): void {
+		$former = array(
+			'type' => 'html',
+			'php'  => 'echo "stored";',
+		);
+
+		$this->ads_manager();
+		$this->assertSame( 'html', Ad::sanitize( array( 'type' => 'php' ), $former )['type'] );
+		$this->assertSame( 'image', Ad::sanitize( array( 'type' => 'php' ) )['type'] );
+		// A PHP ad stays one when they save its other settings.
+		$this->assertSame( 'php', Ad::sanitize( array( 'type' => 'php' ), self::STORED )['type'] );
+
+		$this->admin();
+		$this->assertSame( 'php', Ad::sanitize( array( 'type' => 'php' ), $former )['type'] );
+	}
+
 	public function test_sanitize_keeps_stored_code_for_a_user_without_the_capability(): void {
 		$this->ads_manager();
 

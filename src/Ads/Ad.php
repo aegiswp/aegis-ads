@@ -279,8 +279,14 @@ final class Ad {
 
 			switch ( $key ) {
 				case 'type':
-					// A stored PHP ad keeps its type while the add-on that runs it is off.
-					$data[ $key ] = $value === 'php' || array_key_exists( (string) $value, self::types() ) ? (string) $value : 'image';
+					if ( $value === 'php' ) {
+						// A stored PHP ad keeps its type while the add-on that runs it is off. Turning another ad into
+						// one would run code stored in it, so that takes the same permission as writing the code.
+						$data[ $key ] = $data[ $key ] === 'php' || self::can_manage_php() ? 'php' : (string) $data[ $key ];
+						break;
+					}
+
+					$data[ $key ] = array_key_exists( (string) $value, self::types() ) ? (string) $value : 'image';
 					break;
 				case 'size':
 					$data[ $key ] = self::dimensions( (string) $value ) ? (string) $value : '';
