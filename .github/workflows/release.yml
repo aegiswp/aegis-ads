@@ -53,6 +53,7 @@ jobs:
       - name: Run Pre-Release Validation
         run: |
           vendor/bin/phpcs
+          vendor/bin/phpunit -c phpunit.xml
           composer validate --no-check-publish --no-interaction
 
       - name: Tag matches plugin version
