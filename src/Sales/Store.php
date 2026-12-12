@@ -34,6 +34,7 @@ final class Store {
 	public function lifecycle(): void {
 		add_action( 'aegis_ads_daily', array( Bookings::class, 'close_finished' ) );
 		add_action( 'woocommerce_order_status_refunded', array( Bookings::class, 'cancel_order' ) );
+		add_action( 'woocommerce_order_refunded', array( Bookings::class, 'cancel_refunded_lines' ) );
 		add_action( 'woocommerce_order_status_cancelled', array( Bookings::class, 'cancel_order' ) );
 		add_action( 'woocommerce_order_status_failed', array( Bookings::class, 'cancel_order' ) );
 	}

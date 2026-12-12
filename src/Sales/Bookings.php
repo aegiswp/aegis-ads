@@ -19,6 +19,7 @@ use Aegis\Ads\Ads\Advertisers;
 use Aegis\Ads\Placements\Placements;
 use function __;
 use function add_option;
+use function function_exists;
 use function current_time;
 use function delete_option;
 use function get_option;
@@ -138,20 +139,58 @@ final class Bookings {
 				continue;
 			}
 
-			if ( ! in_array( $booking['status'] ?? '', array( 'pending', 'live', 'conflict' ), true ) ) {
+			self::cancel( $booking );
+		}
+	}
+
+	/**
+	 * Refunding an ad's whole order line cancels its booking, although the order stays open for its other lines.
+	 *
+	 * @param int $order_id Order ID.
+	 */
+	public static function cancel_refunded_lines( int $order_id ): void {
+		$order = function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : null;
+
+		if ( ! $order ) {
+			return;
+		}
+
+		foreach ( $order->get_items() as $item_id => $item ) {
+			$id    = (string) $item->get_meta( '_aegis_booking_id' );
+			$total = (float) $item->get_total();
+
+			// A part of the price given back is a discount, and the ad keeps running.
+			if ( $id === '' || $total <= 0 || (float) $order->get_total_refunded_for_item( $item_id ) + 0.001 < $total ) {
 				continue;
 			}
 
-			if ( ( $booking['status'] ?? '' ) === 'live' ) {
-				self::stop_flight( $booking, true );
-			} elseif ( ( $booking['status'] ?? '' ) === 'pending' ) {
-				self::stop_flight( $booking, false );
-			}
+			$booking = self::find( $id );
 
-			$booking['status'] = 'cancelled';
-			self::replace_one( $booking );
-			self::mail( $booking, 'cancelled' );
+			if ( $booking ) {
+				self::cancel( $booking );
+			}
 		}
+	}
+
+	/**
+	 * Stop a booking that is still waiting, running, or in conflict.
+	 *
+	 * @param array<string, mixed> $booking Booking.
+	 */
+	private static function cancel( array $booking ): void {
+		if ( ! in_array( $booking['status'] ?? '', array( 'pending', 'live', 'conflict' ), true ) ) {
+			return;
+		}
+
+		if ( ( $booking['status'] ?? '' ) === 'live' ) {
+			self::stop_flight( $booking, true );
+		} elseif ( ( $booking['status'] ?? '' ) === 'pending' ) {
+			self::stop_flight( $booking, false );
+		}
+
+		$booking['status'] = 'cancelled';
+		self::replace_one( $booking );
+		self::mail( $booking, 'cancelled' );
 	}
 
 	/**
