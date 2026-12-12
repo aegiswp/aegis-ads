@@ -122,7 +122,8 @@
 		const placement = el ? el.dataset.placement || 'manual' : '_adblock';
 
 		if ( cfg.ga4 && typeof window.gtag === 'function' && ( type === 'i' || type === 'c' ) ) {
-			window.gtag( 'event', type === 'c' ? 'ad_click' : 'ad_impression', { ad_id: String( ad ), ad_placement: placement, ad_platform: 'aegis_ads' } );
+			// Own names: GA4 reserves ad_click, and allows ad_impression from apps only.
+			window.gtag( 'event', type === 'c' ? 'aegis_ad_click' : 'aegis_ad_impression', { ad_id: String( ad ), ad_placement: placement, ad_platform: 'aegis_ads' } );
 		}
 
 		if ( ! cfg.track ) {

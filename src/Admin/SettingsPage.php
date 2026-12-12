@@ -438,7 +438,7 @@ final class SettingsPage {
 				</summary>
 			<div class="aegis-ui-fields">
 				<?php
-				$this->toggle( 'ga4', __( 'Send ad events to Google Analytics 4', 'aegis-ads' ), __( 'ad_impression and ad_click events with the ad and placement, through the GA4 tag Aegis Analytics adds.', 'aegis-ads' ) );
+				$this->toggle( 'ga4', __( 'Send ad events to Google Analytics 4', 'aegis-ads' ), __( 'aegis_ad_impression and aegis_ad_click events with the ad and placement, through the GA4 tag Aegis Analytics adds.', 'aegis-ads' ) );
 				$this->field(
 					__( 'Email Reports', 'aegis-ads' ),
 					__( 'A summary of impressions, clicks, and top ads.', 'aegis-ads' ),
