@@ -24,6 +24,7 @@ namespace Aegis\Ads;
 
 use function add_action;
 use function add_filter;
+use function add_shortcode;
 use function __;
 use function count;
 use function dirname;
@@ -119,6 +120,9 @@ function boot(): void {
 	$missing = Requirements::missing();
 
 	if ( $missing ) {
+		// The ads disappear; a shortcode left in content must not show visitors its own text.
+		add_shortcode( 'aegis_ad', '__return_empty_string' );
+
 		add_action(
 			'admin_notices',
 			static function () use ( $missing ): void {
