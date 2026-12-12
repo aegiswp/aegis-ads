@@ -1131,7 +1131,6 @@
 		scan( overlay );
 
 		const locked = [];
-		let reveal = null;
 
 		const close = () => {
 			overlay.hidden = true;
@@ -1142,7 +1141,6 @@
 			if ( overlay.dataset.overlay === 'sticky' ) {
 				doc.body.classList.remove( 'has-aegis-sticky-ad' );
 				doc.documentElement.style.scrollPaddingBottom = '';
-				doc.removeEventListener( 'focusin', reveal );
 			}
 
 			if ( overlay.dataset.overlay === 'skin' ) {
@@ -1191,30 +1189,39 @@
 			if ( 'ResizeObserver' in window ) {
 				new ResizeObserver( size ).observe( overlay );
 			}
+		}
 
-			// Browsers do not scroll to a control they count as on screen, even when the bar covers it.
-			reveal = ( e ) => {
-				const target = e.target;
-
-				if ( overlay.contains( target ) || ! target.matches( ':focus-visible' ) ) {
-					return;
-				}
-
-				window.requestAnimationFrame( () => {
-					const top = overlay.getBoundingClientRect().top;
-					const box = target.getBoundingClientRect();
-
-					if ( ! overlay.hidden && box.bottom > top && box.height < top ) {
-						window.scrollBy( { top: box.bottom - top + 8, behavior: 'instant' } );
-					}
-				} );
-			};
-			doc.addEventListener( 'focusin', reveal );
+		if ( overlay.dataset.overlay === 'sticky' || overlay.dataset.overlay === 'slidein' ) {
+			stepAside( overlay );
 		}
 
 		if ( overlay.dataset.overlay === 'skin' ) {
 			doc.body.classList.add( 'aegis-has-skin' );
 		}
+	}
+
+	/**
+	 * A fixed box must not fully hide the control the keyboard is on (WCAG 2.4.11). Scrolling cannot always
+	 * free it, so the box turns see-through until focus moves. It stays focusable, unlike a hidden element.
+	 */
+	function stepAside( box ) {
+		const check = () => {
+			const target = doc.activeElement;
+			let covered = false;
+
+			if ( target && target !== doc.body && ! box.contains( target ) && target.matches( ':focus-visible' ) ) {
+				const over = box.getBoundingClientRect();
+				const under = target.getBoundingClientRect();
+				covered = under.top >= over.top && under.bottom <= over.bottom && under.left >= over.left && under.right <= over.right;
+			}
+
+			box.style.opacity = covered ? '0' : '';
+			box.style.pointerEvents = covered ? 'none' : '';
+		};
+
+		// The next frame, and again on scroll: the browser may still be scrolling the control into view.
+		doc.addEventListener( 'focusin', () => window.requestAnimationFrame( check ) );
+		window.addEventListener( 'scroll', check, { passive: true } );
 	}
 
 	function overlays() {
@@ -1340,6 +1347,7 @@
 			}
 
 			doc.body.appendChild( box );
+			stepAside( box );
 		}
 	}
 
