@@ -1536,3 +1536,21 @@ body:has(#aegis-ads-app.is-dark) dialog.aad-dialog :is(select, textarea) {
 .aad-setup-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:0 0 8px;border:1px solid var(--aegis-border,#dcdcde);border-radius:var(--aegis-ui-radius-sm,6px);cursor:pointer}
 .aad-setup-opt.is-on{border-color:var(--aegis-accent,#3858e9)}
 .aad-setup-opt small{display:block;color:var(--aegis-text-muted,#646970)}
+
+/* Phones: a checkbox list would otherwise take its content's width, and the code table could not wrap. */
+@media (max-width: 600px) {
+	#aegis-ads-app .aegis-ui-field > .aegis-ui-checks {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+	}
+
+	.aad-dev-table td:first-child {
+		width: auto;
+	}
+
+	.aad-dev-table code {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+}
