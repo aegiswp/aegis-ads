@@ -1131,6 +1131,7 @@
 		scan( overlay );
 
 		const locked = [];
+		let reveal = null;
 
 		const close = () => {
 			overlay.hidden = true;
@@ -1141,6 +1142,7 @@
 			if ( overlay.dataset.overlay === 'sticky' ) {
 				doc.body.classList.remove( 'has-aegis-sticky-ad' );
 				doc.documentElement.style.scrollPaddingBottom = '';
+				doc.removeEventListener( 'focusin', reveal );
 			}
 
 			if ( overlay.dataset.overlay === 'skin' ) {
@@ -1189,6 +1191,25 @@
 			if ( 'ResizeObserver' in window ) {
 				new ResizeObserver( size ).observe( overlay );
 			}
+
+			// Browsers do not scroll to a control they count as on screen, even when the bar covers it.
+			reveal = ( e ) => {
+				const target = e.target;
+
+				if ( overlay.contains( target ) || ! target.matches( ':focus-visible' ) ) {
+					return;
+				}
+
+				window.requestAnimationFrame( () => {
+					const top = overlay.getBoundingClientRect().top;
+					const box = target.getBoundingClientRect();
+
+					if ( ! overlay.hidden && box.bottom > top && box.height < top ) {
+						window.scrollBy( { top: box.bottom - top + 8, behavior: 'instant' } );
+					}
+				} );
+			};
+			doc.addEventListener( 'focusin', reveal );
 		}
 
 		if ( overlay.dataset.overlay === 'skin' ) {
