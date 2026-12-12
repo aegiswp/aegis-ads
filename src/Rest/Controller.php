@@ -1363,8 +1363,35 @@ final class Controller {
 	 *
 	 * @param WP_REST_Request $request Request.
 	 */
-	public function save_ads_txt( WP_REST_Request $request ): WP_REST_Response {
-		return rest_ensure_response( self::ads_txt_state( AdsTxt::save( (array) $request->get_json_params() ) ) );
+	public function save_ads_txt( WP_REST_Request $request ) {
+		$input   = (array) $request->get_json_params();
+		$problem = self::ads_txt_problem( $input );
+
+		return $problem ? $problem : rest_ensure_response( self::ads_txt_state( AdsTxt::save( $input ) ) );
+	}
+
+	/**
+	 * Refuse a typed ownership value that saving would drop, so it does not vanish behind "saved".
+	 *
+	 * @param array<string, mixed> $input Raw values.
+	 */
+	private static function ads_txt_problem( array $input ): ?WP_Error {
+		$typed = static fn( string $key ): string => trim( (string) ( $input[ $key ] ?? '' ) );
+
+		foreach ( array(
+			'owner_domain'   => __( 'Owner Domain is not a domain such as example.com. Nothing was saved.', 'aegis-ads' ),
+			'manager_domain' => __( 'Manager Domain is not a domain such as example.com. Nothing was saved.', 'aegis-ads' ),
+		) as $key => $message ) {
+			if ( $typed( $key ) !== '' && AdsTxt::clean_domain( $typed( $key ) ) === '' ) {
+				return new WP_Error( 'aegis_ads_adstxt', $message, array( 'status' => 400 ) );
+			}
+		}
+
+		if ( $typed( 'manager_domain' ) !== '' && $typed( 'manager_country' ) !== '' && AdsTxt::clean_country( $typed( 'manager_country' ) ) === '' ) {
+			return new WP_Error( 'aegis_ads_adstxt', __( 'Manager Country needs a two-letter code such as US. Nothing was saved.', 'aegis-ads' ), array( 'status' => 400 ) );
+		}
+
+		return null;
 	}
 
 	/**

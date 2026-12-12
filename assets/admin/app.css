@@ -43,7 +43,9 @@
 	overflow: hidden;
 }
 
-textarea.aad-code {
+/* Also matched by class, or the shared input rule makes every code box one line tall. */
+textarea.aad-code,
+textarea.aegis-ui-input.aad-code {
 	min-height: 160px;
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 12px;
@@ -556,7 +558,8 @@ textarea.aad-code {
 	text-overflow: ellipsis;
 }
 
-.aad-adstxt textarea {
+.aad-adstxt textarea,
+.aad-adstxt textarea.aegis-ui-input {
 	min-height: 280px;
 }
 
