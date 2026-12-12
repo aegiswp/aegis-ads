@@ -9,12 +9,14 @@ declare( strict_types=1 );
 
 namespace Aegis\Ads\Sales;
 
+use Aegis\Ads\Ads\Ad;
 use Aegis\Ads\Ads\ReportLinks;
 use Aegis\Ads\Ads\Advertisers;
 use Aegis\Ads\Ads\PostType;
 use function __;
 use function add_filter;
 use function current_time;
+use function delete_post_meta;
 use function delete_term_meta;
 use function get_posts;
 use function get_user_by;
@@ -149,6 +151,7 @@ final class Privacy {
 				);
 			} else {
 				$finished[] = (string) ( $booking['id'] ?? '' );
+				self::clear_ad( $booking );
 			}
 		}
 
@@ -206,6 +209,35 @@ final class Privacy {
 			'messages'       => $messages,
 			'done'           => true,
 		);
+	}
+
+	/**
+	 * A booking's ad holds a copy of the link and the image description.
+	 *
+	 * @param array<string, mixed> $booking Finished booking.
+	 */
+	private static function clear_ad( array $booking ): void {
+		$id = (int) ( $booking['ad_id'] ?? 0 );
+		$ad = $id ? Ad::get( $id ) : null;
+
+		if ( ! $ad ) {
+			return;
+		}
+
+		Ad::save(
+			$id,
+			array_merge(
+				$ad,
+				array(
+					'url' => '',
+					'alt' => '',
+				)
+			)
+		);
+
+		if ( (int) $ad['image_id'] ) {
+			delete_post_meta( (int) $ad['image_id'], '_wp_attachment_image_alt' );
+		}
 	}
 
 	/**

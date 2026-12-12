@@ -3,11 +3,13 @@ declare( strict_types=1 );
 
 namespace AegisAds\Tests\Unit\Sales;
 
+use Aegis\Ads\Ads\Ad;
 use Aegis\Ads\Ads\ReportLinks;
 use Aegis\Ads\Ads\PostType;
 use Aegis\Ads\Sales\Bookings;
 use Aegis\Ads\Sales\Privacy;
 use AegisAds\Tests\Support\CoreState;
+use AegisAds\Tests\Support\ServingState;
 use AegisAds\Tests\Support\TermState;
 use PHPUnit\Framework\TestCase;
 
@@ -19,6 +21,7 @@ final class PrivacyTest extends TestCase {
 	protected function setUp(): void {
 		CoreState::reset();
 		TermState::reset();
+		ServingState::reset();
 		TermState::$users['buyer@example.test'] = (object) array( 'ID' => 42 );
 		TermState::add(
 			3,
@@ -85,6 +88,31 @@ final class PrivacyTest extends TestCase {
 		$this->assertSame( array( 0, '', '', 100 ), array( $booking['user_id'], $booking['url'], $booking['alt'], $booking['order_id'] ) );
 		$this->assertSame( 'Someone Else', TermState::$terms[4]->name );
 		$this->assertSame( 'other@example.test', TermState::$meta[4]['_aegis_ads_email'] );
+	}
+
+	public function test_erasing_clears_the_link_and_description_from_the_booking_ad(): void {
+		$this->book( 'rejected' );
+		CoreState::$options[ Bookings::OPTION ][0]['ad_id'] = 55;
+		ServingState::$posts[55]                            = array(
+			'post_type'    => PostType::POST_TYPE,
+			'post_status'  => 'trash',
+			'post_title'   => 'Package',
+			'post_content' => '',
+		);
+		ServingState::$meta[55][ Ad::META ]                 = (string) json_encode(
+			array(
+				'type' => 'image',
+				'url'  => 'https://buyer.example.test/',
+				'alt'  => 'Buy from Pat',
+				'size' => '728x90',
+			)
+		);
+		Ad::flush();
+
+		( new Privacy() )->erase( 'buyer@example.test' );
+
+		$ad = Ad::get( 55 );
+		$this->assertSame( array( '', '', '728x90' ), array( $ad['url'], $ad['alt'], $ad['size'] ) );
 	}
 
 	public function test_an_advertiser_with_a_running_campaign_and_no_booking_is_kept(): void {
