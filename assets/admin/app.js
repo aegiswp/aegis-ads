@@ -437,7 +437,7 @@
 				state.insights.data = data.insights;
 			}
 
-			if ( config.canSetup && data.setup && data.setup.done !== '1' ) {
+			if ( config.canAdminister && data.setup && data.setup.done !== '1' ) {
 				state.onboarding = state.onboarding || newSetupView();
 			}
 
@@ -874,14 +874,15 @@
 
 			parkSettings();
 
-			const tools = ui.menu( {
+			// Every tool here is refused to the Ads Manager role, so the role gets no Tools menu.
+			const tools = ! config.canAdminister ? '' : ui.menu( {
 				label: __( 'Tools', 'aegis-ads' ),
 				icon: 'admin-tools',
 				items: [
 					{ action: 'import', icon: 'upload', label: __( 'Import', 'aegis-ads' ), desc: __( 'A .json backup, or the sample ads shipped with the plugin.', 'aegis-ads' ) },
 					{ action: 'export', icon: 'download', label: __( 'Export', 'aegis-ads' ), desc: __( 'Ads, placements, advertisers, campaigns, and groups from this site.', 'aegis-ads' ) },
 					'-',
-					...( config.canSetup ? [ { action: 'setup', icon: 'welcome-learn-more', label: __( 'Setup Wizard', 'aegis-ads' ), desc: __( 'Run the guided setup again.', 'aegis-ads' ) } ] : [] ),
+					{ action: 'setup', icon: 'welcome-learn-more', label: __( 'Setup Wizard', 'aegis-ads' ), desc: __( 'Run the guided setup again.', 'aegis-ads' ) },
 					{ action: 'reset', danger: true, icon: 'warning', label: __( 'Reset Ads…', 'aegis-ads' ), desc: __( 'Remove every ad, advertiser, campaign, and group, and start again.', 'aegis-ads' ) },
 				],
 			} );
@@ -946,6 +947,16 @@
 
 			if ( state.tab === 'overview' ) {
 				drawSetup();
+			}
+
+			// Only administrators can save ads.txt, so for everyone else it is read-only.
+			if ( state.tab === 'adstxt' && ! config.canAdminister ) {
+				const grid = canvas.querySelector( '.aad-adstxt' );
+				canvas.querySelector( '[data-action="adstxt-save"]' )?.remove();
+				grid?.querySelectorAll( 'input, textarea, select, button' ).forEach( ( field ) => {
+					field.disabled = true;
+				} );
+				grid?.insertAdjacentHTML( 'beforebegin', `<div class="aegis-ui-notice">${ icon( 'lock' ) }<p>${ esc( __( 'Only an administrator can change ads.txt.', 'aegis-ads' ) ) }</p></div>` );
 			}
 
 			if ( state.tab === 'insights' ) {
@@ -1040,7 +1051,7 @@
 			return `
 				${ state.onboarding ? '<section class="aegis-ui-card aegis-ui-card--wide aad-onboarding" data-onboarding tabindex="-1"></section>' : '' }
 				${
-					d.ads.length || state.onboarding
+					d.ads.length || state.onboarding || ! config.canAdminister
 						? ''
 						: `<section class="aegis-ui-card aegis-ui-card--wide"><div class="aegis-ui-card-head"><div><h3>${ icon( 'upload' ) } ${ esc( __( 'Start with Ads', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Import sample ads, or bring a backup from another site.', 'aegis-ads' ) ) }</p></div></div><div class="aegis-ui-card-body">${ startChoices() }</div></section>`
 				}
@@ -1057,7 +1068,7 @@
 					</section>
 					<section class="aegis-ui-card">
 						<div class="aegis-ui-card-head"><div><h3>${ icon( 'yes-alt' ) } ${ esc( __( 'Onboarding', 'aegis-ads' ) ) }</h3><p>${ esc( sprintf( /* translators: 1: steps done, 2: steps in total */ __( '%1$d of %2$d steps done.', 'aegis-ads' ), tracked.filter( ( [ done ] ) => done ).length, tracked.length ) ) }</p></div>${
-							config.canSetup ? `<button type="button" class="button aegis-ui-btn" data-action="setup">${ esc( __( 'Setup Wizard', 'aegis-ads' ) ) }</button>` : ''
+							config.canAdminister ? `<button type="button" class="button aegis-ui-btn" data-action="setup">${ esc( __( 'Setup Wizard', 'aegis-ads' ) ) }</button>` : ''
 						}</div>
 						<div class="aegis-ui-card-body"><ol class="aegis-ui-steps">${ steps
 							.map(
@@ -1117,7 +1128,7 @@
 			if ( ! all.length ) {
 				if ( ! state.data.ads.length ) {
 					return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'megaphone' ) }</div><h2>${ esc( __( 'Create Your First Ad', 'aegis-ads' ) ) }</h2><p>${ esc(
-						__( 'Import sample ads, import a backup, or pick an ad type in the panel on the right.', 'aegis-ads' )
+						config.canAdminister ? __( 'Import sample ads, import a backup, or pick an ad type in the panel on the right.', 'aegis-ads' ) : __( 'Pick an ad type in the panel on the right.', 'aegis-ads' )
 					) }</p>${ startChoices() }</div>`;
 				}
 
@@ -2112,6 +2123,8 @@
 						${ list
 							.map( ( n ) => {
 								const locked = n.pro && ! config.pro;
+								// Prebid loads a script address on every page, so only administrators may set it.
+								const off = locked || ( n.key === 'prebid' && ! config.canAdminister );
 								const enabled = n.values.enabled === '1';
 								const needs = n.requires && ! network( n.requires ).active;
 								let status = '';
@@ -2123,9 +2136,9 @@
 								}
 
 								return `<section class="aegis-ui-card"><div class="aad-network">
-									${ switchControl( `data-action="network-toggle" data-key="${ esc( n.key ) }"${ locked ? ' disabled' : '' }`, enabled, n.label ) }
+									${ switchControl( `data-action="network-toggle" data-key="${ esc( n.key ) }"${ off ? ' disabled' : '' }`, enabled, n.label ) }
 									<div class="aad-network-text"><h3>${ esc( n.label ) } ${ status }${ n.pro ? proBadge() : '' }</h3><p>${ esc( n.description ) }</p></div>
-									<button type="button" class="button aegis-ui-btn" data-action="network-configure" data-key="${ esc( n.key ) }"${ locked ? ' disabled' : '' }>${ icon( 'admin-generic' ) } ${ esc( __( 'Configure', 'aegis-ads' ) ) }</button>
+									<button type="button" class="button aegis-ui-btn" data-action="network-configure" data-key="${ esc( n.key ) }"${ off ? ' disabled' : '' }>${ icon( 'admin-generic' ) } ${ esc( __( 'Configure', 'aegis-ads' ) ) }</button>
 								</div></section>`;
 							} )
 							.join( '' ) }`;
@@ -2134,6 +2147,11 @@
 		}
 
 		function startChoices() {
+			// Sample ads and imports are for administrators.
+			if ( ! config.canAdminister ) {
+				return '';
+			}
+
 			return `<div class="aad-choices">
 				<button type="button" class="aad-choice" data-action="sample"><span class="aad-choice-icon">${ icon( 'welcome-learn-more' ) }</span><span><strong>${ esc( __( 'Import Sample Ads', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'Image, text, block, and HTML ads, an advertiser, a campaign, and placements. Nothing here needs an ad network.', 'aegis-ads' ) ) }</span></span></button>
 				<button type="button" class="aad-choice" data-action="import"><span class="aad-choice-icon">${ icon( 'upload' ) }</span><span><strong>${ esc( __( 'Import a File', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'A .json backup of ads, placements, advertisers, campaigns, and groups from another site.', 'aegis-ads' ) ) }</span></span></button>
@@ -2828,9 +2846,7 @@
 			const importer = key === 'adsense' || key === 'gam'
 				? `<details class="aad-fieldset" open><summary>${ esc( __( 'Import Units', 'aegis-ads' ) ) }</summary>
 					<p class="aegis-ui-muted">${ esc( __( 'Paste one unit per line, or connect Google and leave this empty to import the account. AdSense wants the slot id. Ad Manager wants the unit path. New ads are paused.', 'aegis-ads' ) ) }</p>
-					${ field( __( 'Google Client ID', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_id" value="${ esc( google.client_id || '' ) }">` ) }
-					${ field( __( 'Google Client Secret', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_secret" type="password" placeholder="${ esc( google.has_secret ? '••••' : '' ) }">`, __( 'The redirect URI in Google Cloud is this Advertising screen with &aegis_google=callback.', 'aegis-ads' ) ) }
-					<p><button type="button" class="button" data-google-connect>${ esc( google.connected ? __( 'Reconnect Google', 'aegis-ads' ) : __( 'Connect Google', 'aegis-ads' ) ) }</button></p>
+					${ config.canAdminister ? `${ field( __( 'Google Client ID', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_id" value="${ esc( google.client_id || '' ) }">` ) }${ field( __( 'Google Client Secret', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_secret" type="password" placeholder="${ esc( google.has_secret ? '••••' : '' ) }">`, __( 'The redirect URI in Google Cloud is this Advertising screen with &aegis_google=callback.', 'aegis-ads' ) ) }<p><button type="button" class="button" data-google-connect>${ esc( google.connected ? __( 'Reconnect Google', 'aegis-ads' ) : __( 'Connect Google', 'aegis-ads' ) ) }</button></p>` : '' }
 					${ field( __( 'Units', 'aegis-ads' ), `<textarea class="aegis-ui-input aad-code" name="import_units" rows="4" spellcheck="false"></textarea>` ) }
 					<p><button type="button" class="button" data-import-units>${ esc( __( 'Import', 'aegis-ads' ) ) }</button></p>
 				</details>`
