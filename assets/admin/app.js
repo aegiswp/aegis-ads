@@ -2010,8 +2010,9 @@
 			setBusy( true );
 
 			try {
-				await api( '/bookings/' + id + '/' + ( action === 'booking-approve' ? 'approve' : 'reject' ), { method: 'POST' } );
-				state.data = await api( '/state' );
+				const result = await api( '/bookings/' + id + '/' + ( action === 'booking-approve' ? 'approve' : 'reject' ), { method: 'POST' } );
+				// An older Aegis Pro answers with the bookings alone.
+				state.data = Array.isArray( result ) ? await api( '/state' ) : result;
 				toast( action === 'booking-approve' ? __( 'Ad approved.', 'aegis-ads' ) : __( 'Ad rejected.', 'aegis-ads' ) );
 				render();
 			} catch ( error ) {
