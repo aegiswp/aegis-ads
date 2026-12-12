@@ -180,8 +180,10 @@
 }
 
 .aegis-ad-slot > .aegis-ad,
+.aegis-ad-slot > .aegis-ad-group > .aegis-ad,
 .aegis-ad-section .aegis-ad,
 .aegis-ad-feed-item > .aegis-ad,
+.aegis-ad-feed-item > .aegis-ad-group > .aegis-ad,
 .aegis-overlay .aegis-ad {
 	padding-block: 0;
 }
@@ -216,7 +218,8 @@
 	list-style: none;
 }
 
-.aegis-ad-feed-item > .aegis-ad {
+.aegis-ad-feed-item > .aegis-ad,
+.aegis-ad-feed-item > .aegis-ad-group > .aegis-ad {
 	padding-block: 0;
 }
 
@@ -472,7 +475,23 @@ body.has-aegis-sticky-ad::after {
 	margin-inline: 0;
 }
 
-.wp-site-blocks > .aegis-ad {
+/*
+ * The theme lays the page out as a grid whose second row takes the spare height, which is meant for
+ * the content. A header ad lands in that row: it pushed the next ad down while the page loaded and left
+ * a gap under itself on short pages. With ads on the page, only the content stretches.
+ */
+.wp-site-blocks:has(> .aegis-ad, > .aegis-ad-group) {
+	display: var(--wp--custom--site-blocks--display, flex);
+	flex-direction: column;
+}
+
+.wp-site-blocks:has(> .aegis-ad, > .aegis-ad-group) > main {
+	flex-grow: 1;
+}
+
+/* The second selector is the space a rotating group holds until its ad is picked. */
+.wp-site-blocks > .aegis-ad,
+.wp-site-blocks > .aegis-ad-group > .aegis-ad {
 	box-sizing: border-box;
 	width: min(100% - (var(--wp--preset--spacing--sm, 1.25rem) * 2), var(--wp--style--global--wide-size, 1360px));
 	margin-inline: auto;
