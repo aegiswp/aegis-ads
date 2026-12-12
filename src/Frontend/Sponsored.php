@@ -21,7 +21,9 @@ use function get_queried_object_id;
 use function get_the_ID;
 use function has_block;
 use function is_singular;
+use function parse_blocks;
 use function sprintf;
+use function str_contains;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -102,12 +104,41 @@ final class Sponsored {
 			return $content;
 		}
 
-		// $content already has its blocks rendered here, so look at what the post stores.
-		if ( has_block( 'aegis-ads/sponsor', (int) get_the_ID() ) ) {
+		// Blocks are already rendered here, so look for the block's output: that also covers synced patterns.
+		if ( str_contains( $content, 'class="aegis-sponsor' ) || self::template_places_sponsor() ) {
 			return $content;
 		}
 
 		return self::html( (int) get_the_ID() ) . $content;
+	}
+
+	/**
+	 * Whether the block template places the Sponsor block for the post it shows.
+	 */
+	private static function template_places_sponsor(): bool {
+		// Core keeps the block template being rendered here.
+		$template = (string) ( $GLOBALS['_wp_current_template_content'] ?? '' );
+
+		return has_block( 'aegis-ads/sponsor', $template ) && self::outside_query_loops( parse_blocks( $template ) );
+	}
+
+	/**
+	 * Whether a Sponsor block sits outside every Query Loop. One inside a loop credits the listed posts.
+	 *
+	 * @param array<int, array<string, mixed>> $blocks Parsed blocks.
+	 */
+	private static function outside_query_loops( array $blocks ): bool {
+		foreach ( $blocks as $block ) {
+			if ( $block['blockName'] === 'aegis-ads/sponsor' ) {
+				return true;
+			}
+
+			if ( $block['blockName'] !== 'core/query' && self::outside_query_loops( (array) $block['innerBlocks'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
