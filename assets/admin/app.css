@@ -20,6 +20,21 @@
 	min-width: 0;
 }
 
+/* In a narrow window, rows wrap: a long booking row must not push its buttons out of the clipped frame. */
+.aad-wide {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.aad-wide .aad-row,
+.aad-wide .aad-row-meta,
+.aad-wide .aad-group-head {
+	flex-wrap: wrap;
+}
+
+.aad-wide .aad-row-text {
+	min-width: min(220px, 100%);
+}
+
 .aad-scope-picker {
 	position: relative;
 }
