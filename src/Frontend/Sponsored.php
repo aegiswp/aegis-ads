@@ -102,7 +102,8 @@ final class Sponsored {
 			return $content;
 		}
 
-		if ( has_block( 'aegis-ads/sponsor', $content ) ) {
+		// $content already has its blocks rendered here, so look at what the post stores.
+		if ( has_block( 'aegis-ads/sponsor', (int) get_the_ID() ) ) {
 			return $content;
 		}
 
