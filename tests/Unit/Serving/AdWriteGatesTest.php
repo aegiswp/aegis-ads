@@ -22,6 +22,10 @@ final class AdWriteGatesTest extends ServingTestCase {
 		'url'  => 'https://old.example/',
 	);
 
+	public function test_regional_language_codes_keep_their_hyphen(): void {
+		$this->assertSame( 'en-ca,pt-br,fr', Ad::sanitize( array( 'languages' => 'en-CA, pt_BR, fr' ) )['languages'] );
+	}
+
 	// What Aegis Pro answers for an administrator; Aegis Ads itself allows nobody.
 	private function admin(): void {
 		Wp::$filter_results['aegis_ads_can_manage_php'] = true;

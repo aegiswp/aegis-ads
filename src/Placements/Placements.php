@@ -21,6 +21,7 @@ use function preg_replace;
 use function sanitize_key;
 use function sanitize_text_field;
 use function strlen;
+use function str_replace;
 use function strtolower;
 use function substr;
 use function wp_generate_uuid4;
@@ -544,7 +545,7 @@ final class Placements {
 		$targets['preset']        = sanitize_text_field( (string) ( $t['preset'] ?? '' ) );
 		$targets['countries']     = strtoupper( (string) preg_replace( '/[^A-Za-z,]/', '', (string) ( $t['countries'] ?? '' ) ) );
 		$targets['country_mode']  = ( $t['country_mode'] ?? '' ) === 'exclude' ? 'exclude' : 'include';
-		$targets['languages']     = strtolower( (string) preg_replace( '/[^a-z,]/i', '', (string) ( $t['languages'] ?? '' ) ) );
+		$targets['languages']     = strtolower( (string) preg_replace( '/[^a-z,-]/i', '', str_replace( '_', '-', (string) ( $t['languages'] ?? '' ) ) ) );
 		$targets['membership']    = in_array( $t['membership'] ?? '', array( 'member', 'guest' ), true ) ? (string) $t['membership'] : '';
 		$targets['gam_keys']      = Ad::sanitize( array( 'gam_keys' => (string) ( $t['gam_keys'] ?? '' ) ) )['gam_keys'];
 

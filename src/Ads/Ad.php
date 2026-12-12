@@ -32,6 +32,7 @@ use function preg_split;
 use function sanitize_text_field;
 use function sanitize_textarea_field;
 use function str_ireplace;
+use function str_replace;
 use function strtolower;
 use function trim;
 use function wp_get_attachment_image_src;
@@ -314,7 +315,8 @@ final class Ad {
 					$data[ $key ] = in_array( (string) $value, array( 'new', 'returning' ), true ) ? (string) $value : '';
 					break;
 				case 'languages':
-					$data[ $key ] = strtolower( (string) preg_replace( '/[^a-z,]/i', '', (string) $value ) );
+					// Regional codes keep their hyphen: en-CA, pt_BR.
+					$data[ $key ] = strtolower( (string) preg_replace( '/[^a-z,-]/i', '', str_replace( '_', '-', (string) $value ) ) );
 					break;
 				case 'radius_lat':
 				case 'radius_lng':
