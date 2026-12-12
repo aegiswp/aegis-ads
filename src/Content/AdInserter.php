@@ -89,7 +89,7 @@ final class AdInserter {
 		if ( str_starts_with( $text, '{' ) ) {
 			$options = json_decode( $text, true );
 		} elseif ( str_starts_with( $text, 'a:' ) ) {
-			$options = unserialize( $text, array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- Objects are refused.
+			$options = @unserialize( $text, array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged -- Objects are refused, and so is damaged text.
 		} else {
 			return $bad;
 		}
