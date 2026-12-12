@@ -63,7 +63,7 @@
 	};
 
 	const cookie = ( name ) => {
-		const m = doc.cookie.match( new RegExp( '(?:^|; )' + name.replace( /[-.]/g, '\\$&' ) + '=([^;]*)' ) );
+		const m = doc.cookie.match( new RegExp( '(?:^|; )' + name.replace( /[.*+?^${}()|[\]\\-]/g, '\\$&' ) + '=([^;]*)' ) );
 		return m ? decodeURIComponent( m[ 1 ] ) : null;
 	};
 
