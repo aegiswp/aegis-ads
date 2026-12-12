@@ -24,7 +24,7 @@
 
 /* A slot the network left empty: the display rule above would otherwise beat the hidden attribute. */
 .aegis-ad[hidden] {
-	display: none;
+	display: none !important;
 }
 
 .aegis-ad.alignleft {
