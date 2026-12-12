@@ -480,12 +480,13 @@ body.has-aegis-sticky-ad::after {
  * the content. A header ad lands in that row: it pushed the next ad down while the page loaded and left
  * a gap under itself on short pages. With ads on the page, only the content stretches.
  */
-.wp-site-blocks:has(> .aegis-ad, > .aegis-ad-group) {
+.wp-site-blocks:has(> .aegis-ad, > .aegis-ad-group, > .aegis-slider, > .aegis-grid) {
 	display: var(--wp--custom--site-blocks--display, flex);
 	flex-direction: column;
 }
 
-.wp-site-blocks:has(> .aegis-ad, > .aegis-ad-group) > main {
+/* Not only <main>: some templates have none, and their footer should still sit at the bottom. */
+.wp-site-blocks:has(> .aegis-ad, > .aegis-ad-group, > .aegis-slider, > .aegis-grid) > :not(header, footer, .skip-link, .aegis-ad, .aegis-ad-group, .aegis-slider, .aegis-grid) {
 	flex-grow: 1;
 }
 
