@@ -64,6 +64,11 @@ use function wp_strip_all_tags;
 final class Engine {
 
 	/**
+	 * Ad types that need no script, the only ones placed in feeds and excerpts.
+	 */
+	private const SCRIPTLESS = array( 'image', 'text', 'block' );
+
+	/**
 	 * Elements without a closing tag.
 	 */
 	private const VOID = array( 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr' );
@@ -777,7 +782,7 @@ final class Engine {
 		$stack  = array();
 		$picked = Renderer::choose( $ad, true, $stack );
 
-		if ( ! $picked || $picked['ad']['type'] === 'network' ) {
+		if ( ! $picked || ! in_array( $picked['ad']['type'], self::SCRIPTLESS, true ) ) {
 			return $content;
 		}
 
@@ -829,7 +834,7 @@ final class Engine {
 		$ref = (string) $placement['ad'];
 		$ad  = str_starts_with( $ref, 'ad:' ) ? Ad::get( absint( substr( $ref, 3 ) ) ) : null;
 
-		if ( ! $ad || $ad['type'] === 'network' ) {
+		if ( ! $ad || ! in_array( $ad['type'], self::SCRIPTLESS, true ) ) {
 			return $html;
 		}
 

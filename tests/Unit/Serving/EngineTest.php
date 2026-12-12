@@ -231,14 +231,25 @@ final class EngineTest extends ServingTestCase {
 
 	public function test_excerpt_positions_wrap_every_second_excerpt(): void {
 		ServingState::$request['singular'] = false;
-		$this->html_ad( 7 );
+		$this->html_ad( 7, array( 'type' => 'text', 'headline' => 'Words' ) );
 		$this->raw_placements( array( array( 'id' => 'x', 'type' => 'excerpt', 'enabled' => '1', 'ad' => 'ad:7', 'position' => 'after', 'every' => 2 ) ) );
 		$this->attach();
 
 		$excerpt = $this->callbacks( 'render_block_core/post-excerpt' )[0];
 
 		$this->assertSame( '<p>first</p>', $excerpt( '<p>first</p>' ) );
-		$this->assertMatchesRegularExpression( '#^<p>second</p>.*<b>AD7</b>#s', $excerpt( '<p>second</p>' ) );
+		$this->assertMatchesRegularExpression( '#^<p>second</p>.*Words#s', $excerpt( '<p>second</p>' ) );
+	}
+
+	public function test_code_ads_stay_out_of_excerpts(): void {
+		ServingState::$request['singular'] = false;
+		$this->html_ad( 7 );
+		$this->raw_placements( array( array( 'id' => 'x', 'type' => 'excerpt', 'enabled' => '1', 'ad' => 'ad:7', 'position' => 'after', 'every' => 1 ) ) );
+		$this->attach();
+
+		$excerpt = $this->callbacks( 'render_block_core/post-excerpt' )[0];
+
+		$this->assertSame( '<p>first</p>', $excerpt( '<p>first</p>' ) );
 	}
 
 	public function test_selector_ad_waits_in_a_hidden_holder(): void {
@@ -327,7 +338,7 @@ final class EngineTest extends ServingTestCase {
 			'post_id'   => 5,
 		);
 		ServingState::$posts[5] = array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'P', 'post_content' => '' );
-		$this->html_ad( 7 );
+		$this->html_ad( 7, array( 'type' => 'text', 'headline' => 'Words' ) );
 		$this->raw_placements( array( array_merge( array( 'id' => 'rss', 'type' => 'rss', 'enabled' => '1', 'ad' => 'ad:7', 'position' => 'after' ), $placement_extra ) ) );
 		$this->attach();
 
@@ -341,7 +352,7 @@ final class EngineTest extends ServingTestCase {
 	}
 
 	public function test_rss_item_gets_the_ad(): void {
-		$this->assertSame( '<p>Item</p><div class="aegis-ad"><b>AD7</b></div>', $this->feed_item() );
+		$this->assertMatchesRegularExpression( '#^<p>Item</p><div class="aegis-ad">.*Words.*</div>$#s', $this->feed_item() );
 	}
 
 	public function test_rss_honours_the_per_post_no_ads_switch(): void {

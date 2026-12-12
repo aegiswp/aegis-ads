@@ -1227,7 +1227,7 @@
 
 			if ( a.type === 'php' ) {
 				body += config.phpAllowed
-					? field( __( 'PHP', 'aegis-ads' ), textarea( 'php', a.php, 'class="aegis-ui-input aad-code" spellcheck="false" rows="8"' ), __( 'Prints the ad. It runs on the site, and only an administrator can change it.', 'aegis-ads' ) )
+					? field( __( 'PHP', 'aegis-ads' ), textarea( 'php', a.php, 'class="aegis-ui-input aad-code" spellcheck="false" rows="8"' ), __( 'Prints the ad. Start the code with <?php, or it shows on the page as text. It runs on the site, and only an administrator can change it.', 'aegis-ads' ) )
 					: `<div class="aegis-ui-notice aegis-ui-notice--warn">${ icon( 'warning' ) }<p>${ esc( __( 'PHP ads need Aegis Pro. Only an administrator can save them, and only when file editing is allowed on the site.', 'aegis-ads' ) ) }</p></div>`;
 			}
 
