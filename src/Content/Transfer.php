@@ -598,15 +598,13 @@ final class Transfer {
 		$data = (string) ( $image['data'] ?? '' );
 		$hash = $data !== '' ? sha1( $data ) : '';
 		$map  = get_option( self::IMAGES_OPTION, array() );
-		$map  = is_array( $map ) ? $map : array();
-		$id   = $hash !== '' ? absint( $map[ $hash ] ?? 0 ) : 0;
+		$id   = $hash !== '' && is_array( $map ) ? absint( $map[ $hash ] ?? 0 ) : 0;
 
 		if ( $hash !== '' && ! wp_attachment_is_image( $id ) ) {
 			$id = self::attach( $image );
 
 			if ( $id ) {
-				$map[ $hash ] = $id;
-				update_option( self::IMAGES_OPTION, $map, false );
+				self::remember_image( $hash, $id );
 			}
 		}
 
@@ -614,6 +612,24 @@ final class Transfer {
 			'id'  => $id,
 			'url' => $id ? (string) wp_get_attachment_url( $id ) : '',
 		);
+	}
+
+	/**
+	 * Note which library image holds a file, so importing that file again reuses it.
+	 *
+	 * @param string $hash Hash of the encoded file.
+	 * @param int    $id   Attachment.
+	 */
+	private static function remember_image( string $hash, int $id ): void {
+		$map = get_option( self::IMAGES_OPTION, array() );
+		$map = is_array( $map ) ? $map : array();
+
+		if ( isset( $map[ $hash ] ) && wp_attachment_is_image( absint( $map[ $hash ] ) ) ) {
+			return;
+		}
+
+		$map[ $hash ] = $id;
+		update_option( self::IMAGES_OPTION, $map, false );
 	}
 
 	/**
@@ -692,12 +708,17 @@ final class Transfer {
 			return '';
 		}
 
-		$type           = wp_check_filetype( $path );
+		$type = wp_check_filetype( $path );
+		$data = base64_encode( $bytes ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Image bytes for the backup file.
+
 		$images[ $key ] = array(
 			'filename' => basename( $path ),
 			'mime'     => (string) ( $type['type'] ?? 'image/png' ),
-			'data'     => base64_encode( $bytes ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Image bytes for the backup file.
+			'data'     => $data,
 		);
+
+		// Restoring this backup here must find the original, not upload a copy of it.
+		self::remember_image( sha1( $data ), $attachment_id );
 
 		return $key;
 	}
