@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Unit tests for Aegis Ads. WordPress is stubbed (see tests/bootstrap.php); the theme's framework test
-  stubs are reused. Run from this folder, with the PHPUnit that ships in the theme's tools/wpaudit:
-  php ../../themes/aegis/tools/wpaudit/vendor/bin/phpunit -c phpunit.xml
+  Unit tests for Aegis Ads. WordPress is stubbed (see tests/bootstrap.php). Run from this folder with
+  `composer test`, or with any PHPUnit 10.5: phpunit -c phpunit.xml
 -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"

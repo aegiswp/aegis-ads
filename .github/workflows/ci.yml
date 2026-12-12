@@ -56,6 +56,9 @@ jobs:
       - name: PHPCS (WordPress Coding Standards)
         run: vendor/bin/phpcs
 
+      - name: Unit tests (PHPUnit)
+        run: vendor/bin/phpunit -c phpunit.xml
+
       - name: Validate JSON
         run: |
           for f in sample/aegis-ads.json blocks/*/block.json; do
