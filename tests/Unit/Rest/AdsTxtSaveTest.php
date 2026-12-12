@@ -28,6 +28,12 @@ final class AdsTxtSaveTest extends TestCase {
 		);
 	}
 
+	public function test_a_redirect_that_is_not_https_is_refused(): void {
+		$this->assertInstanceOf( \WP_Error::class, $this->problem( array( 'mode' => 'redirect', 'redirect' => 'http://ads.example/ads.txt' ) ) );
+		// The address is not used while the lines are written here.
+		$this->assertNull( $this->problem( array( 'mode' => 'content', 'redirect' => 'http://ads.example/ads.txt' ) ) );
+	}
+
 	public function test_empty_and_cleanable_values_pass(): void {
 		$this->assertNull( $this->problem( array() ) );
 		$this->assertNull( $this->problem( array( 'owner_domain' => ' https://Example.com/about ' ) ) );

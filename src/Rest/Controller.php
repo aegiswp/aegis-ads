@@ -1391,6 +1391,10 @@ final class Controller {
 			return new WP_Error( 'aegis_ads_adstxt', __( 'Manager Country needs a two-letter code such as US. Nothing was saved.', 'aegis-ads' ), array( 'status' => 400 ) );
 		}
 
+		if ( ( $input['mode'] ?? '' ) === 'redirect' && $typed( 'redirect' ) !== '' && AdsTxt::redirect_target( $typed( 'redirect' ) ) === '' ) {
+			return new WP_Error( 'aegis_ads_adstxt', __( 'The redirect needs an https address on another file than this site\'s own. Nothing was saved.', 'aegis-ads' ), array( 'status' => 400 ) );
+		}
+
 		return null;
 	}
 

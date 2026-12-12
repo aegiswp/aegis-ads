@@ -225,7 +225,8 @@
 
 		const input = ( path, value, attrs = '' ) => `<input class="aegis-ui-input" data-bind="${ esc( path ) }" value="${ esc( value ) }" ${ attrs }>`;
 
-		const textarea = ( path, value, attrs = '' ) => `<textarea class="aegis-ui-input" data-bind="${ esc( path ) }" ${ attrs }>${ esc( value ) }</textarea>`;
+		// A second class attribute is ignored by the browser, so a caller's class replaces the default one.
+		const textarea = ( path, value, attrs = '' ) => `<textarea ${ attrs.includes( 'class=' ) ? '' : 'class="aegis-ui-input"' } data-bind="${ esc( path ) }" ${ attrs }>${ esc( value ) }</textarea>`;
 
 		const selectBox = ( path, value, options, attrs = '' ) =>
 			`<select class="aegis-ui-input" data-bind="${ esc( path ) }" ${ attrs }>${ options
