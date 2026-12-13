@@ -646,14 +646,14 @@
 
 		function scopePicker() {
 			return `<div class="aad-scope-picker">
-				<button type="button" class="aad-scope-toggle" data-action="scope-toggle" aria-haspopup="listbox" aria-expanded="false">
+				<button type="button" class="aad-scope-toggle aegis-ui-picker-toggle" data-action="scope-toggle" aria-haspopup="listbox" aria-expanded="false">
 					<span class="aegis-ui-icon aegis-ui-icon--sm">${ icon( scopeIcon() ) }</span>
-					<span class="aad-scope-name">${ esc( scopeLabel() ) }</span>
+					<span class="aad-scope-name aegis-ui-picker-name">${ esc( scopeLabel() ) }</span>
 					${ icon( 'arrow-down-alt2', 'aegis-ui-caret' ) }
 				</button>
 				<div class="aad-scope-menu" hidden>
 					<input type="search" class="aegis-ui-input aad-scope-search" data-action="scope-search" placeholder="${ esc( __( 'Search Advertisers', 'aegis-ads' ) ) }" aria-label="${ esc( __( 'Search Advertisers', 'aegis-ads' ) ) }">
-					<ul class="aad-scope-list" role="listbox"></ul>
+					<ul class="aad-scope-list aegis-ui-menu-list" role="listbox"></ul>
 					<form class="aad-scope-new">
 						<input type="text" class="aegis-ui-input" placeholder="${ esc( __( 'Advertiser Name', 'aegis-ads' ) ) }" aria-label="${ esc( __( 'Advertiser Name', 'aegis-ads' ) ) }" required>
 						<button type="submit" class="button button-primary">${ esc( __( 'Create', 'aegis-ads' ) ) }</button>
@@ -811,7 +811,7 @@
 		}
 
 		function restoreAppearance() {
-			root.classList.add( 'aad-shell' );
+			root.classList.add( 'aad-shell', 'aegis-app-tokens' );
 
 			try {
 				// Appearance is shared with the other Aegis screens; the Ads keys are the older ones.
@@ -2201,7 +2201,7 @@
 
 			if ( ! dialog ) {
 				dialog = document.createElement( 'dialog' );
-				dialog.className = 'aad-dialog aad-reset';
+				dialog.className = 'aad-dialog aegis-ui-dialog aad-reset';
 				root.appendChild( dialog );
 			}
 
@@ -2213,8 +2213,9 @@
 				sprintf( _n( '%d campaign', '%d campaigns', d.campaigns.length, 'aegis-ads' ), d.campaigns.length )
 			);
 
-			dialog.innerHTML = `<div class="aad-dialog-form">
-				<div class="aad-dialog-head"><h2>${ icon( 'warning' ) } ${ esc( __( 'Reset Ads', 'aegis-ads' ) ) }</h2><button type="button" class="aegis-ui-icon-btn aad-reset-x" aria-label="${ esc( __( 'Close', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
+			dialog.innerHTML = `<div class="aad-dialog-form aegis-ui-dialog-frame">
+				<div class="aad-dialog-head aegis-ui-dialog-head"><h2>${ icon( 'warning' ) } ${ esc( __( 'Reset Ads', 'aegis-ads' ) ) }</h2><button type="button" class="aegis-ui-icon-btn aad-reset-x" aria-label="${ esc( __( 'Close', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
+				<div class="aad-dialog-body aegis-ui-dialog-body">
 				<p>${ esc( intro ) }</p>
 				<ul class="aad-reset-list">
 					<li>${ icon( 'yes' ) } ${ esc( __( 'Settings, network connections, ads.txt, and the media kit page stay. The starter placements come back, turned off.', 'aegis-ads' ) ) }</li>
@@ -2224,7 +2225,8 @@
 				<label class="aegis-ui-field"><span>${ esc( __( 'Type RESET to Confirm', 'aegis-ads' ) ) }</span>
 					<input type="text" class="aegis-ui-input aad-reset-confirm" autocomplete="off" spellcheck="false" placeholder="RESET"></label>
 				<p class="aad-reset-error" role="alert" hidden></p>
-				<div class="aad-dialog-foot">
+				</div>
+				<div class="aad-dialog-foot aegis-ui-dialog-foot">
 					<button type="button" class="button aad-reset-x">${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button>
 					<button type="button" class="button aegis-ui-btn aegis-ui-btn--danger aad-reset-run" disabled>${ icon( 'trash' ) } ${ esc( __( 'Reset Ads', 'aegis-ads' ) ) }</button>
 				</div>
@@ -2458,14 +2460,21 @@
 			}
 		}
 
+		/** A dialog appended to the body sits outside the app, so it carries the appearance itself. */
+		function themeDialog( dialog ) {
+			dialog.classList.add( 'aegis-app-tokens' );
+			dialog.classList.toggle( 'is-dark', root.classList.contains( 'is-dark' ) );
+		}
+
 		function openImport( preset ) {
 			const view = { file: null, busy: false, xhr: null, applied: false, openAds: false };
 			const dialog = document.createElement( 'dialog' );
-			dialog.className = 'aad-dialog';
-			dialog.innerHTML = `<form class="aad-dialog-form" method="dialog">
-				<div class="aad-dialog-head"><h2>${ esc( __( 'Import', 'aegis-ads' ) ) }</h2><button type="button" class="aegis-ui-icon-btn" data-close aria-label="${ esc( __( 'Close', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
-				<div class="aad-dialog-body"></div>
-				<div class="aad-dialog-foot"></div>
+			dialog.className = 'aad-dialog aegis-ui-dialog';
+			themeDialog( dialog );
+			dialog.innerHTML = `<form class="aad-dialog-form aegis-ui-dialog-frame" method="dialog">
+				<div class="aad-dialog-head aegis-ui-dialog-head"><h2>${ esc( __( 'Import', 'aegis-ads' ) ) }</h2><button type="button" class="aegis-ui-icon-btn" data-close aria-label="${ esc( __( 'Close', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
+				<div class="aad-dialog-body aegis-ui-dialog-body"></div>
+				<div class="aad-dialog-foot aegis-ui-dialog-foot"></div>
 			</form>`;
 
 			const body = () => dialog.querySelector( '.aad-dialog-body' );
@@ -2480,10 +2489,10 @@
 				lock( false );
 				const file = view.file;
 				body().innerHTML = `<p class="aegis-ui-muted">${ esc( __( 'Bring ads in from a backup, or add the sample set shipped with the plugin. Importing the same file again updates those ads.', 'aegis-ads' ) ) }</p>
-					<label class="aad-drop"><input type="file" accept="application/json,.json,text/xml,.xml,text/plain,.txt"><span class="dashicons dashicons-upload" aria-hidden="true"></span><strong>${ esc( __( 'Choose a backup, or a file from Advanced Ads, Ad Inserter, WP QUADS, or WP AdCenter', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'Or drop it here.', 'aegis-ads' ) ) }</span></label>
-					${ file ? `<div class="aad-file"><span class="dashicons dashicons-media-default" aria-hidden="true"></span><span><strong>${ esc( file.name ) }</strong><span>${ esc( formatBytes( file.size ) ) }</span></span><button type="button" class="aegis-ui-icon-btn" data-clear aria-label="${ esc( __( 'Remove File', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>` : '' }
+					<label class="aad-drop aegis-ui-drop"><input type="file" accept="application/json,.json,text/xml,.xml,text/plain,.txt"><span class="dashicons dashicons-upload" aria-hidden="true"></span><strong>${ esc( __( 'Choose a backup, or a file from Advanced Ads, Ad Inserter, WP QUADS, or WP AdCenter', 'aegis-ads' ) ) }</strong><span>${ esc( __( 'Or drop it here.', 'aegis-ads' ) ) }</span></label>
+					${ file ? `<div class="aad-file aegis-ui-file"><span class="dashicons dashicons-media-default" aria-hidden="true"></span><span class="aegis-ui-file-text"><strong>${ esc( file.name ) }</strong><small>${ esc( formatBytes( file.size ) ) }</small></span><button type="button" class="aegis-ui-icon-btn" data-clear aria-label="${ esc( __( 'Remove File', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>` : '' }
 					${ startChoices() }`;
-				foot().innerHTML = `<button type="button" class="button aegis-ui-btn" data-export>${ icon( 'download' ) } ${ esc( __( 'Download Backup', 'aegis-ads' ) ) }</button><button type="button" class="button" data-close>${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button><button type="button" class="button button-primary" data-go ${ file ? '' : 'disabled' }>${ esc( __( 'Import', 'aegis-ads' ) ) }</button>`;
+				foot().innerHTML = `<button type="button" class="button aegis-ui-btn aegis-ui-dialog-foot-start" data-export>${ icon( 'download' ) } ${ esc( __( 'Download Backup', 'aegis-ads' ) ) }</button><button type="button" class="button" data-close>${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button><button type="button" class="button button-primary" data-go ${ file ? '' : 'disabled' }>${ esc( __( 'Import', 'aegis-ads' ) ) }</button>`;
 				foot().querySelector( '[data-export]' ).addEventListener( 'click', downloadPackage );
 				foot().querySelector( '[data-close]' ).addEventListener( 'click', () => dialog.close() );
 				foot().querySelector( '[data-go]' ).addEventListener( 'click', begin );
@@ -2505,12 +2514,12 @@
 				input.addEventListener( 'change', () => takeFile( input.files[ 0 ] ) );
 				drop.addEventListener( 'dragover', ( event ) => {
 					event.preventDefault();
-					drop.classList.add( 'is-over' );
+					drop.classList.add( 'is-dragging' );
 				} );
-				drop.addEventListener( 'dragleave', () => drop.classList.remove( 'is-over' ) );
+				drop.addEventListener( 'dragleave', () => drop.classList.remove( 'is-dragging' ) );
 				drop.addEventListener( 'drop', ( event ) => {
 					event.preventDefault();
-					drop.classList.remove( 'is-over' );
+					drop.classList.remove( 'is-dragging' );
 					takeFile( event.dataTransfer.files[ 0 ] );
 				} );
 			}
@@ -2564,7 +2573,7 @@
 						<li data-step="upload" class="is-current"><span class="aad-import-dot">1</span>${ esc( __( 'Upload', 'aegis-ads' ) ) }</li>
 						<li data-step="import"><span class="aad-import-dot">2</span>${ esc( __( 'Import', 'aegis-ads' ) ) }</li>
 					</ol>
-					<div class="aad-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+					<div class="aad-meter aegis-ui-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
 					<p class="aad-meter-text"></p>`;
 				foot().innerHTML = `<button type="button" class="button" disabled>${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button>`;
 			}
@@ -2591,7 +2600,7 @@
 				const percent = total ? Math.min( 100, Math.round( ( loaded / total ) * 100 ) ) : 0;
 				meter.classList.remove( 'is-indeterminate' );
 				meter.setAttribute( 'aria-valuenow', String( percent ) );
-				meter.querySelector( 'span' ).style.width = percent + '%';
+				meter.querySelector( 'i' ).style.width = percent + '%';
 				text.textContent = total
 					? sprintf( __( 'Uploading… %1$s of %2$s (%3$d%%)', 'aegis-ads' ), formatBytes( loaded ), formatBytes( total ), percent )
 					: __( 'Uploading…', 'aegis-ads' );
@@ -2610,7 +2619,7 @@
 					sprintf( _n( '%d advertiser', '%d advertisers', result.advertisers || 0, 'aegis-ads' ), result.advertisers || 0 ),
 					sprintf( _n( '%d campaign', '%d campaigns', result.campaigns || 0, 'aegis-ads' ), result.campaigns || 0 )
 				) ) }</p></div></div>
-					<ul class="aad-done-stats">${ stats.map( ( row ) => `<li><strong>${ esc( String( row[ 0 ] ) ) }</strong><span>${ esc( row[ 1 ] ) }</span></li>` ).join( '' ) }</ul>
+					<ul class="aad-done-stats aegis-ui-stats">${ stats.map( ( row ) => `<li class="aegis-ui-stat"><strong class="aegis-ui-stat-value">${ esc( String( row[ 0 ] ) ) }</strong><span class="aegis-ui-stat-label">${ esc( row[ 1 ] ) }</span></li>` ).join( '' ) }</ul>
 					${ Array.isArray( result.notes ) && result.notes.length ? `<p><strong>${ esc( __( 'Not brought over, or changed:', 'aegis-ads' ) ) }</strong></p><ul class="aad-problems">${ result.notes.map( ( note ) => `<li>${ esc( note ) }</li>` ).join( '' ) }</ul>` : '' }`;
 				foot().innerHTML = `<button type="button" class="button button-primary" data-view>${ esc( __( 'View Ads', 'aegis-ads' ) ) }</button>`;
 				foot().querySelector( '[data-view]' ).addEventListener( 'click', () => {
@@ -2821,7 +2830,8 @@
 		function openNetwork( key ) {
 			const n = network( key );
 			const dialog = document.createElement( 'dialog' );
-			dialog.className = 'aad-dialog';
+			dialog.className = 'aad-dialog aegis-ui-dialog';
+			themeDialog( dialog );
 
 			const fields = Object.entries( n.fields )
 				.map( ( [ name, def ] ) => {
@@ -2856,13 +2866,15 @@
 				</details>`
 				: '';
 
-			dialog.innerHTML = `<form class="aad-dialog-form" method="dialog">
-				<div class="aad-dialog-head"><h2>${ esc( sprintf( /* translators: %s: network */ __( '%s Setup', 'aegis-ads' ), n.label ) ) }</h2><button type="button" class="aegis-ui-icon-btn" data-close aria-label="${ esc( __( 'Close', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
+			dialog.innerHTML = `<form class="aad-dialog-form aegis-ui-dialog-frame" method="dialog">
+				<div class="aad-dialog-head aegis-ui-dialog-head"><h2>${ esc( sprintf( /* translators: %s: network */ __( '%s Setup', 'aegis-ads' ), n.label ) ) }</h2><button type="button" class="aegis-ui-icon-btn" data-close aria-label="${ esc( __( 'Close', 'aegis-ads' ) ) }">${ icon( 'no-alt' ) }</button></div>
+				<div class="aad-dialog-body aegis-ui-dialog-body">
 				<p class="aegis-ui-muted">${ esc( n.description ) }</p>
 				<label class="aegis-ui-check" style="margin:12px 0"><input type="checkbox" name="enabled"${ n.values.enabled === '1' ? ' checked' : '' }> <strong>${ esc( __( 'Use This Network', 'aegis-ads' ) ) }</strong></label>
 				${ fields }
 				${ importer }
-				<div class="aad-dialog-foot">${ n.help ? `<a href="${ esc( n.help ) }" target="_blank" rel="noopener">${ esc( __( 'Where do I find these?', 'aegis-ads' ) ) }</a>` : '' }<button type="button" class="button" data-close>${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button><button type="submit" class="button button-primary">${ esc( __( 'Save', 'aegis-ads' ) ) }</button></div>
+				</div>
+				<div class="aad-dialog-foot aegis-ui-dialog-foot">${ n.help ? `<a class="aegis-ui-dialog-foot-start" href="${ esc( n.help ) }" target="_blank" rel="noopener">${ esc( __( 'Where do I find these?', 'aegis-ads' ) ) }</a>` : '' }<button type="button" class="button" data-close>${ esc( __( 'Cancel', 'aegis-ads' ) ) }</button><button type="submit" class="button button-primary">${ esc( __( 'Save', 'aegis-ads' ) ) }</button></div>
 			</form>`;
 
 			document.body.appendChild( dialog );
