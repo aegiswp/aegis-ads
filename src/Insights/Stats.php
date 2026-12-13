@@ -39,6 +39,7 @@ use function set_transient;
 use function sprintf;
 use function strtotime;
 use function substr;
+use function wp_hash;
 use function wp_next_scheduled;
 use function wp_schedule_event;
 use function wp_timezone;
@@ -401,6 +402,8 @@ final class Stats {
 	 * @param string                              $ip   Visitor address.
 	 * @param int                                 $now  Unix time.
 	 * @return array<string, array<string, mixed>>
+	 *
+	 * @since 1.0.0
 	 */
 	private static function limit_rows( array $rows, string $ip, int $now ): array {
 		$events = array();
@@ -424,7 +427,8 @@ final class Stats {
 				continue;
 			}
 
-			$name     = 'aegis_ads_rl_' . md5( $ip . '|' . $ad );
+			// Keyed with the site's salts: a plain hash of an address can be reversed by trying them all.
+			$name     = 'aegis_ads_rl_' . wp_hash( $ip . '|' . $ad );
 			$decision = self::rate_window( get_transient( $name ), $count, $limit, $now );
 
 			if ( ! $decision['allowed'] ) {
