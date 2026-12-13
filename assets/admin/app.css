@@ -53,26 +53,9 @@ textarea.aegis-ui-input.aad-code {
 	white-space: pre;
 }
 
+/* As tall as the buttons beside it. */
 .aad-scope-toggle {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	min-width: 220px;
-	max-width: 320px;
-	height: 40px;
-	padding: 0 10px 0 6px;
-	border: 1px solid var(--aegis-border);
-	border-radius: var(--aegis-ui-radius-control, 4px);
-	background: var(--aegis-surface);
-	color: var(--aegis-text);
-	font-weight: 500;
-	text-align: left;
-	cursor: pointer;
-}
-
-.aad-scope-toggle:hover,
-.aad-scope-toggle[aria-expanded="true"] {
-	border-color: var(--aegis-accent);
+	min-height: 40px;
 }
 
 .aad-scope-name,
@@ -101,18 +84,6 @@ textarea.aegis-ui-input.aad-code {
 
 .aad-scope-menu[hidden] {
 	display: none;
-}
-
-.aad-scope-list {
-	max-height: 300px;
-	margin: 0;
-	padding: 0;
-	overflow-y: auto;
-	list-style: none;
-}
-
-.aad-scope-list li {
-	margin: 0;
 }
 
 .aad-scope-option {
@@ -634,65 +605,24 @@ textarea.aegis-ui-input.aad-code {
 }
 
 .aad-drop {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 4px;
-	margin: 8px 0 16px;
-	padding: 22px 16px;
-	border: 1px dashed var(--aegis-border);
-	border-radius: var(--aegis-ui-radius-card, 8px);
-	background: var(--aegis-surface-muted);
-	text-align: center;
-	cursor: pointer;
-}
-
-.aad-drop.is-over {
-	border-color: var(--aegis-accent);
+	margin: 0;
 }
 
 .aad-drop input {
 	display: none;
 }
 
-.aad-drop strong {
-	display: block;
-}
-
 .aad-drop span:last-child {
-	color: var(--aegis-ui-text-secondary, #646970);
-	font-size: 15px;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
 }
 
 .aad-file {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	margin: 12px 0;
+	/* The dialog is outside the app, so the app box-sizing rule does not reach it. */
+	box-sizing: border-box;
 	padding: 12px;
 	border: 1px solid var(--aegis-border);
-	border-radius: var(--aegis-ui-radius-control, 4px);
-}
-
-.aad-file > span:nth-child(2) {
-	min-width: 0;
-}
-
-.aad-file strong,
-.aad-file > span:nth-child(2) span {
-	display: block;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.aad-file > span:nth-child(2) span {
-	color: var(--aegis-ui-text-secondary, #646970);
-	font-size: 14px;
-}
-
-.aad-file .aegis-ui-icon-btn {
-	margin-left: auto;
+	border-radius: var(--aegis-ui-radius-control);
 }
 
 .aad-import-steps {
@@ -747,27 +677,6 @@ textarea.aegis-ui-input.aad-code {
 	font-size: 16px;
 }
 
-.aad-meter {
-	position: relative;
-	height: 8px;
-	overflow: hidden;
-	border-radius: 999px;
-	background: var(--aegis-surface-muted);
-}
-
-.aad-meter span {
-	display: block;
-	height: 100%;
-	border-radius: inherit;
-	background: var(--aegis-accent);
-	transition: width 0.2s ease;
-}
-
-.aad-meter.is-indeterminate span {
-	width: 35% !important;
-	animation: aad-meter-slide 1.2s ease-in-out infinite;
-}
-
 .aad-meter-text {
 	margin: 8px 0 0;
 	color: var(--aegis-ui-text-secondary, #646970);
@@ -797,65 +706,21 @@ textarea.aegis-ui-input.aad-code {
 }
 
 .aad-done-stats {
-	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	gap: 8px;
-	margin: 16px 0 0;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .aad-done-stats li {
+	justify-items: center;
 	margin: 0;
-	padding: 12px 8px;
-	border: 1px solid var(--aegis-border);
-	border-radius: var(--aegis-ui-radius-control, 4px);
 	text-align: center;
 }
 
-.aad-done-stats strong {
-	display: block;
-	font-size: 20px;
-}
-
-.aad-done-stats span {
-	color: var(--aegis-ui-text-secondary, #646970);
-	font-size: 14px;
-}
-
 .aad-dialog {
-	width: min(640px, calc(100vw - 32px));
-	padding: 0;
-	border: 1px solid var(--aegis-border);
-	border-radius: var(--aegis-ui-radius-card, 8px);
-	background: var(--aegis-surface);
-	color: var(--aegis-text);
 	font-size: 15px;
 	line-height: 1.5;
-	box-shadow: var(--aegis-ui-shadow-float);
-}
-
-.aad-dialog::backdrop {
-	background: color-mix(in srgb, var(--aegis-text) 50%, transparent);
-}
-
-.aad-dialog-form {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	padding: 20px 24px;
-}
-
-.aad-dialog-head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 8px;
-}
-
-.aad-dialog-head h2 {
-	margin: 0;
-	font-size: 20px;
 }
 
 .aad-dialog .dashicons {
@@ -865,39 +730,14 @@ textarea.aegis-ui-input.aad-code {
 	line-height: 1;
 }
 
-.aad-dialog-foot {
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	gap: 8px;
-	padding-top: 12px;
-	border-top: 1px solid var(--aegis-border-subtle);
-}
-
-.aad-dialog-foot .button {
+/* Core's button rules would otherwise win over the kit's icon layout in a dialog outside the page wrap. */
+.aad-dialog .button.aegis-ui-btn {
 	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 6px;
-	min-height: 32px;
-	margin: 0;
-	padding: 0 12px;
-	font-size: 14px;
-	line-height: 1.2;
-	vertical-align: middle;
 }
 
-.aad-dialog-foot .button .dashicons {
-	width: 18px;
-	height: 18px;
+.aad-dialog .button .dashicons {
 	margin: 0;
-	font-size: 18px;
 	line-height: 1;
-}
-
-.wp-core-ui .aad-dialog-foot button.button[data-export],
-.aad-dialog-foot a {
-	margin-right: auto;
 }
 
 .aad-group-head h3 small {
@@ -948,11 +788,6 @@ textarea.aegis-ui-input.aad-code {
 	white-space: nowrap;
 }
 
-@keyframes aad-meter-slide {
-	0% { transform: translateX(-100%); }
-	100% { transform: translateX(290%); }
-}
-
 @media (max-width: 600px) {
 	.aad-row-meta,
 	.aegis-ui-filters input[type="search"].aegis-ui-input {
@@ -965,14 +800,6 @@ textarea.aegis-ui-input.aad-code {
 
 	.aad-done-stats {
 		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.aad-meter.is-indeterminate span {
-		width: 100% !important;
-		animation: none;
-		opacity: 0.5;
 	}
 }
 
@@ -996,26 +823,14 @@ ul#adminmenu > li.current > a.current::after {
 	margin: 0 0 0 -20px;
 }
 
-#aegis-ads-app.aad-shell {
-	--ap-bg: #fff;
-	--ap-bg-2: #fafafa;
-	--ap-line: #e4e4e7;
-	--ap-text: #1e1e1e;
-	--ap-muted: #6b6b73;
-	--ap-hover: #f4f4f5;
-	--ap-track: #d4d4d8;
-	/* The shared components follow these. */
-	--aegis-text: var(--ap-text);
-	--aegis-text-secondary: var(--ap-muted);
-	--aegis-text-muted: var(--ap-muted);
-	--aegis-ui-text-secondary: var(--ap-muted);
-	--aegis-border: var(--ap-line);
-	--aegis-border-subtle: var(--ap-line);
-	--aegis-border-strong: var(--ap-track);
-	--aegis-surface: var(--ap-bg);
-	--aegis-surface-muted: var(--ap-bg-2);
-	--aegis-page: var(--ap-bg);
+/* Colours, light and dark, come from Aegis Dash: the app and its dialogs carry .aegis-app-tokens. */
+#aegis-ads-app.aad-shell,
+dialog.aad-dialog {
+	--aegis-border-strong: var(--aegis-app-track, #d4d4d8);
 	--aegis-ui-panel-width: 300px;
+}
+
+#aegis-ads-app.aad-shell {
 	flex-direction: row;
 	align-items: stretch;
 	min-height: calc(100vh - 80px);
@@ -1023,35 +838,9 @@ ul#adminmenu > li.current > a.current::after {
 	border: 0;
 	border-radius: 0;
 	box-shadow: none;
-	background: var(--ap-bg);
-	color: var(--ap-text);
+	background: var(--aegis-app-bg, var(--aegis-surface));
+	color: var(--aegis-text);
 	font-size: 13px;
-}
-
-#aegis-ads-app.aad-shell.is-dark {
-	--aegis-accent-soft: var(--ap-hover);
-	--aegis-accent-dim-10: var(--ap-hover);
-	--aegis-accent-dim-20: var(--ap-hover);
-	--ap-bg: #161617;
-	--ap-bg-2: #1f1f21;
-	--ap-line: #303033;
-	--ap-text: #f4f4f5;
-	--ap-muted: #a1a1aa;
-	--ap-hover: #2a2a2d;
-	--ap-track: #3f3f46;
-	--aegis-success-bg: #12351f;
-	--aegis-success-text: #8fdca8;
-	--aegis-success-border: #1f5c36;
-	--aegis-error-bg: #3b1515;
-	--aegis-error-text: #f8a5a5;
-	--aegis-error-border: #6b2626;
-	--aegis-warning-bg: #3a2d08;
-	--aegis-warning-text: #f2cf6b;
-	--aegis-warning-border: #6b5412;
-	--aegis-info-bg: #0f2a45;
-	--aegis-info-text: #9cc9f5;
-	--aegis-info-border: #1c4a78;
-	color-scheme: dark;
 }
 
 .aad-shell *,
@@ -1071,8 +860,8 @@ ul#adminmenu > li.current > a.current::after {
 
 .aad-rail,
 .aad-nav {
-	border-inline-end: 1px solid var(--ap-line);
-	background: var(--ap-bg-2);
+	border-inline-end: 1px solid var(--aegis-app-line, var(--aegis-border));
+	background: var(--aegis-app-bg-2, var(--aegis-surface-muted));
 }
 
 .aad-rail {
@@ -1097,7 +886,7 @@ ul#adminmenu > li.current > a.current::after {
 	border: 0;
 	border-radius: 8px;
 	background: transparent;
-	color: var(--ap-muted);
+	color: var(--aegis-app-muted, var(--aegis-text-muted));
 	cursor: pointer;
 }
 
@@ -1105,13 +894,13 @@ ul#adminmenu > li.current > a.current::after {
 .aad-tool.is-active,
 .aad-link:hover,
 .aad-link[aria-current="page"] {
-	background: var(--ap-hover);
-	color: var(--ap-text);
+	background: var(--aegis-app-hover, var(--aegis-surface-muted));
+	color: var(--aegis-text);
 }
 
 .aad-shell button:focus-visible,
 .aad-shell a:focus-visible {
-	outline: 2px solid var(--ap-text);
+	outline: 2px solid var(--aegis-text);
 	outline-offset: 2px;
 	box-shadow: none;
 }
@@ -1140,7 +929,7 @@ ul#adminmenu > li.current > a.current::after {
 	border: 0;
 	border-radius: 8px;
 	background: transparent;
-	color: var(--ap-muted);
+	color: var(--aegis-app-muted, var(--aegis-text-muted));
 	font-size: 13px;
 	font-weight: 500;
 	text-align: start;
@@ -1185,7 +974,7 @@ ul#adminmenu > li.current > a.current::after {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	color: var(--ap-muted);
+	color: var(--aegis-app-muted, var(--aegis-text-muted));
 	font-weight: 500;
 }
 
@@ -1202,8 +991,8 @@ ul#adminmenu > li.current > a.current::after {
 .aad-crumbs li[aria-current="page"] {
 	padding: 3px 9px;
 	border-radius: 6px;
-	background: var(--ap-hover);
-	color: var(--ap-text);
+	background: var(--aegis-app-hover, var(--aegis-surface-muted));
+	color: var(--aegis-text);
 }
 
 .aad-crumbs li[aria-current="page"]::before {
@@ -1213,7 +1002,7 @@ ul#adminmenu > li.current > a.current::after {
 #aegis-ads-app h2.aad-title {
 	margin: 26px 0 18px;
 	padding: 0;
-	color: var(--ap-text);
+	color: var(--aegis-text);
 	font-size: 23px;
 	font-weight: 400;
 }
@@ -1221,7 +1010,7 @@ ul#adminmenu > li.current > a.current::after {
 #aegis-ads-app h2,
 #aegis-ads-app h3,
 #aegis-ads-app h4 {
-	color: var(--ap-text);
+	color: var(--aegis-text);
 }
 
 /* The note at the head of a section. */
@@ -1231,14 +1020,14 @@ ul#adminmenu > li.current > a.current::after {
 	justify-content: flex-start;
 	gap: 11px;
 	padding: 13px 16px;
-	border: 1px solid var(--ap-line);
+	border: 1px solid var(--aegis-app-line, var(--aegis-border));
 	border-radius: 10px;
-	background: var(--ap-bg-2);
+	background: var(--aegis-app-bg-2, var(--aegis-surface-muted));
 }
 
 .aad-banner p {
 	margin: 3px 0 0;
-	color: var(--ap-muted);
+	color: var(--aegis-app-muted, var(--aegis-text-muted));
 }
 
 /* No toolbar bar, canvas tint or outer boxes: the page is one surface. */
@@ -1278,19 +1067,19 @@ ul#adminmenu > li.current > a.current::after {
 
 #aegis-ads-app .aegis-ui-panel {
 	align-self: start;
-	border: 1px solid var(--ap-line);
+	border: 1px solid var(--aegis-app-line, var(--aegis-border));
 	border-radius: 10px;
-	background: var(--ap-bg-2);
+	background: var(--aegis-app-bg-2, var(--aegis-surface-muted));
 }
 
 #aegis-ads-app .aegis-ui-stat {
 	padding: 13px 16px;
-	background: var(--ap-bg-2);
+	background: var(--aegis-app-bg-2, var(--aegis-surface-muted));
 }
 
 #aegis-ads-app .aegis-ui-card-head h3 .dashicons,
 #aegis-ads-app .aegis-ui-empty .aegis-ui-icon .dashicons {
-	color: var(--ap-muted);
+	color: var(--aegis-app-muted, var(--aegis-text-muted));
 }
 
 /* The page title and note already name the section; keep only a heading's actions. */
@@ -1354,7 +1143,7 @@ ul#adminmenu > li.current > a.current::after {
 	margin: 0;
 	padding: 20px 0;
 	border: 0;
-	border-top: 2px dotted var(--ap-line);
+	border-top: 2px dotted var(--aegis-app-line, var(--aegis-border));
 }
 
 #aegis-ads-app .aegis-ads-settings-page .aegis-ui-setting > div:first-child {
@@ -1391,27 +1180,27 @@ ul#adminmenu > li.current > a.current::after {
 
 #aegis-ads-app .aegis-ui-setting small,
 #aegis-ads-app .aegis-ui-field small {
-	color: var(--ap-muted);
+	color: var(--aegis-app-muted, var(--aegis-text-muted));
 	font-size: 13px;
 }
 
 #aegis-ads-app .aegis-ui-checks {
 	padding: 16px;
-	border: 1px solid var(--ap-line);
+	border: 1px solid var(--aegis-app-line, var(--aegis-border));
 	border-radius: 12px;
-	background: var(--ap-bg-2);
+	background: var(--aegis-app-bg-2, var(--aegis-surface-muted));
 }
 
 #aegis-ads-app .aegis-ui-savebar {
-	border-top: 2px dotted var(--ap-line);
+	border-top: 2px dotted var(--aegis-app-line, var(--aegis-border));
 }
 
 /* Switches, fields and buttons are WordPress's own; the dark appearance only recolours the fields. */
 #aegis-ads-app.is-dark input:not([type="checkbox"], [type="radio"]),
 #aegis-ads-app.is-dark :is(select, textarea) {
-	border-color: var(--ap-line);
-	background-color: var(--ap-bg);
-	color: var(--ap-text);
+	border-color: var(--aegis-app-line, var(--aegis-border));
+	background-color: var(--aegis-app-bg, var(--aegis-surface));
+	color: var(--aegis-text);
 }
 
 @media (max-width: 1200px) {
@@ -1464,77 +1253,20 @@ ul#adminmenu > li.current > a.current::after {
 	}
 }
 
-/* Dialogs open outside the app, so they take the same tokens. */
-dialog.aad-dialog {
-	--ap-bg: #fff;
-	--ap-bg-2: #fafafa;
-	--ap-line: #e4e4e7;
-	--ap-text: #1e1e1e;
-	--ap-muted: #6b6b73;
-	--ap-hover: #f4f4f5;
-	--ap-track: #d4d4d8;
-	/* The shared components follow these. */
-	--aegis-text: var(--ap-text);
-	--aegis-text-secondary: var(--ap-muted);
-	--aegis-text-muted: var(--ap-muted);
-	--aegis-ui-text-secondary: var(--ap-muted);
-	--aegis-border: var(--ap-line);
-	--aegis-border-subtle: var(--ap-line);
-	--aegis-border-strong: var(--ap-track);
-	--aegis-surface: var(--ap-bg);
-	--aegis-surface-muted: var(--ap-bg-2);
-	--aegis-page: var(--ap-bg);
-	--aegis-ui-panel-width: 300px;
-	border: 1px solid var(--ap-line);
-	border-radius: 12px;
-	background: var(--ap-bg);
-	color: var(--ap-text);
-}
-
-body:has(#aegis-ads-app.is-dark) dialog.aad-dialog {
-	--aegis-accent-soft: var(--ap-hover);
-	--aegis-accent-dim-10: var(--ap-hover);
-	--aegis-accent-dim-20: var(--ap-hover);
-	--ap-bg: #161617;
-	--ap-bg-2: #1f1f21;
-	--ap-line: #303033;
-	--ap-text: #f4f4f5;
-	--ap-muted: #a1a1aa;
-	--ap-hover: #2a2a2d;
-	--ap-track: #3f3f46;
-	--aegis-success-bg: #12351f;
-	--aegis-success-text: #8fdca8;
-	--aegis-success-border: #1f5c36;
-	--aegis-error-bg: #3b1515;
-	--aegis-error-text: #f8a5a5;
-	--aegis-error-border: #6b2626;
-	--aegis-warning-bg: #3a2d08;
-	--aegis-warning-text: #f2cf6b;
-	--aegis-warning-border: #6b5412;
-	--aegis-info-bg: #0f2a45;
-	--aegis-info-text: #9cc9f5;
-	--aegis-info-border: #1c4a78;
-	color-scheme: dark;
-}
-
-dialog.aad-dialog::backdrop {
-	background: rgb(0 0 0 / 55%);
-}
-
 dialog.aad-dialog :is(h2, h3, h4, label, legend, summary, strong, a:not(.button), .button-link) {
-	color: var(--ap-text);
+	color: var(--aegis-text);
 }
 
 dialog.aad-dialog small,
 dialog.aad-dialog .description {
-	color: var(--ap-muted);
+	color: var(--aegis-app-muted, var(--aegis-text-muted));
 }
 
 body:has(#aegis-ads-app.is-dark) dialog.aad-dialog input:not([type="checkbox"], [type="radio"]),
 body:has(#aegis-ads-app.is-dark) dialog.aad-dialog :is(select, textarea) {
-	border-color: var(--ap-line);
-	background-color: var(--ap-bg);
-	color: var(--ap-text);
+	border-color: var(--aegis-app-line, var(--aegis-border));
+	background-color: var(--aegis-app-bg, var(--aegis-surface));
+	color: var(--aegis-text);
 }
 
 .aad-onboarding{margin-bottom:var(--aegis-ui-space-4,16px)}
