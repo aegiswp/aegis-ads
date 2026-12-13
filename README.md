@@ -1,5 +1,12 @@
 # Aegis Ads
 
+[![CI](https://github.com/aegiswp/aegis-ads/actions/workflows/ci.yml/badge.svg)](https://github.com/aegiswp/aegis-ads/actions/workflows/ci.yml)
+[![Spelling](https://github.com/aegiswp/aegis-ads/actions/workflows/spelling.yml/badge.svg)](https://github.com/aegiswp/aegis-ads/actions/workflows/spelling.yml)
+[![CodeQL](https://github.com/aegiswp/aegis-ads/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/aegiswp/aegis-ads/actions/workflows/github-code-scanning/codeql)
+![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
+![Requires WordPress 7.0+](https://img.shields.io/badge/WordPress-7.0%2B-21759b)
+![Requires PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
+
 Ads add-on for the [Aegis block theme](https://github.com/aegiswp/aegis) and [Aegis free plugin](https://github.com/aegiswp/aegis-dash). Run your own image, text, HTML, and block ads, connect ad networks, place ads anywhere on the page, manage advertisers and sponsored posts, and see how every ad performs. [Aegis Pro](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/) unlocks the Pro features.
 
 **Canonical repository:** [github.com/aegiswp/aegis-ads](https://github.com/aegiswp/aegis-ads)
