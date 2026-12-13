@@ -2,20 +2,20 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-13T00:57:01+00:00\n"
 "Project-Id-Version: Aegis Ads 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/aegis-ads\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T22:34:53+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: aegis-ads\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: aegis-ads.php
+#: aegis-ads.php:3
 #: src/Sales/Privacy.php:60
 #: src/Sales/Privacy.php:75
 #: assets/admin/app.js:758
@@ -23,38 +23,38 @@ msgid "Aegis Ads"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: aegis-ads.php
+#: aegis-ads.php:4
 msgid "https://www.atmostfear-entertainment.com/aegis/plugin/"
 msgstr ""
 
 #. Description of the plugin
-#: aegis-ads.php
+#: aegis-ads.php:5
 msgid "Ads for Aegis sites — your own image, text, HTML, and block ads, ad networks (Google Ad Manager, AdSense, Media.net, Mediavine, Ezoic, Raptive, Broadstreet), placements, ads.txt, advertisers and campaigns, and Insights. Requires the Aegis theme and Aegis Dash."
 msgstr ""
 
 #. Author of the plugin
-#: aegis-ads.php
+#: aegis-ads.php:6
 msgid "Atmostfear Entertainment"
 msgstr ""
 
 #. Author URI of the plugin
-#: aegis-ads.php
+#: aegis-ads.php:7
 msgid "https://www.atmostfear-entertainment.com/"
 msgstr ""
 
-#: aegis-ads.php:106
+#: aegis-ads.php:107
 msgid "Documentation"
 msgstr ""
 
-#: aegis-ads.php:126
+#: aegis-ads.php:130
 msgid "Aegis Ads requires the Aegis theme and Aegis Dash. Activate both to use Aegis Ads. Your ads and settings are kept."
 msgstr ""
 
-#: aegis-ads.php:128
+#: aegis-ads.php:132
 msgid "Aegis Ads requires the Aegis theme. Activate it, or a child of it, to use Aegis Ads. Your ads and settings are kept."
 msgstr ""
 
-#: aegis-ads.php:130
+#: aegis-ads.php:134
 msgid "Aegis Ads requires Aegis Dash. Activate Aegis Dash to use Aegis Ads. Your ads and settings are kept."
 msgstr ""
 
@@ -510,7 +510,6 @@ msgstr ""
 msgid "Feed address: %s?token= followed by this token. The token is shown once, when it is created. Tick Regenerate and save to replace it."
 msgstr ""
 
-#. translators: %s: feed address
 #: src/Admin/SettingsPage.php:429
 msgid "Regenerate"
 msgstr ""
@@ -891,7 +890,7 @@ msgstr ""
 msgid "Ads Manager"
 msgstr ""
 
-#: src/Ads/PostType.php:84
+#: src/Ads/PostType.php:86
 #: src/Blocks/Registry.php:65
 #: src/Frontend/Debug.php:277
 #: assets/admin/app.js:49
@@ -903,7 +902,7 @@ msgstr ""
 msgid "Ads"
 msgstr ""
 
-#: src/Ads/PostType.php:85
+#: src/Ads/PostType.php:87
 #: src/Content/Transfer.php:383
 #: src/Insights/Report.php:38
 #: assets/admin/app.js:1751
@@ -911,43 +910,43 @@ msgstr ""
 msgid "Ad"
 msgstr ""
 
-#: src/Ads/PostType.php:86
+#: src/Ads/PostType.php:88
 #: assets/admin/app.js:900
 msgid "Add Ad"
 msgstr ""
 
-#: src/Ads/PostType.php:87
+#: src/Ads/PostType.php:89
 msgid "Edit Ad"
 msgstr ""
 
-#: src/Ads/PostType.php:88
+#: src/Ads/PostType.php:90
 msgid "New Ad"
 msgstr ""
 
-#: src/Ads/PostType.php:89
+#: src/Ads/PostType.php:91
 #: assets/admin/app.js:1169
 msgid "Search Ads"
 msgstr ""
 
-#: src/Ads/PostType.php:90
+#: src/Ads/PostType.php:92
 msgid "No ads found."
 msgstr ""
 
-#: src/Ads/PostType.php:91
+#: src/Ads/PostType.php:93
 msgid "Ad activated."
 msgstr ""
 
-#: src/Ads/PostType.php:92
+#: src/Ads/PostType.php:94
 msgid "Ad updated."
 msgstr ""
 
-#: src/Ads/PostType.php:122
+#: src/Ads/PostType.php:126
 #: assets/admin/app.js:52
 #: assets/admin/palette.js:16
 msgid "Advertisers"
 msgstr ""
 
-#: src/Ads/PostType.php:123
+#: src/Ads/PostType.php:127
 #: src/Insights/Report.php:41
 #: assets/admin/app.js:1362
 #: assets/admin/app.js:2999
@@ -957,11 +956,11 @@ msgstr ""
 msgid "Advertiser"
 msgstr ""
 
-#: src/Ads/PostType.php:140
+#: src/Ads/PostType.php:145
 msgid "Campaigns"
 msgstr ""
 
-#: src/Ads/PostType.php:141
+#: src/Ads/PostType.php:146
 #: src/Insights/Report.php:42
 #: assets/admin/app.js:1363
 #: assets/admin/app.js:3014
@@ -1539,16 +1538,16 @@ msgstr ""
 msgid "No campaign"
 msgstr ""
 
-#: src/Insights/Stats.php:594
+#: src/Insights/Stats.php:598
 msgid "Use real dates in the form YYYY-MM-DD."
 msgstr ""
 
-#: src/Insights/Stats.php:598
+#: src/Insights/Stats.php:602
 msgid "The start date must not be after the end date."
 msgstr ""
 
 #. translators: %d: number of days
-#: src/Insights/Stats.php:603
+#: src/Insights/Stats.php:607
 #, php-format
 msgid "The range can cover at most %d days."
 msgstr ""
@@ -2169,7 +2168,7 @@ msgstr ""
 #. translators: %s: placement name
 #: src/Rest/Controller.php:1191
 #: assets/admin/app.js:3754
-#, php-format,js-format
+#, js-format,php-format
 msgid "%s (copy)"
 msgstr ""
 
@@ -2229,6 +2228,14 @@ msgstr ""
 msgid "Type RESET to confirm."
 msgstr ""
 
+#: src/Rest/PrivatePostsController.php:76
+msgid "Sorry, you are not allowed to view ads."
+msgstr ""
+
+#: src/Rest/PrivateTermsController.php:63
+msgid "Sorry, you are not allowed to view advertisers."
+msgstr ""
+
 #: src/Sales/Bookings.php:117
 msgid "Waiting for review"
 msgstr ""
@@ -2271,7 +2278,7 @@ msgstr ""
 msgid "Your ad for %1$s is approved. It runs %2$s through %3$s."
 msgstr ""
 
-#. translators: %s: package name
+#. translators: 1: package name, 2: start date, 3: end date
 #: src/Sales/Bookings.php:692
 #, php-format
 msgid "Your ad for %s was not approved. The order is still open in the store so it can be refunded."
@@ -2317,7 +2324,7 @@ msgstr ""
 msgid "The ad from %1$s for %2$s is approved. It runs %3$s through %4$s."
 msgstr ""
 
-#. translators: 1: buyer, 2: package name
+#. translators: 1: buyer, 2: package name, 3: start date, 4: end date
 #: src/Sales/Bookings.php:730
 #, php-format
 msgid "The ad from %1$s for %2$s was not approved. Refund the order in the store."
@@ -5511,6 +5518,11 @@ msgstr ""
 #: blocks/ad/block.json
 msgctxt "block description"
 msgid "Show an ad or a group of ads. Without an ad it is a placeholder that only site managers see."
+msgstr ""
+
+#: blocks/ad/block.json
+msgctxt "block keyword"
+msgid "ad"
 msgstr ""
 
 #: blocks/ad/block.json

@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace Aegis\Ads\Ads;
 
+use Aegis\Ads\Rest\PrivatePostsController;
+use Aegis\Ads\Rest\PrivateTermsController;
 use function __;
 use function add_action;
 use function absint;
@@ -80,7 +82,7 @@ final class PostType {
 		register_post_type(
 			self::POST_TYPE,
 			array(
-				'labels'           => array(
+				'labels'                => array(
 					'name'           => __( 'Ads', 'aegis-ads' ),
 					'singular_name'  => __( 'Ad', 'aegis-ads' ),
 					'add_new_item'   => __( 'Add Ad', 'aegis-ads' ),
@@ -91,19 +93,21 @@ final class PostType {
 					'item_published' => __( 'Ad activated.', 'aegis-ads' ),
 					'item_updated'   => __( 'Ad updated.', 'aegis-ads' ),
 				),
-				'public'           => false,
-				'show_ui'          => true,
-				'show_in_menu'     => false,
-				'show_in_rest'     => true,
-				'rest_base'        => 'aegis-ads',
-				'capabilities'     => self::caps(),
-				'map_meta_cap'     => false,
-				'hierarchical'     => false,
-				'supports'         => array( 'title', 'editor', 'revisions', 'custom-fields' ),
-				'rewrite'          => false,
-				'query_var'        => false,
-				'can_export'       => true,
-				'delete_with_user' => false,
+				'public'                => false,
+				'show_ui'               => true,
+				'show_in_menu'          => false,
+				'show_in_rest'          => true,
+				'rest_base'             => 'aegis-ads',
+				// Core would otherwise let anyone read published ads, code and all.
+				'rest_controller_class' => PrivatePostsController::class,
+				'capabilities'          => self::caps(),
+				'map_meta_cap'          => false,
+				'hierarchical'          => false,
+				'supports'              => array( 'title', 'editor', 'revisions', 'custom-fields' ),
+				'rewrite'               => false,
+				'query_var'             => false,
+				'can_export'            => true,
+				'delete_with_user'      => false,
 			)
 		);
 
@@ -118,17 +122,18 @@ final class PostType {
 			self::ADVERTISER,
 			array( self::POST_TYPE ),
 			array(
-				'labels'       => array(
+				'labels'                => array(
 					'name'          => __( 'Advertisers', 'aegis-ads' ),
 					'singular_name' => __( 'Advertiser', 'aegis-ads' ),
 				),
-				'public'       => false,
-				'show_ui'      => false,
-				'show_in_rest' => true,
-				'rest_base'    => 'aegis-advertisers',
-				'hierarchical' => false,
-				'rewrite'      => false,
-				'capabilities' => $tax_caps,
+				'public'                => false,
+				'show_ui'               => false,
+				'show_in_rest'          => true,
+				'rest_base'             => 'aegis-advertisers',
+				'rest_controller_class' => PrivateTermsController::class,
+				'hierarchical'          => false,
+				'rewrite'               => false,
+				'capabilities'          => $tax_caps,
 			)
 		);
 
