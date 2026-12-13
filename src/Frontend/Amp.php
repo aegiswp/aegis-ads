@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace Aegis\Ads\Frontend;
 
 use Aegis\Ads\Ads\Ad;
+use Aegis\Ads\Ads\Renderer;
 use Aegis\Ads\Networks\Networks;
 use function add_filter;
 use function esc_attr;
