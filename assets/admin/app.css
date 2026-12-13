@@ -677,6 +677,26 @@ textarea.aegis-ui-input.aad-code {
 	font-size: 16px;
 }
 
+/* The kit's bar has no "working, length unknown" state. The upload sets an inline width, hence !important. */
+.aad-meter.is-indeterminate i {
+	width: 35% !important;
+	animation: aad-meter-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes aad-meter-slide {
+	0% { transform: translateX(-100%); }
+	100% { transform: translateX(290%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.aad-meter.is-indeterminate i {
+		width: 100% !important;
+		animation: none;
+		opacity: 0.5;
+	}
+}
+
 .aad-meter-text {
 	margin: 8px 0 0;
 	color: var(--aegis-ui-text-secondary, #646970);
