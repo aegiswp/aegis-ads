@@ -757,6 +757,15 @@
 			const dark = root.classList.contains( 'is-dark' );
 			const crumbs = [ __( 'Aegis Ads', 'aegis-ads' ), area.label, current.label ].filter( ( crumb, i, list ) => crumb !== list[ i - 1 ] );
 
+			const note = ! current.section && NOTES[ current.tab ];
+			// Aegis Dash offers a slot under its bar; without one the note stays in the page.
+			const slot = document.querySelector( '[data-aegis-note]' );
+
+			if ( slot ) {
+				slot.innerHTML = note ? `${ outline( 'info' ) }<p><strong>${ esc( note[ 0 ] ) }</strong> ${ esc( note[ 1 ] ) }</p>` : '';
+				slot.hidden = ! note;
+			}
+
 			return `<div class="aad-rail">
 					<span class="aad-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${ MARK }"/></svg></span>
 					${ all.map( ( a ) => `<button type="button" class="aad-tool${ a === area ? ' is-active' : '' }" ${ goTo( a.items[ 0 ] ) } aria-label="${ esc( a.label ) }" title="${ esc( a.label ) }">${ outline( a.key ) }</button>` ).join( '' ) }
@@ -769,7 +778,7 @@
 				<div class="aad-page">
 					<ol class="aad-crumbs">${ crumbs.map( ( crumb, i ) => `<li${ i === crumbs.length - 1 ? ' aria-current="page"' : '' }>${ esc( crumb ) }</li>` ).join( '' ) }</ol>
 					<h2 class="aad-title">${ esc( current.label ) }</h2>
-					${ ! current.section && NOTES[ current.tab ] ? `<div class="aad-banner">${ outline( 'info' ) }<div><strong>${ esc( NOTES[ current.tab ][ 0 ] ) }</strong><p>${ esc( NOTES[ current.tab ][ 1 ] ) }</p></div></div>` : '' }
+					${ ! slot && note ? `<div class="aad-banner">${ outline( 'info' ) }<div><strong>${ esc( note[ 0 ] ) }</strong><p>${ esc( note[ 1 ] ) }</p></div></div>` : '' }
 					${ content }
 				</div>`;
 		}
