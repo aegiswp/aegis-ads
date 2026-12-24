@@ -22,6 +22,7 @@ use function array_keys;
 use function array_filter;
 use function array_map;
 use function do_action;
+use function current_time;
 use function do_blocks;
 use function esc_attr;
 use function esc_html;
@@ -92,7 +93,16 @@ final class Renderer {
 			 * @param string               $placement Placement ID.
 			 * @param array<string, mixed> $context   Wrapper options.
 			 */
-			return (string) apply_filters( 'aegis_ads_render_group', '', substr( $reference, 6 ), $placement, $context );
+			$html  = (string) apply_filters( 'aegis_ads_render_group', '', substr( $reference, 6 ), $placement, $context );
+			$spare = (int) Settings::get( 'group_fallback' );
+
+			if ( $html === '' && $spare > 0 ) {
+				$ad = Ad::get( $spare );
+
+				return $ad ? self::render( $ad, $placement, $context ) : '';
+			}
+
+			return $html;
 		}
 
 		$id = absint( str_starts_with( $reference, 'ad:' ) ? substr( $reference, 3 ) : $reference );
@@ -109,6 +119,13 @@ final class Renderer {
 	private static array $shown = array();
 
 	/**
+	 * Campaign IDs that already have an ad on this request, with that ad's ID. Used by "one ad per campaign".
+	 *
+	 * @var array<int, int>
+	 */
+	private static array $campaigns = array();
+
+	/**
 	 * Whether an ad may be delivered now.
 	 *
 	 * @param array<string, mixed> $ad Ad.
@@ -122,8 +139,19 @@ final class Renderer {
 			return false;
 		}
 
+		$now = current_time( 'Y-m-d\TH:i' );
+
+		if ( (string) $ad['start'] !== '' && $now < $ad['start'] ) {
+			return false;
+		}
+
+		// A date-only end runs to the end of that day.
+		if ( (string) $ad['end'] !== '' && $now > ( strlen( (string) $ad['end'] ) === 10 ? $ad['end'] . 'T23:59' : $ad['end'] ) ) {
+			return false;
+		}
+
 		/**
-		 * Filters whether an ad is delivered (Aegis Pro adds schedules and countries).
+		 * Filters whether an ad is delivered (Aegis Pro adds day and hour schedules, countries and caps).
 		 *
 		 * @param bool                 $deliver Whether to deliver.
 		 * @param array<string, mixed> $ad      Ad.
@@ -177,6 +205,21 @@ final class Renderer {
 	 */
 	public static function claim( array $ad ): void {
 		self::$shown[ (int) $ad['id'] ] = true;
+
+		if ( (int) $ad['campaign'] > 0 ) {
+			self::$campaigns[ (int) $ad['campaign'] ] ??= (int) $ad['id'];
+		}
+	}
+
+	/**
+	 * Whether another ad of this ad's campaign is already on the page and the site asks for one per campaign.
+	 *
+	 * @param array<string, mixed> $ad Ad.
+	 */
+	private static function campaign_taken( array $ad ): bool {
+		$campaign = (int) ( $ad['campaign'] ?? 0 );
+
+		return $campaign > 0 && ( self::$campaigns[ $campaign ] ?? (int) $ad['id'] ) !== (int) $ad['id'] && Settings::enabled( 'one_per_campaign' );
 	}
 
 	/**
@@ -238,7 +281,7 @@ final class Renderer {
 		$held         = ! self::deliverable( $ad );
 		$creative     = '';
 
-		if ( ! $held && $live && ( $ad['once'] ?? '0' ) === '1' && isset( self::$shown[ $id ] ) ) {
+		if ( ! $held && $live && ( ( ( $ad['once'] ?? '0' ) === '1' && isset( self::$shown[ $id ] ) ) || self::campaign_taken( $ad ) ) ) {
 			$held = true;
 		}
 
@@ -319,6 +362,13 @@ final class Renderer {
 			$classes[] = 'aegis-ad--' . $ad['network'];
 		}
 
+		$cover = self::cover( $ad, $creative );
+
+		if ( $cover !== '' ) {
+			$classes[] = 'aegis-ad--link';
+			$creative .= $cover;
+		}
+
 		if ( ! empty( $context['align'] ) ) {
 			$classes[] = 'align' . sanitize_html_class( (string) $context['align'] );
 		}
@@ -354,6 +404,10 @@ final class Renderer {
 
 		if ( ( $ad['once'] ?? '0' ) === '1' ) {
 			$attributes['data-once'] = '1';
+		}
+
+		if ( (int) $ad['campaign'] > 0 && Settings::enabled( 'one_per_campaign' ) ) {
+			$attributes['data-campaign'] = (string) $ad['campaign'];
 		}
 
 		if ( ! empty( $context['margin'] ) ) {
@@ -627,6 +681,40 @@ final class Renderer {
 			esc_attr( self::rel( $ad ) ),
 			$ad['new_tab'] === '1' ? ' target="_blank"' : '',
 			$inner
+		);
+	}
+
+	/**
+	 * A link laid over a code or block ad so the whole ad is clickable, for ads that opt in.
+	 *
+	 * The address is the ad's own link, or else the first link in the creative. It stays out of the tab order and
+	 * the accessibility tree, because the creative already holds a link for them, and a click on it counts like any
+	 * other click inside the ad.
+	 *
+	 * @param array<string, mixed> $ad       Ad.
+	 * @param string               $creative Creative markup.
+	 * @return string Link markup, or an empty string when the ad did not opt in or has no address.
+	 */
+	private static function cover( array $ad, string $creative ): string {
+		if ( ( $ad['link_all'] ?? '0' ) !== '1' || ! in_array( $ad['type'], array( 'html', 'block' ), true ) ) {
+			return '';
+		}
+
+		$href = (string) $ad['url'] !== '' ? self::href( $ad ) : '';
+
+		if ( $href === '' && preg_match( '#<a\b[^>]*?\shref=(["\'])(.*?)\1#is', $creative, $found ) ) {
+			$href = html_entity_decode( $found[2] );
+		}
+
+		if ( $href === '' ) {
+			return '';
+		}
+
+		return sprintf(
+			'<a class="aegis-ad__cover" href="%s" rel="%s"%s tabindex="-1" aria-hidden="true"></a>',
+			esc_url( $href ),
+			esc_attr( self::rel( $ad ) ),
+			( $ad['new_tab'] ?? '1' ) === '1' ? ' target="_blank"' : ''
 		);
 	}
 

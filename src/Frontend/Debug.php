@@ -49,13 +49,6 @@ final class Debug {
 	private const ANCHOR = 'aegis-ads-debug';
 
 	/**
-	 * Counts for the admin bar title.
-	 *
-	 * @var array{shown: int, total: int}|null
-	 */
-	private ?array $summary = null;
-
-	/**
 	 * Register hooks.
 	 */
 	public function init(): void {

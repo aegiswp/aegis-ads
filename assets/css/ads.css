@@ -23,6 +23,17 @@
 }
 
 /* A slot the network left empty: the display rule above would otherwise beat the hidden attribute. */
+.aegis-ad--link .aegis-ad__inner {
+	position: relative;
+}
+
+/* Covers the creative so the whole ad is one link; the creative's own link still serves keyboards and readers. */
+.aegis-ad__cover {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
 .aegis-ad[hidden] {
 	display: none !important;
 }

@@ -6,6 +6,7 @@ namespace AegisAds\Tests\Unit\Serving;
 use Aegis\Ads\Ads\Renderer;
 use Aegis\Ads\Networks\Networks;
 use AegisTests\Framework\Wp;
+use AegisAds\Tests\Support\RestState;
 use AegisAds\Tests\Support\ServingState;
 use AegisAds\Tests\Support\ServingTestCase;
 use ReflectionProperty;
@@ -113,6 +114,94 @@ final class RendererTest extends ServingTestCase {
 		$this->assertStringContainsString( '<style>a{}', $html );
 	}
 
+	private function linked( array $extra, string $creative = '<a href="https://first.example/?a=1&amp;b=2">Go</a>' ): string {
+		$ad = array_merge( \Aegis\Ads\Ads\Ad::defaults(), array( 'id' => 9, 'type' => 'html', 'link_all' => '1' ), $extra );
+
+		return Renderer::wrap( $ad, $creative, 'manual' );
+	}
+
+	public function test_a_whole_ad_link_uses_the_first_link_when_no_address_is_set(): void {
+		$html = $this->linked( array() );
+
+		$this->assertStringContainsString( 'aegis-ad--link', $html );
+		$this->assertStringContainsString( '<a class="aegis-ad__cover" href="https://first.example/?a=1&amp;b=2" rel="noopener sponsored" target="_blank" tabindex="-1" aria-hidden="true"></a>', $html );
+	}
+
+	public function test_a_whole_ad_link_prefers_the_ads_own_address_and_tab_setting(): void {
+		$html = $this->linked( array( 'url' => 'https://own.example/', 'new_tab' => '0', 'sponsored' => '0' ) );
+
+		$this->assertStringContainsString( 'href="https://own.example/" rel="noopener" tabindex="-1"', $html );
+		$this->assertStringNotContainsString( 'target="_blank"', $html );
+	}
+
+	public function test_no_cover_without_the_option_an_address_or_a_code_or_block_ad(): void {
+		$this->assertStringNotContainsString( 'aegis-ad__cover', $this->linked( array( 'link_all' => '0' ) ) );
+		$this->assertStringNotContainsString( 'aegis-ad__cover', $this->linked( array(), '<p>No link here</p>' ) );
+		$this->assertStringNotContainsString( 'aegis-ad__cover', $this->linked( array( 'type' => 'text' ) ) );
+	}
+
+	private function one_per_campaign( bool $on ): void {
+		( new ReflectionProperty( \Aegis\Ads\Settings::class, 'cache' ) )->setValue( null, array_merge( \Aegis\Ads\Settings::defaults(), array( 'label' => '0', 'one_per_campaign' => $on ? '1' : '0' ) ) );
+		ServingState::ad( 1, array( 'type' => 'html', 'html' => '<b>ONE</b>', 'campaign' => 5 ) );
+		ServingState::ad( 2, array( 'type' => 'html', 'html' => '<b>TWO</b>', 'campaign' => 5 ) );
+		ServingState::ad( 3, array( 'type' => 'html', 'html' => '<b>THREE</b>', 'campaign' => 6 ) );
+		ServingState::ad( 4, array( 'type' => 'html', 'html' => '<b>FOUR</b>', 'campaign' => 5, 'fallback' => 3 ) );
+	}
+
+	public function test_a_second_ad_of_the_same_campaign_steps_aside_when_asked(): void {
+		$this->one_per_campaign( true );
+
+		$first  = Renderer::render( \Aegis\Ads\Ads\Ad::get( 1 ), 'a' );
+		$again  = Renderer::render( \Aegis\Ads\Ads\Ad::get( 1 ), 'b' );
+		$second = Renderer::render( \Aegis\Ads\Ads\Ad::get( 2 ), 'b' );
+		$other  = Renderer::render( \Aegis\Ads\Ads\Ad::get( 3 ), 'b' );
+
+		$this->assertStringContainsString( 'data-campaign="5"', $first );
+		$this->assertStringContainsString( 'ONE', $again, 'The same ad may repeat; only another ad of the campaign is held back.' );
+		$this->assertSame( '', $second );
+		$this->assertStringContainsString( 'THREE', $other );
+	}
+
+	public function test_a_held_campaign_ad_hands_over_to_its_fallback(): void {
+		$this->one_per_campaign( true );
+		Renderer::render( \Aegis\Ads\Ads\Ad::get( 1 ), 'a' );
+
+		$html = Renderer::render( \Aegis\Ads\Ads\Ad::get( 4 ), 'b' );
+
+		$this->assertStringContainsString( 'THREE', $html );
+		$this->assertStringNotContainsString( 'FOUR', $html );
+	}
+
+	public function test_campaigns_do_not_interfere_by_default(): void {
+		$this->one_per_campaign( false );
+
+		$first  = Renderer::render( \Aegis\Ads\Ads\Ad::get( 1 ), 'a' );
+		$second = Renderer::render( \Aegis\Ads\Ads\Ad::get( 2 ), 'b' );
+
+		$this->assertStringContainsString( 'TWO', $second );
+		$this->assertStringNotContainsString( 'data-campaign', $first );
+	}
+
+	private function group_fallback( int $id, bool $group_html ): void {
+		( new ReflectionProperty( \Aegis\Ads\Settings::class, 'cache' ) )->setValue( null, array_merge( \Aegis\Ads\Settings::defaults(), array( 'label' => '0', 'group_fallback' => $id ) ) );
+		ServingState::ad( 8, array( 'type' => 'html', 'html' => '<b>SPARE</b>' ) );
+		Wp::$filter_results['aegis_ads_render_group'] = $group_html ? '<div>GROUP</div>' : '';
+	}
+
+	public function test_an_empty_group_shows_the_fallback_ad(): void {
+		$this->group_fallback( 8, false );
+
+		$this->assertStringContainsString( 'SPARE', Renderer::for_reference( 'group:g_x', 'manual' ) );
+	}
+
+	public function test_a_group_with_output_keeps_it_and_no_fallback_means_nothing(): void {
+		$this->group_fallback( 8, true );
+		$this->assertSame( '<div>GROUP</div>', Renderer::for_reference( 'group:g_x', 'manual' ) );
+
+		$this->group_fallback( 0, false );
+		$this->assertSame( '', Renderer::for_reference( 'group:g_x', 'manual' ) );
+	}
+
 	public function test_amazon_links_get_the_tag_once(): void {
 		$this->amazon_tag( 'mysite-20' );
 
@@ -150,5 +239,21 @@ final class RendererTest extends ServingTestCase {
 		$this->assertSame( 'https://example.test/?aegis_go=7', Renderer::href( array( 'id' => 7, 'cloak' => '1', 'url' => 'https://www.amazon.com/dp/B00' ) ) );
 		$this->assertSame( 'noopener sponsored nofollow', Renderer::rel( array( 'sponsored' => '1', 'nofollow' => '1' ) ) );
 		$this->assertSame( 'noopener', Renderer::rel( array( 'sponsored' => '0' ) ) );
+	}
+
+	public function test_an_ad_is_held_back_before_its_start_and_after_its_end(): void {
+		$ad = static fn ( array $extra ): array => array_merge( array( 'status' => 'publish', 'type' => 'html' ), $extra );
+
+		$today            = RestState::$today;
+		RestState::$today = '2026-06-15 12:00';
+
+		$this->assertTrue( Renderer::deliverable( $ad( array( 'start' => '', 'end' => '' ) ) ) );
+		$this->assertFalse( Renderer::deliverable( $ad( array( 'start' => '2026-06-15T12:01', 'end' => '' ) ) ), 'Not started yet.' );
+		$this->assertTrue( Renderer::deliverable( $ad( array( 'start' => '2026-06-15T12:00', 'end' => '' ) ) ), 'Starts this minute.' );
+		$this->assertFalse( Renderer::deliverable( $ad( array( 'start' => '', 'end' => '2026-06-15T11:59' ) ) ), 'Already ended.' );
+		$this->assertTrue( Renderer::deliverable( $ad( array( 'start' => '', 'end' => '2026-06-15' ) ) ), 'A date-only end runs to the end of that day.' );
+		$this->assertFalse( Renderer::deliverable( $ad( array( 'start' => '', 'end' => '2026-06-14' ) ) ), 'The day after a date-only end.' );
+
+		RestState::$today = $today;
 	}
 }

@@ -37,7 +37,10 @@
 			"dealerdirect/phpcodesniffer-composer-installer": true
 		},
 		"sort-packages": true,
-		"github-protocols": ["https"]
+		"github-protocols": ["https"],
+		"platform": {
+			"php": "8.1.0"
+		}
 	},
 	"scripts": {
 		"standards:check": "phpcs",

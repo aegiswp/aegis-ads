@@ -205,6 +205,10 @@ final class Advertisers {
 		$name = sanitize_text_field( (string) ( $input['name'] ?? '' ) );
 
 		if ( $id ) {
+			if ( ! get_term( $id, $taxonomy ) instanceof WP_Term ) {
+				return new WP_Error( 'aegis_ads_not_found', __( 'That item no longer exists.', 'aegis-ads' ), array( 'status' => 404 ) );
+			}
+
 			$result = $name !== '' ? wp_update_term( $id, $taxonomy, array( 'name' => $name ) ) : array( 'term_id' => $id );
 		} else {
 			if ( $name === '' ) {

@@ -106,6 +106,21 @@ final class EngineTest extends ServingTestCase {
 		$this->assertSame( array( 'div', 'p', 'figure', 'h2', 'img', 'p' ), $names, 'An img inside a figure is not an element of its own.' );
 	}
 
+	public function test_awkward_markup_still_counts_the_right_elements(): void {
+		$cases = array(
+			'a greater-than sign in an attribute' => array( '<p data-x="a>b">One</p><p>Two</p>', array( 'p', 'p' ) ),
+			'a greater-than sign in an image alt' => array( '<figure><img alt="a > b" src="x.jpg"></figure><p>Two</p>', array( 'figure', 'p' ) ),
+			'a tag inside a comment'              => array( '<!-- <p>fake</p> --><p>One</p>', array( 'p' ) ),
+			'a tag inside a script'               => array( '<script>var a="<p>x</p>";</script><p>One</p>', array( 'script', 'p' ) ),
+			'a self-closing tag'                  => array( '<p>One</p><hr/><p>Two</p>', array( 'p', 'hr', 'p' ) ),
+			'upper-case tags'                     => array( '<P>One</P><P>Two</P>', array( 'p', 'p' ) ),
+		);
+
+		foreach ( $cases as $label => [ $html, $expected ] ) {
+			$this->assertSame( $expected, array_column( Engine::top_level( $html ), 0 ), $label );
+		}
+	}
+
 	public function test_offsets_cut_the_markup_at_element_boundaries(): void {
 		$html = '<p>a</p><h3>t</h3>';
 

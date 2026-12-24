@@ -86,6 +86,8 @@ final class Settings {
 			'max_height'                 => '1',
 			'max_height_value'           => 600,
 			'placeholders'               => '1',
+			'one_per_campaign'           => '0',
+			'group_fallback'             => 0,
 			'hide_roles'                 => array(),
 			// Consent.
 			'consent'                    => 'off',

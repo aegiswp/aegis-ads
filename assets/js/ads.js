@@ -489,14 +489,21 @@
 	 * ------------------------------------------------------------------ */
 
 	const onceShown = new Set();
+	const campaignShown = new Map();
 
 	function onceBlocks( ad ) {
-		return ad.dataset.once === '1' && onceShown.has( ad.dataset.aegisAd );
+		const taken = campaignShown.get( ad.dataset.campaign );
+
+		return ( ad.dataset.once === '1' && onceShown.has( ad.dataset.aegisAd ) ) || ( taken !== undefined && taken !== ad.dataset.aegisAd );
 	}
 
 	function rememberOnce( ad ) {
 		if ( ad.dataset.once === '1' ) {
 			onceShown.add( ad.dataset.aegisAd );
+		}
+
+		if ( ad.dataset.campaign && ! campaignShown.has( ad.dataset.campaign ) ) {
+			campaignShown.set( ad.dataset.campaign, ad.dataset.aegisAd );
 		}
 	}
 

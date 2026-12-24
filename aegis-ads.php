@@ -56,7 +56,10 @@ const DOCS_URL   = 'https://www.atmostfear-entertainment.com/docs/aegis/plugins/
 require_once DIR . 'src/autoload.php';
 
 // Updates from GitHub releases (Update URI header), even while Aegis Dash is inactive.
-( new Admin\GitHubUpdater() )->init();
+// The WordPress.org package leaves the class out, and WordPress.org supplies its updates.
+if ( class_exists( __NAMESPACE__ . '\\Admin\\GitHubUpdater' ) ) {
+	( new Admin\GitHubUpdater() )->init();
+}
 
 add_filter( 'plugin_row_meta', __NAMESPACE__ . '\\plugin_row_meta', 10, 2 );
 

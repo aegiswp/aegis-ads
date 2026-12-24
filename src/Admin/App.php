@@ -193,11 +193,12 @@ final class App {
 		}
 
 		// Shared admin UI kit (frame, cards, stat tiles, menus), shipped with Aegis 1.0.3+.
-		$ui = wp_script_is( 'aegis-admin-ui', 'registered' ) ? array( 'aegis-admin-ui' ) : array();
+		$ui     = wp_script_is( 'aegis-admin-ui', 'registered' ) ? array( 'aegis-admin-ui' ) : array();
+		$styles = wp_style_is( 'aegis-dash-ui', 'registered' ) ? array( 'aegis-dash-ui' ) : $ui; // Aegis Dash before 1.2 has only the older handle.
 
 		wp_enqueue_media();
 		// The app's own CSS and JS print inline: ad blockers block URLs that contain "ads", which left this screen on "Loading Ads Manager…".
-		Assets::enqueue_inline_style( 'aegis-ads-app', 'assets/admin/app.css', array_merge( $ui, array( 'dashicons' ) ) );
+		Assets::enqueue_inline_style( 'aegis-ads-app', 'assets/admin/app.css', array_merge( $styles, array( 'dashicons' ) ) );
 		wp_enqueue_style( 'aegis-ads', plugins_url( 'assets/css/ads.css', \Aegis\Ads\FILE ), array(), Assets::version( 'assets/css/ads.css' ) );
 		Assets::enqueue_inline_script( 'aegis-ads-app', 'assets/admin/app.js', array_merge( $ui, array( 'wp-api-fetch', 'wp-i18n' ) ) );
 		wp_set_script_translations( 'aegis-ads-app', 'aegis-ads', \Aegis\Ads\DIR . 'languages' );
@@ -237,6 +238,7 @@ final class App {
 			'patternsUrl'    => admin_url( 'site-editor.php?path=%2Fpatterns' ),
 			'canPhp'         => \Aegis\Ads\Ads\Ad::can_manage_php(),
 			'canAdminister'  => current_user_can( 'manage_options' ),
+			'canManage'      => current_user_can( \Aegis\Ads\Ads\Capabilities::CAP ),
 			'unfiltered'     => current_user_can( 'unfiltered_html' ),
 			'phpAllowed'     => \Aegis\Ads\Ads\Ad::can_manage_php(),
 			'exportUrl'      => admin_url( 'admin-post.php?action=aegis_ads_export&_wpnonce=' . wp_create_nonce( 'aegis_ads_export' ) ),

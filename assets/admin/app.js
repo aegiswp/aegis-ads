@@ -51,7 +51,7 @@
 			[ 'networks', __( 'Networks', 'aegis-ads' ), 'networking', false, false ],
 			[ 'advertisers', __( 'Advertisers', 'aegis-ads' ), 'businessperson', false, false ],
 			[ 'insights', __( 'Insights', 'aegis-ads' ), 'chart-bar', false, false ],
-			[ 'groups', __( 'Groups', 'aegis-ads' ), 'randomize', true, true ],
+			[ 'groups', __( 'Groups', 'aegis-ads' ), 'randomize', false, false ],
 			[ 'packages', __( 'Packages', 'aegis-ads' ), 'cart', true, true ],
 		];
 		const SIDEBAR = [ 'ads', 'placements', 'groups', 'advertisers' ];
@@ -269,7 +269,7 @@
 				options.push( { group: __( 'Ads', 'aegis-ads' ), options: ads } );
 			}
 
-			if ( config.pro && state.data.groups.length ) {
+			if ( state.data.groups.length ) {
 				options.push( { group: __( 'Groups', 'aegis-ads' ), options: state.data.groups.map( ( g ) => ( { value: 'group:' + g.id, label: g.name } ) ) } );
 			}
 
@@ -440,7 +440,7 @@
 				state.insights.data = data.insights;
 			}
 
-			if ( config.canAdminister && data.setup && data.setup.done !== '1' ) {
+			if ( config.canManage && data.setup && data.setup.done !== '1' ) {
 				state.onboarding = state.onboarding || newSetupView();
 			}
 
@@ -882,12 +882,12 @@
 				state.section = 'general';
 			}
 
-			const wide = ! SIDEBAR.includes( state.tab ) || ( state.tab === 'groups' && ! config.pro );
+			const wide = ! SIDEBAR.includes( state.tab );
 
 			parkSettings();
 
 			// Every tool here is refused to the Ads Manager role, so the role gets no Tools menu.
-			const tools = ! config.canAdminister ? '' : ui.menu( {
+			const tools = ! config.canManage ? '' : ui.menu( {
 				label: __( 'Tools', 'aegis-ads' ),
 				icon: 'admin-tools',
 				items: [
@@ -962,7 +962,7 @@
 			}
 
 			// Only administrators can save ads.txt, so for everyone else it is read-only.
-			if ( state.tab === 'adstxt' && ! config.canAdminister ) {
+			if ( state.tab === 'adstxt' && ! config.canManage ) {
 				const grid = canvas.querySelector( '.aad-adstxt' );
 				canvas.querySelector( '[data-action="adstxt-save"]' )?.remove();
 				grid?.querySelectorAll( 'input, textarea, select, button' ).forEach( ( field ) => {
@@ -1063,7 +1063,7 @@
 			return `
 				${ state.onboarding ? '<section class="aegis-ui-card aegis-ui-card--wide aad-onboarding" data-onboarding tabindex="-1"></section>' : '' }
 				${
-					d.ads.length || state.onboarding || ! config.canAdminister
+					d.ads.length || state.onboarding || ! config.canManage
 						? ''
 						: `<section class="aegis-ui-card aegis-ui-card--wide"><div class="aegis-ui-card-head"><div><h3>${ icon( 'upload' ) } ${ esc( __( 'Start with Ads', 'aegis-ads' ) ) }</h3><p>${ esc( __( 'Import sample ads, or bring a backup from another site.', 'aegis-ads' ) ) }</p></div></div><div class="aegis-ui-card-body">${ startChoices() }</div></section>`
 				}
@@ -1080,7 +1080,7 @@
 					</section>
 					<section class="aegis-ui-card">
 						<div class="aegis-ui-card-head"><div><h3>${ icon( 'yes-alt' ) } ${ esc( __( 'Onboarding', 'aegis-ads' ) ) }</h3><p>${ esc( sprintf( /* translators: 1: steps done, 2: steps in total */ __( '%1$d of %2$d steps done.', 'aegis-ads' ), tracked.filter( ( [ done ] ) => done ).length, tracked.length ) ) }</p></div>${
-							config.canAdminister ? `<button type="button" class="button aegis-ui-btn" data-action="setup">${ esc( __( 'Setup Wizard', 'aegis-ads' ) ) }</button>` : ''
+							config.canManage ? `<button type="button" class="button aegis-ui-btn" data-action="setup">${ esc( __( 'Setup Wizard', 'aegis-ads' ) ) }</button>` : ''
 						}</div>
 						<div class="aegis-ui-card-body"><ol class="aegis-ui-steps">${ steps
 							.map(
@@ -1140,7 +1140,7 @@
 			if ( ! all.length ) {
 				if ( ! state.data.ads.length ) {
 					return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'megaphone' ) }</div><h2>${ esc( __( 'Create Your First Ad', 'aegis-ads' ) ) }</h2><p>${ esc(
-						config.canAdminister ? __( 'Import sample ads, import a backup, or pick an ad type in the panel on the right.', 'aegis-ads' ) : __( 'Pick an ad type in the panel on the right.', 'aegis-ads' )
+						config.canManage ? __( 'Import sample ads, import a backup, or pick an ad type in the panel on the right.', 'aegis-ads' ) : __( 'Pick an ad type in the panel on the right.', 'aegis-ads' )
 					) }</p>${ startChoices() }</div>`;
 				}
 
@@ -1230,6 +1230,13 @@
 				body += '<div style="height:12px"></div>';
 			}
 
+			if ( a.type === 'html' || a.type === 'block' ) {
+				body += check( 'link_all', a.link_all, __( 'Make the Whole Ad a Link', 'aegis-ads' ) );
+				body += field( __( 'Link', 'aegis-ads' ), input( 'url', a.url, 'type="url" placeholder="https://"' ), __( 'Leave empty to use the first link in the ad. Opens in a new tab and is marked as sponsored, as set below.', 'aegis-ads' ) );
+				body += check( 'new_tab', a.new_tab, __( 'Open in a New Tab', 'aegis-ads' ) );
+				body += check( 'sponsored', a.sponsored, __( 'Mark the link as sponsored (rel="sponsored")', 'aegis-ads' ) );
+			}
+
 			if ( a.type === 'html' ) {
 				body += field( __( 'Ad Code', 'aegis-ads' ), textarea( 'html', a.html, 'class="aegis-ui-input aad-code" spellcheck="false"' ), __( 'HTML and scripts from an ad server, affiliate program, or sponsor. It runs as is on your site.', 'aegis-ads' ) );
 			}
@@ -1285,14 +1292,19 @@
 			const advertisers = [ { value: '0', label: __( 'None (House Ad)', 'aegis-ads' ) }, ...state.data.advertisers.map( ( x ) => ( { value: x.id, label: x.name } ) ) ];
 			const campaignOptions = [ { value: '0', label: __( 'No Campaign', 'aegis-ads' ) }, ...campaigns.map( ( c ) => ( { value: c.id, label: c.name } ) ) ];
 
-			const delivery = `
-				<details class="aad-fieldset${ config.pro ? '' : ' is-locked' }"${ a.start || a.end || Number( a.cap_session ) || Number( a.cap_day ) || a.countries ? ' open' : '' }>
-					<summary>${ esc( __( 'Schedule & Delivery', 'aegis-ads' ) ) }${ proBadge() }</summary>
-					${ proLock( __( 'Schedules, places, visitor rules, frequency caps, and delivery limits come with Aegis Pro.', 'aegis-ads' ) ) }
+			const schedule = `
+				<details class="aad-fieldset"${ a.start || a.end ? ' open' : '' }>
+					<summary>${ esc( __( 'Schedule', 'aegis-ads' ) ) }</summary>
 					<div class="aad-field-row">
 						${ field( __( 'Start', 'aegis-ads' ), input( 'start', a.start, 'type="datetime-local"' ) ) }
 						${ field( __( 'End', 'aegis-ads' ), input( 'end', a.end, 'type="datetime-local"' ) ) }
 					</div>
+				</details>`;
+
+			const delivery = `
+				<details class="aad-fieldset${ config.pro ? '' : ' is-locked' }"${ Number( a.cap_session ) || Number( a.cap_day ) || a.countries ? ' open' : '' }>
+					<summary>${ esc( __( 'Delivery', 'aegis-ads' ) ) }${ proBadge() }</summary>
+					${ proLock( __( 'Places, visitor rules, frequency caps, and delivery limits come with Aegis Pro.', 'aegis-ads' ) ) }
 					<div class="aad-field-row">
 						${ field( __( 'Max per Visit', 'aegis-ads' ), input( 'cap_session', a.cap_session || '', 'type="number" min="0" placeholder="∞"' ) ) }
 						${ field( __( 'Max per Day', 'aegis-ads' ), input( 'cap_day', a.cap_day || '', 'type="number" min="0" placeholder="∞"' ) ) }
@@ -1370,6 +1382,7 @@
 				${ body }
 				${ field( __( 'Advertiser', 'aegis-ads' ), selectBox( 'advertiser', a.advertiser, advertisers, 'data-rerender="1"' ) ) }
 				${ field( __( 'Campaign', 'aegis-ads' ), selectBox( 'campaign', a.campaign, campaignOptions ) ) }
+				${ schedule }
 				${ delivery }
 				${ field(
 					__( 'Fallback', 'aegis-ads' ),
@@ -2031,6 +2044,8 @@
 			}
 		}
 
+		const groupModes = () => ( config.pro ? modeLabels() : { weighted: modeLabels().weighted } );
+
 		const modeLabels = () => ( {
 			weighted: __( 'Weighted Rotation', 'aegis-ads' ),
 			ordered: __( 'Rotate in Order', 'aegis-ads' ),
@@ -2038,12 +2053,6 @@
 		} );
 
 		function groupsView() {
-			if ( ! config.pro ) {
-				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'randomize' ) }</div><h2>${ esc( __( 'Rotation and A/B Tests', 'aegis-ads' ) ) }${ proBadge() }</h2><p>${ esc(
-					__( 'Group ads to rotate them by weight or in order, or run an A/B test that switches to the ad with the best click-through rate once each variant has enough impressions.', 'aegis-ads' )
-				) }</p><a class="button button-primary aegis-ui-btn" href="${ esc( config.licenseUrl ) }">${ esc( __( 'Get Aegis Pro', 'aegis-ads' ) ) }</a></div>`;
-			}
-
 			const groups = scopedGroups( state.data.groups );
 
 			if ( ! state.data.groups.length ) {
@@ -2085,7 +2094,7 @@
 			return `
 				<div class="aegis-ui-item-head">${ icon( 'randomize' ) }<strong>${ esc( __( 'Group', 'aegis-ads' ) ) }</strong></div>
 				${ field( __( 'Name', 'aegis-ads' ), input( 'name', g.name ) ) }
-				<div class="aegis-ui-field"><span>${ esc( __( 'Mode', 'aegis-ads' ) ) }</span>${ segmented( 'mode', g.mode, Object.entries( modeLabels() ) ) }<small>${ esc(
+				<div class="aegis-ui-field"><span>${ esc( __( 'Mode', 'aegis-ads' ) ) }</span>${ segmented( 'mode', g.mode, Object.entries( groupModes() ) ) }<small>${ esc(
 					g.mode === 'ab'
 						? __( 'Each visitor keeps seeing one variant. The test ends on its own when every variant reaches the minimum impressions: the best click-through rate wins.', 'aegis-ads' )
 						: g.mode === 'ordered'
@@ -2160,8 +2169,8 @@
 		}
 
 		function startChoices() {
-			// Sample ads and imports are for administrators.
-			if ( ! config.canAdminister ) {
+			// Sample ads and imports are for ad managers.
+			if ( ! config.canManage ) {
 				return '';
 			}
 
@@ -2869,7 +2878,7 @@
 			const importer = key === 'adsense' || key === 'gam'
 				? `<details class="aad-fieldset" open><summary>${ esc( __( 'Import Units', 'aegis-ads' ) ) }</summary>
 					<p class="aegis-ui-muted">${ esc( __( 'Paste one unit per line, or connect Google and leave this empty to import the account. AdSense wants the slot id. Ad Manager wants the unit path. New ads are paused.', 'aegis-ads' ) ) }</p>
-					${ config.canAdminister ? `${ field( __( 'Google Client ID', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_id" value="${ esc( google.client_id || '' ) }">` ) }${ field( __( 'Google Client Secret', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_secret" type="password" placeholder="${ esc( google.has_secret ? '••••' : '' ) }">`, __( 'The redirect URI in Google Cloud is this Advertising screen with &aegis_google=callback.', 'aegis-ads' ) ) }<p><button type="button" class="button" data-google-connect>${ esc( google.connected ? __( 'Reconnect Google', 'aegis-ads' ) : __( 'Connect Google', 'aegis-ads' ) ) }</button></p>` : '' }
+					${ config.canManage ? `${ field( __( 'Google Client ID', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_id" value="${ esc( google.client_id || '' ) }">` ) }${ field( __( 'Google Client Secret', 'aegis-ads' ), `<input class="aegis-ui-input" name="google_client_secret" type="password" placeholder="${ esc( google.has_secret ? '••••' : '' ) }">`, __( 'The redirect URI in Google Cloud is this Advertising screen with &aegis_google=callback.', 'aegis-ads' ) ) }<p><button type="button" class="button" data-google-connect>${ esc( google.connected ? __( 'Reconnect Google', 'aegis-ads' ) : __( 'Connect Google', 'aegis-ads' ) ) }</button></p>` : '' }
 					${ field( __( 'Units', 'aegis-ads' ), `<textarea class="aegis-ui-input aad-code" name="import_units" rows="4" spellcheck="false"></textarea>` ) }
 					<p><button type="button" class="button" data-import-units>${ esc( __( 'Import', 'aegis-ads' ) ) }</button></p>
 				</details>`
@@ -3358,7 +3367,8 @@
 
 			if ( state.tab === 'groups' ) {
 				return `${ hint( __( 'A group rotates several ads in one place.', 'aegis-ads' ) ) }
-					<div class="aegis-ui-palette">${ Object.entries( modeLabels() ).map( ( [ mode, label ] ) => item( 'new-group', mode === 'ab' ? 'chart-pie' : 'randomize', label, `data-mode="${ mode }"` ) ).join( '' ) }</div>`;
+					<div class="aegis-ui-palette">${ Object.entries( groupModes() ).map( ( [ mode, label ] ) => item( 'new-group', mode === 'ab' ? 'chart-pie' : 'randomize', label, `data-mode="${ mode }"` ) ).join( '' ) }</div>
+					${ proLock( __( 'Rotating in order and A/B tests come with Aegis Pro.', 'aegis-ads' ) ) }`;
 			}
 
 			if ( state.tab === 'advertisers' ) {
