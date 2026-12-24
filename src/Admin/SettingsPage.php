@@ -174,8 +174,8 @@ final class SettingsPage {
 	/**
 	 * Select.
 	 *
-	 * @param string                $key     Setting key.
-	 * @param array<string, string> $options Options.
+	 * @param string                    $key     Setting key.
+	 * @param array<int|string, string> $options Options.
 	 */
 	private function select( string $key, array $options ): string {
 		$html = '<select class="aegis-ui-input" data-aad="' . esc_attr( $key ) . '">';
@@ -190,9 +190,9 @@ final class SettingsPage {
 	/**
 	 * Checkbox list saved as an array.
 	 *
-	 * @param string                $key     Setting key.
-	 * @param array<string, string> $options Options.
-	 * @param bool                  $search  Add a filter box.
+	 * @param string                    $key     Setting key.
+	 * @param array<int|string, string> $options Options.
+	 * @param bool                      $search  Add a filter box.
 	 */
 	private function checklist( string $key, array $options, bool $search = false ): string {
 		$current = array_map( 'strval', (array) Settings::get( $key ) );
