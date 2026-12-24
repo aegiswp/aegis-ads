@@ -91,8 +91,8 @@ final class Controller {
 	}
 
 	/**
-	 * Administrators only: actions that reach beyond ads, such as ads.txt, the Google connection, whole-site
-	 * export, import and reset. The Ads Manager role does not pass.
+	 * Administrators only: the header-bidding script address, which loads code on every page. ads.txt, the Google
+	 * connection, packages, sample import, setup and reset are open to the Ads Manager role (decided 2026-12-24).
 	 */
 	public static function can_administer(): bool {
 		return current_user_can( 'manage_options' );
@@ -245,7 +245,7 @@ final class Controller {
 			array(
 				'methods'             => self::CREATABLE,
 				'callback'            => array( $this, 'save_google' ),
-				'permission_callback' => array( self::class, 'can_administer' ),
+				'permission_callback' => $manage,
 				'args'                => array(
 					'client_id'     => self::arg_text( 300 ),
 					'client_secret' => self::arg_text( 300 ),
@@ -284,7 +284,7 @@ final class Controller {
 			array(
 				'methods'             => self::CREATABLE,
 				'callback'            => array( $this, 'save_ads_txt' ),
-				'permission_callback' => array( self::class, 'can_administer' ),
+				'permission_callback' => $manage,
 				'args'                => array(
 					'enabled'         => self::arg_flag(),
 					'mode'            => self::arg_enum( array( 'content', 'redirect' ) ),
@@ -406,13 +406,13 @@ final class Controller {
 				array(
 					'methods'             => self::READABLE,
 					'callback'            => array( $this, 'export_package' ),
-					'permission_callback' => array( self::class, 'can_administer' ),
+					'permission_callback' => $manage,
 					'args'                => array(),
 				),
 				array(
 					'methods'             => self::CREATABLE,
 					'callback'            => array( $this, 'import_package' ),
-					'permission_callback' => array( self::class, 'can_administer' ),
+					'permission_callback' => $manage,
 					'args'                => array(
 						'format'  => self::arg_text( 40 ),
 						'version' => self::arg_uint( 1000 ),
@@ -426,7 +426,7 @@ final class Controller {
 			array(
 				'methods'             => self::CREATABLE,
 				'callback'            => array( $this, 'sample' ),
-				'permission_callback' => array( self::class, 'can_administer' ),
+				'permission_callback' => $manage,
 				'args'                => array(),
 			)
 		);
@@ -436,7 +436,7 @@ final class Controller {
 			array(
 				'methods'             => self::CREATABLE,
 				'callback'            => array( $this, 'run_setup' ),
-				'permission_callback' => array( self::class, 'can_administer' ),
+				'permission_callback' => $manage,
 				'args'                => array(
 					'skip'    => self::arg_flag(),
 					'profile' => self::arg_enum( array( 'network', 'direct', 'both' ) ),
@@ -452,7 +452,7 @@ final class Controller {
 			array(
 				'methods'             => self::CREATABLE,
 				'callback'            => array( $this, 'reset' ),
-				'permission_callback' => array( self::class, 'can_administer' ),
+				'permission_callback' => $manage,
 				'args'                => array(
 					'confirm'   => self::arg_text( 20 ),
 					'permanent' => self::arg_flag(),

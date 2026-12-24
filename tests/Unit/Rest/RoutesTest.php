@@ -106,9 +106,9 @@ final class RoutesTest extends TestCase {
 		$this->assertSame( array( 'aegis_ads_manage' ), $this->permission_caps( '/ads', 'POST' ) );
 	}
 
-	public function test_site_wide_actions_need_an_administrator(): void {
+	public function test_site_wide_actions_are_open_to_the_ads_manager(): void {
 		foreach ( array( array( '/google', 'POST' ), array( '/adstxt', 'POST' ), array( '/reset', 'POST' ), array( '/package', 'GET' ), array( '/package', 'POST' ), array( '/sample', 'POST' ) ) as $case ) {
-			$this->assertSame( array( 'manage_options' ), $this->permission_caps( $case[0], $case[1] ), $case[0] . ' ' . $case[1] );
+			$this->assertSame( array( 'aegis_ads_manage' ), $this->permission_caps( $case[0], $case[1] ), $case[0] . ' ' . $case[1] );
 		}
 	}
 

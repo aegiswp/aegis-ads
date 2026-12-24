@@ -150,8 +150,8 @@ final class Google {
 			return;
 		}
 
-		// Connecting Google stores site-wide credentials, so it is for administrators.
-		if ( ! current_user_can( 'manage_options' ) ) {
+		// Connecting Google stores site-wide credentials; the Ads Manager role may do it (decided 2026-12-24).
+		if ( ! current_user_can( \Aegis\Ads\Ads\Capabilities::CAP ) ) {
 			return;
 		}
 
