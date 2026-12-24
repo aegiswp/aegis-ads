@@ -23,6 +23,7 @@ use Aegis\Ads\Networks\Google;
 use Aegis\Ads\Placements\Placer;
 use Aegis\Ads\Blocks\Registry as Blocks;
 use Aegis\Ads\Frontend\Assets;
+use Aegis\Ads\Frontend\Optimizers;
 use Aegis\Ads\Frontend\AdsTxt;
 use Aegis\Ads\Frontend\Sponsored;
 use Aegis\Ads\Insights\Stats;
@@ -66,6 +67,7 @@ final class Plugin {
 		( new Engine() )->init();
 		( new Placer() )->init();
 		( new Assets() )->init();
+		( new Optimizers() )->init();
 		( new AdsTxt() )->init();
 		( new Cloak() )->init();
 		( new Debug() )->init();
