@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Stored ad groups. Free code, so export, reset, uninstall and closing a sold flight
- * work without Aegis Pro; picking an ad from a group is the Pro part.
+ * work without Aegis Pro. Weighted rotation is free (see Groups); ordered rotation and A/B tests are the Pro part.
  */
 final class GroupStore {
 

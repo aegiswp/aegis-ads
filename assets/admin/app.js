@@ -51,7 +51,7 @@
 			[ 'networks', __( 'Networks', 'aegis-ads' ), 'networking', false, false ],
 			[ 'advertisers', __( 'Advertisers', 'aegis-ads' ), 'businessperson', false, false ],
 			[ 'insights', __( 'Insights', 'aegis-ads' ), 'chart-bar', false, false ],
-			[ 'groups', __( 'Groups', 'aegis-ads' ), 'randomize', true, true ],
+			[ 'groups', __( 'Groups', 'aegis-ads' ), 'randomize', false, false ],
 			[ 'packages', __( 'Packages', 'aegis-ads' ), 'cart', true, true ],
 		];
 		const SIDEBAR = [ 'ads', 'placements', 'groups', 'advertisers' ];
@@ -269,7 +269,7 @@
 				options.push( { group: __( 'Ads', 'aegis-ads' ), options: ads } );
 			}
 
-			if ( config.pro && state.data.groups.length ) {
+			if ( state.data.groups.length ) {
 				options.push( { group: __( 'Groups', 'aegis-ads' ), options: state.data.groups.map( ( g ) => ( { value: 'group:' + g.id, label: g.name } ) ) } );
 			}
 
@@ -882,7 +882,7 @@
 				state.section = 'general';
 			}
 
-			const wide = ! SIDEBAR.includes( state.tab ) || ( state.tab === 'groups' && ! config.pro );
+			const wide = ! SIDEBAR.includes( state.tab );
 
 			parkSettings();
 
@@ -2044,6 +2044,8 @@
 			}
 		}
 
+		const groupModes = () => ( config.pro ? modeLabels() : { weighted: modeLabels().weighted } );
+
 		const modeLabels = () => ( {
 			weighted: __( 'Weighted Rotation', 'aegis-ads' ),
 			ordered: __( 'Rotate in Order', 'aegis-ads' ),
@@ -2051,12 +2053,6 @@
 		} );
 
 		function groupsView() {
-			if ( ! config.pro ) {
-				return `<div class="aegis-ui-empty"><div class="aegis-ui-icon">${ icon( 'randomize' ) }</div><h2>${ esc( __( 'Rotation and A/B Tests', 'aegis-ads' ) ) }${ proBadge() }</h2><p>${ esc(
-					__( 'Group ads to rotate them by weight or in order, or run an A/B test that switches to the ad with the best click-through rate once each variant has enough impressions.', 'aegis-ads' )
-				) }</p><a class="button button-primary aegis-ui-btn" href="${ esc( config.licenseUrl ) }">${ esc( __( 'Get Aegis Pro', 'aegis-ads' ) ) }</a></div>`;
-			}
-
 			const groups = scopedGroups( state.data.groups );
 
 			if ( ! state.data.groups.length ) {
@@ -2098,7 +2094,7 @@
 			return `
 				<div class="aegis-ui-item-head">${ icon( 'randomize' ) }<strong>${ esc( __( 'Group', 'aegis-ads' ) ) }</strong></div>
 				${ field( __( 'Name', 'aegis-ads' ), input( 'name', g.name ) ) }
-				<div class="aegis-ui-field"><span>${ esc( __( 'Mode', 'aegis-ads' ) ) }</span>${ segmented( 'mode', g.mode, Object.entries( modeLabels() ) ) }<small>${ esc(
+				<div class="aegis-ui-field"><span>${ esc( __( 'Mode', 'aegis-ads' ) ) }</span>${ segmented( 'mode', g.mode, Object.entries( groupModes() ) ) }<small>${ esc(
 					g.mode === 'ab'
 						? __( 'Each visitor keeps seeing one variant. The test ends on its own when every variant reaches the minimum impressions: the best click-through rate wins.', 'aegis-ads' )
 						: g.mode === 'ordered'
@@ -3371,7 +3367,8 @@
 
 			if ( state.tab === 'groups' ) {
 				return `${ hint( __( 'A group rotates several ads in one place.', 'aegis-ads' ) ) }
-					<div class="aegis-ui-palette">${ Object.entries( modeLabels() ).map( ( [ mode, label ] ) => item( 'new-group', mode === 'ab' ? 'chart-pie' : 'randomize', label, `data-mode="${ mode }"` ) ).join( '' ) }</div>`;
+					<div class="aegis-ui-palette">${ Object.entries( groupModes() ).map( ( [ mode, label ] ) => item( 'new-group', mode === 'ab' ? 'chart-pie' : 'randomize', label, `data-mode="${ mode }"` ) ).join( '' ) }</div>
+					${ proLock( __( 'Rotating in order and A/B tests come with Aegis Pro.', 'aegis-ads' ) ) }`;
 			}
 
 			if ( state.tab === 'advertisers' ) {
