@@ -109,6 +109,13 @@ final class Renderer {
 	private static array $shown = array();
 
 	/**
+	 * Campaign IDs that already have an ad on this request, with that ad's ID. Used by "one ad per campaign".
+	 *
+	 * @var array<int, int>
+	 */
+	private static array $campaigns = array();
+
+	/**
 	 * Whether an ad may be delivered now.
 	 *
 	 * @param array<string, mixed> $ad Ad.
@@ -177,6 +184,21 @@ final class Renderer {
 	 */
 	public static function claim( array $ad ): void {
 		self::$shown[ (int) $ad['id'] ] = true;
+
+		if ( (int) $ad['campaign'] > 0 ) {
+			self::$campaigns[ (int) $ad['campaign'] ] ??= (int) $ad['id'];
+		}
+	}
+
+	/**
+	 * Whether another ad of this ad's campaign is already on the page and the site asks for one per campaign.
+	 *
+	 * @param array<string, mixed> $ad Ad.
+	 */
+	private static function campaign_taken( array $ad ): bool {
+		$campaign = (int) ( $ad['campaign'] ?? 0 );
+
+		return $campaign > 0 && ( self::$campaigns[ $campaign ] ?? (int) $ad['id'] ) !== (int) $ad['id'] && Settings::enabled( 'one_per_campaign' );
 	}
 
 	/**
@@ -238,7 +260,7 @@ final class Renderer {
 		$held         = ! self::deliverable( $ad );
 		$creative     = '';
 
-		if ( ! $held && $live && ( $ad['once'] ?? '0' ) === '1' && isset( self::$shown[ $id ] ) ) {
+		if ( ! $held && $live && ( ( ( $ad['once'] ?? '0' ) === '1' && isset( self::$shown[ $id ] ) ) || self::campaign_taken( $ad ) ) ) {
 			$held = true;
 		}
 
@@ -361,6 +383,10 @@ final class Renderer {
 
 		if ( ( $ad['once'] ?? '0' ) === '1' ) {
 			$attributes['data-once'] = '1';
+		}
+
+		if ( (int) $ad['campaign'] > 0 && Settings::enabled( 'one_per_campaign' ) ) {
+			$attributes['data-campaign'] = (string) $ad['campaign'];
 		}
 
 		if ( ! empty( $context['margin'] ) ) {

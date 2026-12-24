@@ -304,6 +304,7 @@ final class SettingsPage {
 				echo '</div>';
 
 				$this->toggle( 'placeholders', __( 'Show empty slots to site managers', 'aegis-ads' ), __( 'Ad Slot blocks without an ad, like those in the ad patterns, show a dashed placeholder to you only. Visitors see nothing.', 'aegis-ads' ) );
+				$this->toggle( 'one_per_campaign', __( 'One Ad per Campaign on a Page', 'aegis-ads' ), __( 'Once an ad of a campaign is on the page, other ads of the same campaign step aside, so two designs of one campaign never appear together. Ads without a campaign are not affected.', 'aegis-ads' ) );
 				$this->field( __( 'Hide Ads from Roles', 'aegis-ads' ), __( 'Logged-in users with these roles see no ads, for example your editors.', 'aegis-ads' ), $this->checklist( 'hide_roles', $roles ) );
 				?>
 			</div>

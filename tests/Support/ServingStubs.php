@@ -114,6 +114,7 @@ namespace AegisAds\Tests\Support {
 			( new ReflectionProperty( Placements::class, 'cache' ) )->setValue( null, null );
 			( new ReflectionProperty( Ad::class, 'cache' ) )->setValue( null, array() );
 			( new ReflectionProperty( Renderer::class, 'shown' ) )->setValue( null, array() );
+			( new ReflectionProperty( Renderer::class, 'campaigns' ) )->setValue( null, array() );
 			( new ReflectionProperty( Renderer::class, 'slot' ) )->setValue( null, 0 );
 		}
 

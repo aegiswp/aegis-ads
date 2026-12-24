@@ -139,6 +139,48 @@ final class RendererTest extends ServingTestCase {
 		$this->assertStringNotContainsString( 'aegis-ad__cover', $this->linked( array( 'type' => 'text' ) ) );
 	}
 
+	private function one_per_campaign( bool $on ): void {
+		( new ReflectionProperty( \Aegis\Ads\Settings::class, 'cache' ) )->setValue( null, array_merge( \Aegis\Ads\Settings::defaults(), array( 'label' => '0', 'one_per_campaign' => $on ? '1' : '0' ) ) );
+		ServingState::ad( 1, array( 'type' => 'html', 'html' => '<b>ONE</b>', 'campaign' => 5 ) );
+		ServingState::ad( 2, array( 'type' => 'html', 'html' => '<b>TWO</b>', 'campaign' => 5 ) );
+		ServingState::ad( 3, array( 'type' => 'html', 'html' => '<b>THREE</b>', 'campaign' => 6 ) );
+		ServingState::ad( 4, array( 'type' => 'html', 'html' => '<b>FOUR</b>', 'campaign' => 5, 'fallback' => 3 ) );
+	}
+
+	public function test_a_second_ad_of_the_same_campaign_steps_aside_when_asked(): void {
+		$this->one_per_campaign( true );
+
+		$first  = Renderer::render( \Aegis\Ads\Ads\Ad::get( 1 ), 'a' );
+		$again  = Renderer::render( \Aegis\Ads\Ads\Ad::get( 1 ), 'b' );
+		$second = Renderer::render( \Aegis\Ads\Ads\Ad::get( 2 ), 'b' );
+		$other  = Renderer::render( \Aegis\Ads\Ads\Ad::get( 3 ), 'b' );
+
+		$this->assertStringContainsString( 'data-campaign="5"', $first );
+		$this->assertStringContainsString( 'ONE', $again, 'The same ad may repeat; only another ad of the campaign is held back.' );
+		$this->assertSame( '', $second );
+		$this->assertStringContainsString( 'THREE', $other );
+	}
+
+	public function test_a_held_campaign_ad_hands_over_to_its_fallback(): void {
+		$this->one_per_campaign( true );
+		Renderer::render( \Aegis\Ads\Ads\Ad::get( 1 ), 'a' );
+
+		$html = Renderer::render( \Aegis\Ads\Ads\Ad::get( 4 ), 'b' );
+
+		$this->assertStringContainsString( 'THREE', $html );
+		$this->assertStringNotContainsString( 'FOUR', $html );
+	}
+
+	public function test_campaigns_do_not_interfere_by_default(): void {
+		$this->one_per_campaign( false );
+
+		$first  = Renderer::render( \Aegis\Ads\Ads\Ad::get( 1 ), 'a' );
+		$second = Renderer::render( \Aegis\Ads\Ads\Ad::get( 2 ), 'b' );
+
+		$this->assertStringContainsString( 'TWO', $second );
+		$this->assertStringNotContainsString( 'data-campaign', $first );
+	}
+
 	public function test_amazon_links_get_the_tag_once(): void {
 		$this->amazon_tag( 'mysite-20' );
 

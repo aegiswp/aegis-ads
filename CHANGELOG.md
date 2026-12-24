@@ -31,6 +31,7 @@ Initial release. Requires the Aegis theme and Aegis Dash; Pro features unlock wi
 - **Clearance rules**: keep in-content ads off headings and images.
 - **Whole-ad link**: on code and block ads, one option makes a click anywhere on the ad follow one link, with the click counted.
 - **Optimiser compatibility**: the ads script is kept out of the delay and defer lists of Perfmatters, WP Rocket and Autoptimize, so ads are not left empty until the first click. `aegis_ads_optimizer_exclusions` changes the list.
+- **One ad per campaign on a page**: a new setting that holds back a second ad of the same campaign, across placements and in groups, so two designs of one campaign never appear together.
 - **Placement by CSS selector**: put an ad before, after, or inside any element of the page, for themes with no location for it.
 - **Blocks and patterns**: Ad Slot, Sponsored By, and Ad Packages blocks; an Advertising panel on every post; 17 ad slot, block ad, and media kit patterns.
 - **Direct sales**: advertisers, campaigns with goals (an end date before the start date is refused), sponsored content credits, a media kit page, and ad packages sold through WooCommerce (Aegis Pro).
