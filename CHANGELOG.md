@@ -31,6 +31,7 @@ Initial release. Requires the Aegis theme and Aegis Dash; Pro features unlock wi
 - **Clearance rules**: keep in-content ads off headings and images.
 - **Whole-ad link**: on code and block ads, one option makes a click anywhere on the ad follow one link, with the click counted.
 - **Optimiser compatibility**: the ads script is kept out of the delay and defer lists of Perfmatters, WP Rocket and Autoptimize, so ads are not left empty until the first click. `aegis_ads_optimizer_exclusions` changes the list.
+- **Aegis Ad widget**: for themes that still use widget areas, a legacy widget that shows one ad or one ad group. It prints the same markup as the Ad block and the `[aegis_ad]` shortcode.
 - **Weighted rotation is free**: ad groups can be created and rotated by weight without Aegis Pro, and the Groups screen is open to every site. Rotating in order and A/B tests stay in Aegis Pro; a group saved in one of those modes rotates by weight while Pro is off.
 - **Start and end dates on every ad, free**: an ad now stops before its start and after its end without Aegis Pro, and the Schedule box in the ad form is no longer locked. Day and hour schedules, places and caps stay in Pro.
 - **One ad per campaign on a page**: a new setting that holds back a second ad of the same campaign, across placements and in groups, so two designs of one campaign never appear together.

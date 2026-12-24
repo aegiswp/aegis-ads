@@ -15,6 +15,7 @@ use Aegis\Ads\Admin\Palette;
 use Aegis\Ads\Admin\SettingsPage;
 use Aegis\Ads\Ads\Capabilities;
 use Aegis\Ads\Ads\Groups;
+use Aegis\Ads\Widgets\AdWidget;
 use Aegis\Ads\Ads\PostType;
 use Aegis\Ads\Frontend\Amp;
 use Aegis\Ads\Frontend\Cloak;
@@ -68,6 +69,7 @@ final class Plugin {
 		( new Engine() )->init();
 		( new Placer() )->init();
 		( new Groups() )->init();
+		AdWidget::init();
 		( new Assets() )->init();
 		( new Optimizers() )->init();
 		( new AdsTxt() )->init();
