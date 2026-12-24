@@ -1230,6 +1230,13 @@
 				body += '<div style="height:12px"></div>';
 			}
 
+			if ( a.type === 'html' || a.type === 'block' ) {
+				body += check( 'link_all', a.link_all, __( 'Make the Whole Ad a Link', 'aegis-ads' ) );
+				body += field( __( 'Link', 'aegis-ads' ), input( 'url', a.url, 'type="url" placeholder="https://"' ), __( 'Leave empty to use the first link in the ad. Opens in a new tab and is marked as sponsored, as set below.', 'aegis-ads' ) );
+				body += check( 'new_tab', a.new_tab, __( 'Open in a New Tab', 'aegis-ads' ) );
+				body += check( 'sponsored', a.sponsored, __( 'Mark the link as sponsored (rel="sponsored")', 'aegis-ads' ) );
+			}
+
 			if ( a.type === 'html' ) {
 				body += field( __( 'Ad Code', 'aegis-ads' ), textarea( 'html', a.html, 'class="aegis-ui-input aad-code" spellcheck="false"' ), __( 'HTML and scripts from an ad server, affiliate program, or sponsor. It runs as is on your site.', 'aegis-ads' ) );
 			}

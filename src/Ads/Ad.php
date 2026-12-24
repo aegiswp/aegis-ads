@@ -171,6 +171,7 @@ final class Ad {
 			'js'                => '',
 			'nofollow'          => '0',
 			'cloak'             => '0',
+			'link_all'          => '0',
 			'network'           => '',
 			'unit'              => array(),
 			'gam_keys'          => '',

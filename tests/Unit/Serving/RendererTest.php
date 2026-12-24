@@ -113,6 +113,32 @@ final class RendererTest extends ServingTestCase {
 		$this->assertStringContainsString( '<style>a{}', $html );
 	}
 
+	private function linked( array $extra, string $creative = '<a href="https://first.example/?a=1&amp;b=2">Go</a>' ): string {
+		$ad = array_merge( \Aegis\Ads\Ads\Ad::defaults(), array( 'id' => 9, 'type' => 'html', 'link_all' => '1' ), $extra );
+
+		return Renderer::wrap( $ad, $creative, 'manual' );
+	}
+
+	public function test_a_whole_ad_link_uses_the_first_link_when_no_address_is_set(): void {
+		$html = $this->linked( array() );
+
+		$this->assertStringContainsString( 'aegis-ad--link', $html );
+		$this->assertStringContainsString( '<a class="aegis-ad__cover" href="https://first.example/?a=1&amp;b=2" rel="noopener sponsored" target="_blank" tabindex="-1" aria-hidden="true"></a>', $html );
+	}
+
+	public function test_a_whole_ad_link_prefers_the_ads_own_address_and_tab_setting(): void {
+		$html = $this->linked( array( 'url' => 'https://own.example/', 'new_tab' => '0', 'sponsored' => '0' ) );
+
+		$this->assertStringContainsString( 'href="https://own.example/" rel="noopener" tabindex="-1"', $html );
+		$this->assertStringNotContainsString( 'target="_blank"', $html );
+	}
+
+	public function test_no_cover_without_the_option_an_address_or_a_code_or_block_ad(): void {
+		$this->assertStringNotContainsString( 'aegis-ad__cover', $this->linked( array( 'link_all' => '0' ) ) );
+		$this->assertStringNotContainsString( 'aegis-ad__cover', $this->linked( array(), '<p>No link here</p>' ) );
+		$this->assertStringNotContainsString( 'aegis-ad__cover', $this->linked( array( 'type' => 'text' ) ) );
+	}
+
 	public function test_amazon_links_get_the_tag_once(): void {
 		$this->amazon_tag( 'mysite-20' );
 

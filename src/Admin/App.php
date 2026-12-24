@@ -193,7 +193,7 @@ final class App {
 		}
 
 		// Shared admin UI kit (frame, cards, stat tiles, menus), shipped with Aegis 1.0.3+.
-		$ui = wp_script_is( 'aegis-admin-ui', 'registered' ) ? array( 'aegis-admin-ui' ) : array();
+		$ui     = wp_script_is( 'aegis-admin-ui', 'registered' ) ? array( 'aegis-admin-ui' ) : array();
 		$styles = wp_style_is( 'aegis-dash-ui', 'registered' ) ? array( 'aegis-dash-ui' ) : $ui; // Aegis Dash before 1.2 has only the older handle.
 
 		wp_enqueue_media();

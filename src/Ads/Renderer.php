@@ -319,6 +319,13 @@ final class Renderer {
 			$classes[] = 'aegis-ad--' . $ad['network'];
 		}
 
+		$cover = self::cover( $ad, $creative );
+
+		if ( $cover !== '' ) {
+			$classes[] = 'aegis-ad--link';
+			$creative .= $cover;
+		}
+
 		if ( ! empty( $context['align'] ) ) {
 			$classes[] = 'align' . sanitize_html_class( (string) $context['align'] );
 		}
@@ -627,6 +634,40 @@ final class Renderer {
 			esc_attr( self::rel( $ad ) ),
 			$ad['new_tab'] === '1' ? ' target="_blank"' : '',
 			$inner
+		);
+	}
+
+	/**
+	 * A link laid over a code or block ad so the whole ad is clickable, for ads that opt in.
+	 *
+	 * The address is the ad's own link, or else the first link in the creative. It stays out of the tab order and
+	 * the accessibility tree, because the creative already holds a link for them, and a click on it counts like any
+	 * other click inside the ad.
+	 *
+	 * @param array<string, mixed> $ad       Ad.
+	 * @param string               $creative Creative markup.
+	 * @return string Link markup, or an empty string when the ad did not opt in or has no address.
+	 */
+	private static function cover( array $ad, string $creative ): string {
+		if ( ( $ad['link_all'] ?? '0' ) !== '1' || ! in_array( $ad['type'], array( 'html', 'block' ), true ) ) {
+			return '';
+		}
+
+		$href = (string) $ad['url'] !== '' ? self::href( $ad ) : '';
+
+		if ( $href === '' && preg_match( '#<a\b[^>]*?\shref=(["\'])(.*?)\1#is', $creative, $found ) ) {
+			$href = html_entity_decode( $found[2] );
+		}
+
+		if ( $href === '' ) {
+			return '';
+		}
+
+		return sprintf(
+			'<a class="aegis-ad__cover" href="%s" rel="%s"%s tabindex="-1" aria-hidden="true"></a>',
+			esc_url( $href ),
+			esc_attr( self::rel( $ad ) ),
+			( $ad['new_tab'] ?? '1' ) === '1' ? ' target="_blank"' : ''
 		);
 	}
 
