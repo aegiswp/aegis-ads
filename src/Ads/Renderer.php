@@ -22,6 +22,7 @@ use function array_keys;
 use function array_filter;
 use function array_map;
 use function do_action;
+use function current_time;
 use function do_blocks;
 use function esc_attr;
 use function esc_html;
@@ -138,8 +139,19 @@ final class Renderer {
 			return false;
 		}
 
+		$now = current_time( 'Y-m-d\TH:i' );
+
+		if ( (string) $ad['start'] !== '' && $now < $ad['start'] ) {
+			return false;
+		}
+
+		// A date-only end runs to the end of that day.
+		if ( (string) $ad['end'] !== '' && $now > ( strlen( (string) $ad['end'] ) === 10 ? $ad['end'] . 'T23:59' : $ad['end'] ) ) {
+			return false;
+		}
+
 		/**
-		 * Filters whether an ad is delivered (Aegis Pro adds schedules and countries).
+		 * Filters whether an ad is delivered (Aegis Pro adds day and hour schedules, countries and caps).
 		 *
 		 * @param bool                 $deliver Whether to deliver.
 		 * @param array<string, mixed> $ad      Ad.

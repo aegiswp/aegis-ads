@@ -6,6 +6,7 @@ namespace AegisAds\Tests\Unit\Serving;
 use Aegis\Ads\Ads\Renderer;
 use Aegis\Ads\Networks\Networks;
 use AegisTests\Framework\Wp;
+use AegisAds\Tests\Support\RestState;
 use AegisAds\Tests\Support\ServingState;
 use AegisAds\Tests\Support\ServingTestCase;
 use ReflectionProperty;
@@ -238,5 +239,21 @@ final class RendererTest extends ServingTestCase {
 		$this->assertSame( 'https://example.test/?aegis_go=7', Renderer::href( array( 'id' => 7, 'cloak' => '1', 'url' => 'https://www.amazon.com/dp/B00' ) ) );
 		$this->assertSame( 'noopener sponsored nofollow', Renderer::rel( array( 'sponsored' => '1', 'nofollow' => '1' ) ) );
 		$this->assertSame( 'noopener', Renderer::rel( array( 'sponsored' => '0' ) ) );
+	}
+
+	public function test_an_ad_is_held_back_before_its_start_and_after_its_end(): void {
+		$ad = static fn ( array $extra ): array => array_merge( array( 'status' => 'publish', 'type' => 'html' ), $extra );
+
+		$today            = RestState::$today;
+		RestState::$today = '2026-06-15 12:00';
+
+		$this->assertTrue( Renderer::deliverable( $ad( array( 'start' => '', 'end' => '' ) ) ) );
+		$this->assertFalse( Renderer::deliverable( $ad( array( 'start' => '2026-06-15T12:01', 'end' => '' ) ) ), 'Not started yet.' );
+		$this->assertTrue( Renderer::deliverable( $ad( array( 'start' => '2026-06-15T12:00', 'end' => '' ) ) ), 'Starts this minute.' );
+		$this->assertFalse( Renderer::deliverable( $ad( array( 'start' => '', 'end' => '2026-06-15T11:59' ) ) ), 'Already ended.' );
+		$this->assertTrue( Renderer::deliverable( $ad( array( 'start' => '', 'end' => '2026-06-15' ) ) ), 'A date-only end runs to the end of that day.' );
+		$this->assertFalse( Renderer::deliverable( $ad( array( 'start' => '', 'end' => '2026-06-14' ) ) ), 'The day after a date-only end.' );
+
+		RestState::$today = $today;
 	}
 }

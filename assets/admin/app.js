@@ -1292,14 +1292,19 @@
 			const advertisers = [ { value: '0', label: __( 'None (House Ad)', 'aegis-ads' ) }, ...state.data.advertisers.map( ( x ) => ( { value: x.id, label: x.name } ) ) ];
 			const campaignOptions = [ { value: '0', label: __( 'No Campaign', 'aegis-ads' ) }, ...campaigns.map( ( c ) => ( { value: c.id, label: c.name } ) ) ];
 
-			const delivery = `
-				<details class="aad-fieldset${ config.pro ? '' : ' is-locked' }"${ a.start || a.end || Number( a.cap_session ) || Number( a.cap_day ) || a.countries ? ' open' : '' }>
-					<summary>${ esc( __( 'Schedule & Delivery', 'aegis-ads' ) ) }${ proBadge() }</summary>
-					${ proLock( __( 'Schedules, places, visitor rules, frequency caps, and delivery limits come with Aegis Pro.', 'aegis-ads' ) ) }
+			const schedule = `
+				<details class="aad-fieldset"${ a.start || a.end ? ' open' : '' }>
+					<summary>${ esc( __( 'Schedule', 'aegis-ads' ) ) }</summary>
 					<div class="aad-field-row">
 						${ field( __( 'Start', 'aegis-ads' ), input( 'start', a.start, 'type="datetime-local"' ) ) }
 						${ field( __( 'End', 'aegis-ads' ), input( 'end', a.end, 'type="datetime-local"' ) ) }
 					</div>
+				</details>`;
+
+			const delivery = `
+				<details class="aad-fieldset${ config.pro ? '' : ' is-locked' }"${ Number( a.cap_session ) || Number( a.cap_day ) || a.countries ? ' open' : '' }>
+					<summary>${ esc( __( 'Delivery', 'aegis-ads' ) ) }${ proBadge() }</summary>
+					${ proLock( __( 'Places, visitor rules, frequency caps, and delivery limits come with Aegis Pro.', 'aegis-ads' ) ) }
 					<div class="aad-field-row">
 						${ field( __( 'Max per Visit', 'aegis-ads' ), input( 'cap_session', a.cap_session || '', 'type="number" min="0" placeholder="∞"' ) ) }
 						${ field( __( 'Max per Day', 'aegis-ads' ), input( 'cap_day', a.cap_day || '', 'type="number" min="0" placeholder="∞"' ) ) }
@@ -1377,6 +1382,7 @@
 				${ body }
 				${ field( __( 'Advertiser', 'aegis-ads' ), selectBox( 'advertiser', a.advertiser, advertisers, 'data-rerender="1"' ) ) }
 				${ field( __( 'Campaign', 'aegis-ads' ), selectBox( 'campaign', a.campaign, campaignOptions ) ) }
+				${ schedule }
 				${ delivery }
 				${ field(
 					__( 'Fallback', 'aegis-ads' ),
