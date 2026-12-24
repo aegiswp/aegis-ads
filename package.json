@@ -1,0 +1,18 @@
+{
+	"name": "aegis-ads",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Development tooling for Aegis Ads. The plugin ships no JavaScript build.",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=22.13.0",
+		"npm": ">=10.0.0"
+	},
+	"scripts": {
+		"test:e2e": "wp-scripts test-playwright --config tests/e2e/playwright.config.js"
+	},
+	"devDependencies": {
+		"@wordpress/e2e-test-utils-playwright": "^3.5.1",
+		"@wordpress/scripts": "^36.1.0"
+	}
+}
