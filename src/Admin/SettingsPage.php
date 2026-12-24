@@ -305,6 +305,7 @@ final class SettingsPage {
 
 				$this->toggle( 'placeholders', __( 'Show empty slots to site managers', 'aegis-ads' ), __( 'Ad Slot blocks without an ad, like those in the ad patterns, show a dashed placeholder to you only. Visitors see nothing.', 'aegis-ads' ) );
 				$this->toggle( 'one_per_campaign', __( 'One Ad per Campaign on a Page', 'aegis-ads' ), __( 'Once an ad of a campaign is on the page, other ads of the same campaign step aside, so two designs of one campaign never appear together. Ads without a campaign are not affected.', 'aegis-ads' ) );
+				$this->field( __( 'Group Fallback Ad', 'aegis-ads' ), __( 'Shown where an ad group has nothing to show, for example while Aegis Pro is off or after the group was removed.', 'aegis-ads' ), $this->select( 'group_fallback', $this->ad_choices() ) );
 				$this->field( __( 'Hide Ads from Roles', 'aegis-ads' ), __( 'Logged-in users with these roles see no ads, for example your editors.', 'aegis-ads' ), $this->checklist( 'hide_roles', $roles ) );
 				?>
 			</div>
@@ -486,9 +487,11 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Ad-block recovery (Pro).
+	 * Published ads your own site serves, for a picker.
+	 *
+	 * @return array<int|string, string> Ad ID => title, led by an empty choice.
 	 */
-	private function adblock(): void {
+	private function ad_choices(): array {
 		$ads = array( '0' => __( '— Choose an Ad —', 'aegis-ads' ) );
 
 		foreach ( get_posts(
@@ -505,6 +508,15 @@ final class SettingsPage {
 				$ads[ (string) $id ] = $ad['title'] !== '' ? (string) $ad['title'] : '#' . $id;
 			}
 		}
+
+		return $ads;
+	}
+
+	/**
+	 * Ad-block recovery (Pro).
+	 */
+	private function adblock(): void {
+		$ads = $this->ad_choices();
 		?>
 		<section id="adblock" class="aegis-ui-card aad-settings-section" role="tabpanel">
 			<?php $this->header( __( 'Ad-block Recovery', 'aegis-ads' ), __( 'Notice visitors who block ads, show them your own ads instead, or ask them to allow ads.', 'aegis-ads' ), 'privacy', 'adblock' ); ?>

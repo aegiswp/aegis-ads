@@ -181,6 +181,26 @@ final class RendererTest extends ServingTestCase {
 		$this->assertStringNotContainsString( 'data-campaign', $first );
 	}
 
+	private function group_fallback( int $id, bool $group_html ): void {
+		( new ReflectionProperty( \Aegis\Ads\Settings::class, 'cache' ) )->setValue( null, array_merge( \Aegis\Ads\Settings::defaults(), array( 'label' => '0', 'group_fallback' => $id ) ) );
+		ServingState::ad( 8, array( 'type' => 'html', 'html' => '<b>SPARE</b>' ) );
+		Wp::$filter_results['aegis_ads_render_group'] = $group_html ? '<div>GROUP</div>' : '';
+	}
+
+	public function test_an_empty_group_shows_the_fallback_ad(): void {
+		$this->group_fallback( 8, false );
+
+		$this->assertStringContainsString( 'SPARE', Renderer::for_reference( 'group:g_x', 'manual' ) );
+	}
+
+	public function test_a_group_with_output_keeps_it_and_no_fallback_means_nothing(): void {
+		$this->group_fallback( 8, true );
+		$this->assertSame( '<div>GROUP</div>', Renderer::for_reference( 'group:g_x', 'manual' ) );
+
+		$this->group_fallback( 0, false );
+		$this->assertSame( '', Renderer::for_reference( 'group:g_x', 'manual' ) );
+	}
+
 	public function test_amazon_links_get_the_tag_once(): void {
 		$this->amazon_tag( 'mysite-20' );
 

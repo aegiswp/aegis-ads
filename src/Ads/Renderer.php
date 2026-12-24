@@ -92,7 +92,16 @@ final class Renderer {
 			 * @param string               $placement Placement ID.
 			 * @param array<string, mixed> $context   Wrapper options.
 			 */
-			return (string) apply_filters( 'aegis_ads_render_group', '', substr( $reference, 6 ), $placement, $context );
+			$html  = (string) apply_filters( 'aegis_ads_render_group', '', substr( $reference, 6 ), $placement, $context );
+			$spare = (int) Settings::get( 'group_fallback' );
+
+			if ( $html === '' && $spare > 0 ) {
+				$ad = Ad::get( $spare );
+
+				return $ad ? self::render( $ad, $placement, $context ) : '';
+			}
+
+			return $html;
 		}
 
 		$id = absint( str_starts_with( $reference, 'ad:' ) ? substr( $reference, 3 ) : $reference );
