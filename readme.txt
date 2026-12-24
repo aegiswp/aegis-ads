@@ -60,5 +60,5 @@ From releases of the GitHub repository, through the normal WordPress update scre
 
 == Changelog ==
 
-= 1.0.0 - 2026-10-30 =
+= 1.0.0 - 2026-12-24 =
 * Initial release.
