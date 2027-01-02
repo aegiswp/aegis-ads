@@ -110,8 +110,8 @@ final class Stats {
 	public static function clear(): void {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Fixed table name from self::table(); no input.
-		$wpdb->query( 'DELETE FROM ' . self::table() );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clearing the plugin's own table.
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', self::table() ) );
 	}
 
 	/**
@@ -164,7 +164,7 @@ final class Stats {
 	public static function prune(): void {
 		global $wpdb;
 
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::table() . ' WHERE day < %s', self::retention_start() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE day < %s', self::table(), self::retention_start() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -530,11 +530,12 @@ final class Stats {
 				$args[]  = $row['clicks'];
 			}
 
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.NotPrepared
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders -- The placeholders are built above; every value and the table name are arguments.
 			$wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$table} (day, ad_id, placement, device, impressions, viewable, clicks) VALUES " . implode( ', ', $marks ) . '
+					'INSERT INTO %i (day, ad_id, placement, device, impressions, viewable, clicks) VALUES ' . implode( ', ', $marks ) . '
 					ON DUPLICATE KEY UPDATE impressions = impressions + VALUES(impressions), viewable = viewable + VALUES(viewable), clicks = clicks + VALUES(clicks)',
+					$table,
 					...$args
 				)
 			);
@@ -626,14 +627,25 @@ final class Stats {
 			return array();
 		}
 
-		$where = $wpdb->prepare( 'day BETWEEN %s AND %s AND placement <> %s', $from, $to, self::ADBLOCK );
+		$ads = implode( ',', array_map( 'absint', $ads ) );
 
-		if ( $ads ) {
-			$where .= ' AND ad_id IN (' . implode( ',', array_map( 'absint', $ads ) ) . ')';
-		}
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
-		$rows = $wpdb->get_results( "SELECT {$by} AS k, SUM(impressions) AS impressions, SUM(viewable) AS viewable, SUM(clicks) AS clicks FROM " . self::table() . " WHERE {$where} GROUP BY {$by} ORDER BY {$by}", ARRAY_A );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Reads the plugin's own table; the column is whitelisted above and passed as an identifier.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT %i AS k, SUM(impressions) AS impressions, SUM(viewable) AS viewable, SUM(clicks) AS clicks FROM %i WHERE day BETWEEN %s AND %s AND placement <> %s AND ( %s = \'\' OR FIND_IN_SET( ad_id, %s ) ) GROUP BY %i ORDER BY %i',
+				$by,
+				self::table(),
+				$from,
+				$to,
+				self::ADBLOCK,
+				$ads,
+				$ads,
+				$by,
+				$by
+			),
+			ARRAY_A
+		);
+		// phpcs:enable
 
 		return array_map(
 			static fn ( array $r ): array => array(
@@ -681,8 +693,8 @@ final class Stats {
 	public static function blocked( string $from, string $to ): int {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Fixed table name from self::table(); dates and placement are placeholders.
-		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT SUM(impressions) FROM ' . self::table() . ' WHERE day BETWEEN %s AND %s AND placement = %s', $from, $to, self::ADBLOCK ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT SUM(impressions) FROM %i WHERE day BETWEEN %s AND %s AND placement = %s', self::table(), $from, $to, self::ADBLOCK ) );
 	}
 
 	/**

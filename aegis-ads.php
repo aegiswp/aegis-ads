@@ -27,11 +27,9 @@ use function add_filter;
 use function add_shortcode;
 use function __;
 use function count;
-use function dirname;
 use function esc_html;
 use function esc_html__;
 use function esc_url;
-use function load_plugin_textdomain;
 use function plugin_basename;
 use function printf;
 use function register_activation_hook;
@@ -75,14 +73,6 @@ add_filter(
 
 		return $plugins;
 	}
-);
-
-add_action(
-	'init',
-	static function (): void {
-		load_plugin_textdomain( 'aegis-ads', false, dirname( plugin_basename( FILE ) ) . '/languages' );
-	},
-	0
 );
 
 register_activation_hook( FILE, array( Plugin::class, 'activate' ) );

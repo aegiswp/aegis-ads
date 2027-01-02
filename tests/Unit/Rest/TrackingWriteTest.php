@@ -19,7 +19,7 @@ final class TrackingWriteTest extends TestCase {
 			public array $queries = array();
 
 			public function prepare( string $query, ...$args ): string {
-				return $query . ' /* ' . count( $args ) . ' values */';
+				return $query . ' /* ' . ( count( $args ) - 1 ) . ' values */';
 			}
 
 			public function query( string $query ): int {
