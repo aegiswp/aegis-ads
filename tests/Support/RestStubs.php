@@ -52,7 +52,12 @@ namespace AegisAds\Tests\Support {
 
 		public function prepare( string $query, ...$args ): string {
 			foreach ( $args as $arg ) {
-				$query = (string) preg_replace( '/%[sd]/', is_int( $arg ) ? (string) $arg : "'" . $arg . "'", $query, 1 );
+				$query = (string) preg_replace_callback(
+					'/%[sdi]/',
+					static fn ( array $m ): string => '%i' === $m[0] ? (string) $arg : ( is_int( $arg ) ? (string) $arg : "'" . $arg . "'" ),
+					$query,
+					1
+				);
 			}
 
 			return $query;

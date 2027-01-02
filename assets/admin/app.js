@@ -39,7 +39,12 @@
 
 	function start( root, signal ) {
 		const params = new URLSearchParams( window.location.search );
-		const requested = params.get( 'tab' ) || '';
+		// Aegis Dash keeps the section in the address as #section=id: a tab's key, or "settings-" and a Settings section's key.
+		const SETTINGS_PREFIX = 'settings-';
+		const fromId = ( id ) => ( id.startsWith( SETTINGS_PREFIX ) ? { tab: 'settings', section: id.slice( SETTINGS_PREFIX.length ) } : { tab: id, section: '' } );
+		const linked = /(?:^#|&)section=([^&]+)/.exec( window.location.hash );
+		const opened = linked ? fromId( decodeURIComponent( linked[ 1 ] ) ) : { tab: '', section: '' };
+		const requested = opened.tab || params.get( 'tab' ) || '';
 		const campaignParam = Number( params.get( 'campaign' ) || 0 );
 		const advertiserParam = Number( params.get( 'advertiser' ) || 0 );
 
@@ -72,7 +77,7 @@
 			data: null,
 			onboarding: null,
 			tab,
-			section: window.location.hash.replace( /^#/, '' ) || 'general',
+			section: opened.section || ( linked ? '' : window.location.hash.replace( /^#/, '' ) ) || 'general',
 			scope,
 			selected: null, // { kind, id }
 			panel: 'add',
@@ -160,7 +165,7 @@
 
 		function syncUrl() {
 			const url = new URL( window.location.href );
-			url.searchParams.set( 'tab', state.tab );
+			url.searchParams.delete( 'tab' );
 			url.searchParams.delete( 'advertiser' );
 			url.searchParams.delete( 'campaign' );
 
@@ -172,9 +177,19 @@
 				url.searchParams.set( 'campaign', String( state.scope.id ) );
 			}
 
-			url.hash = state.tab === 'settings' ? state.section : '';
-
 			window.history.replaceState( null, '', url.toString() );
+		}
+
+		/** The id Aegis Dash lists for the section on display. */
+		const sectionId = () => ( state.tab === 'settings' ? SETTINGS_PREFIX + state.section : state.tab );
+
+		function openSection( tab, section ) {
+			state.tab = tab;
+			state.section = section || state.section;
+			state.selected = null;
+			state.panel = 'add';
+			syncUrl();
+			render();
 		}
 
 		/** Settings markup lives outside the app so redrawing the canvas does not destroy it. */
@@ -402,8 +417,6 @@
 		}
 
 		async function boot() {
-			restoreAppearance();
-
 			const embedded = readBootState();
 
 			if ( embedded ) {
@@ -752,10 +765,7 @@
 
 		function shell( content ) {
 			const all = areas();
-			const area = all.find( ( a ) => a.items.some( isCurrent ) ) || all[ 0 ];
-			const current = area.items.find( isCurrent ) || area.items[ 0 ];
-			const dark = root.classList.contains( 'is-dark' );
-			const crumbs = [ __( 'Aegis Ads', 'aegis-ads' ), area.label, current.label ].filter( ( crumb, i, list ) => crumb !== list[ i - 1 ] );
+			const current = all.flatMap( ( a ) => a.items ).find( isCurrent ) || all[ 0 ].items[ 0 ];
 
 			const note = ! current.section && NOTES[ current.tab ];
 			// Aegis Dash offers a slot under its bar; without one the note stays in the page.
@@ -766,69 +776,15 @@
 				slot.hidden = ! note;
 			}
 
-			return `<div class="aad-rail">
-					<span class="aad-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${ MARK }"/></svg></span>
-					${ all.map( ( a ) => `<button type="button" class="aad-tool${ a === area ? ' is-active' : '' }" ${ goTo( a.items[ 0 ] ) } aria-label="${ esc( a.label ) }" title="${ esc( a.label ) }">${ outline( a.key ) }</button>` ).join( '' ) }
-					<button type="button" class="aad-tool aad-theme" data-action="shell-theme" aria-pressed="${ dark }" aria-label="${ esc( __( 'Dark Appearance', 'aegis-ads' ) ) }">${ outline( dark ? 'sun' : 'moon' ) }</button>
-				</div>
-				<nav class="aad-nav" aria-label="${ esc( __( 'Aegis Ads Sections', 'aegis-ads' ) ) }">
-					<div class="aad-navhead"><span>${ esc( area.label ) }</span><button type="button" class="aad-tool" data-action="shell-nav" aria-expanded="${ ! root.classList.contains( 'is-nav-closed' ) }" aria-label="${ esc( __( 'Show Section Names', 'aegis-ads' ) ) }">${ outline( 'panel' ) }</button></div>
-					${ area.items.map( ( entry ) => `<button type="button" class="aad-link" ${ goTo( entry ) } title="${ esc( entry.label ) }"${ entry === current ? ' aria-current="page"' : '' }>${ outline( iconFor( entry ) ) }<span>${ esc( entry.label ) }${ entry.pro ? proBadge( true ) : '' }</span></button>` ).join( '' ) }
-				</nav>
-				<div class="aad-page">
-					<ol class="aad-crumbs">${ crumbs.map( ( crumb, i ) => `<li${ i === crumbs.length - 1 ? ' aria-current="page"' : '' }>${ esc( crumb ) }</li>` ).join( '' ) }</ol>
+			return `<div class="aad-page">
 					<h2 class="aad-title">${ esc( current.label ) }</h2>
 					${ ! slot && note ? `<div class="aad-banner">${ outline( 'info' ) }<div><strong>${ esc( note[ 0 ] ) }</strong><p>${ esc( note[ 1 ] ) }</p></div></div>` : '' }
 					${ content }
 				</div>`;
 		}
 
-		// As in Aegis Press: a long admin menu makes the page taller than the window, so reach its foot.
-		function fillHeight() {
-			const menu = document.getElementById( 'adminmenuwrap' );
-			const bar = document.getElementById( 'wpadminbar' );
-			root.style.minHeight = '';
-
-			if ( ! menu || ! menu.offsetHeight ) {
-				return;
-			}
-
-			const top = root.getBoundingClientRect().top + window.scrollY;
-			const foot = ( bar ? bar.offsetHeight : 0 ) + menu.offsetHeight;
-
-			if ( foot - top > root.offsetHeight ) {
-				root.style.minHeight = foot - top + 'px';
-			}
-		}
-
 		function showSettingsSection() {
 			root.querySelectorAll( '.aad-settings-section' ).forEach( ( section ) => section.classList.toggle( 'is-active', section.id === state.section ) );
-		}
-
-		function toggleAppearance( name, key ) {
-			const on = root.classList.toggle( name );
-
-			try {
-				window.localStorage.setItem( key, on ? '1' : '' );
-
-				if ( name === 'is-dark' ) {
-					window.localStorage.setItem( 'aegisAdminTheme', on ? 'dark' : 'light' );
-				} else {
-					window.localStorage.setItem( 'aegisAdminNavClosed', on ? '1' : '' );
-				}
-			} catch ( error ) {}
-		}
-
-		function restoreAppearance() {
-			root.classList.add( 'aad-shell', 'aegis-app-tokens' );
-
-			try {
-				// Appearance is shared with the other Aegis screens; the Ads keys are the older ones.
-				const theme = window.localStorage.getItem( 'aegisAdminTheme' );
-				const closed = window.localStorage.getItem( 'aegisAdminNavClosed' );
-				root.classList.toggle( 'is-dark', theme === null ? window.localStorage.getItem( 'aegisAdsDark' ) === '1' : theme === 'dark' );
-				root.classList.toggle( 'is-nav-closed', ( closed === null ? window.localStorage.getItem( 'aegisAdsNavClosed' ) : closed ) === '1' );
-			} catch ( error ) {}
 		}
 
 		/**
@@ -928,7 +884,7 @@
 			renderScopeList();
 			renderCanvas();
 			renderSidebar();
-			fillHeight();
+			window.aegisShell?.setSection( sectionId() );
 		}
 
 		function renderCanvas() {
@@ -2481,7 +2437,7 @@
 		/** A dialog appended to the body sits outside the app, so it carries the appearance itself. */
 		function themeDialog( dialog ) {
 			dialog.classList.add( 'aegis-app-tokens' );
-			dialog.classList.toggle( 'is-dark', root.classList.contains( 'is-dark' ) );
+			dialog.classList.toggle( 'is-dark', document.body.classList.contains( 'is-dark' ) );
 		}
 
 		function openImport( preset ) {
@@ -3612,23 +3568,8 @@
 				const action = el.dataset.action;
 
 				switch ( action ) {
-					case 'shell-theme':
-						toggleAppearance( 'is-dark', 'aegisAdsDark' );
-						render();
-						break;
-
-					case 'shell-nav':
-						toggleAppearance( 'is-nav-closed', 'aegisAdsNavClosed' );
-						render();
-						break;
-
 					case 'tab':
-						state.tab = el.dataset.tab;
-						state.section = el.dataset.section || state.section;
-						state.selected = null;
-						state.panel = 'add';
-						syncUrl();
-						render();
+						openSection( el.dataset.tab, el.dataset.section );
 						break;
 
 					case 'package-edit':
@@ -3983,6 +3924,26 @@
 		);
 
 		window.addEventListener(
+			'aegis:section',
+			( e ) => {
+				if ( e.detail.page !== 'aegis-ads' ) {
+					return;
+				}
+
+				const next = fromId( e.detail.id );
+
+				// Overview is the whole-site view: leave a campaign or advertiser to reach it.
+				if ( next.tab === 'overview' && state.scope.type !== 'all' ) {
+					applyScope( 'all', 0 );
+					return;
+				}
+
+				openSection( next.tab, next.section );
+			},
+			{ signal }
+		);
+
+		window.addEventListener(
 			'beforeunload',
 			( e ) => {
 				if ( isDirty() && document.body.contains( root ) ) {
@@ -3992,6 +3953,9 @@
 			},
 			{ signal }
 		);
+
+		// The first draw can come before Aegis Dash has set up its section list, so sync once everything has loaded.
+		window.addEventListener( 'load', () => window.aegisShell?.setSection( sectionId() ), { once: true, signal } );
 
 		boot();
 	}

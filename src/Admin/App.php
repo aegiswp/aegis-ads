@@ -279,7 +279,7 @@ final class App {
 		<div class="wrap aegis-admin-page aegis-ui-page aegis-ads-page">
 			<h1 class="screen-reader-text"><?php esc_html_e( 'Advertising', 'aegis-ads' ); ?></h1>
 			<script type="application/json" id="aegis-ads-boot"><?php echo $state; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON_HEX_* escapes markup. ?></script>
-			<div id="aegis-ads-app" class="aegis-ui-frame aad">
+			<div id="aegis-ads-app" class="aegis-ui-frame aad aad-shell">
 				<div class="aegis-ui-loading"><span class="spinner is-active"></span> <?php esc_html_e( 'Loading Ads Manager…', 'aegis-ads' ); ?></div>
 			</div>
 			<div id="aegis-ads-settings" hidden>
@@ -291,17 +291,65 @@ final class App {
 	}
 
 	/**
-	 * Take the new header of Aegis Dash 1.2. Older versions ignore this filter.
+	 * Put the screen in the Aegis Dash frame, with its sections in the section list.
 	 *
-	 * @param array<string, array<string, string>> $screens Entries keyed by page slug.
-	 * @return array<string, array<string, string>>
+	 * @since 1.0.0
+	 *
+	 * @param array<string, array<string, mixed>> $screens Entries keyed by page slug.
+	 * @return array<string, array<string, mixed>>
 	 */
 	public function shell_screens( array $screens ): array {
 		$screens[ self::PAGE ] = array(
-			'area'  => 'plugins',
-			'frame' => 'own',
+			'area'     => 'plugins',
+			'frame'    => 'dash',
+			'sections' => self::sections(),
 		);
 
 		return $screens;
+	}
+
+	/**
+	 * What Aegis Dash lists under Advertising. An id is a tab's key, or `settings-` and a Settings section's key.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return list<array{id: string, label: string, icon: string, group: string}>
+	 */
+	public static function sections(): array {
+		$section = static fn ( string $id, string $label, string $icon, string $group = '' ): array => array(
+			'id'    => $id,
+			'label' => $label,
+			'icon'  => $icon,
+			'group' => $group,
+		);
+
+		$list = array(
+			$section( 'overview', __( 'Overview', 'aegis-ads' ), 'dashboard' ),
+			$section( 'ads', __( 'Ads', 'aegis-ads' ), 'advertising', __( 'Delivery', 'aegis-ads' ) ),
+			$section( 'placements', __( 'Placements', 'aegis-ads' ), 'layout', __( 'Delivery', 'aegis-ads' ) ),
+			$section( 'groups', __( 'Groups', 'aegis-ads' ), 'randomize', __( 'Delivery', 'aegis-ads' ) ),
+			$section( 'networks', __( 'Networks', 'aegis-ads' ), 'networking', __( 'Supply', 'aegis-ads' ) ),
+			$section( 'adstxt', __( 'ads.txt', 'aegis-ads' ), 'file-text', __( 'Supply', 'aegis-ads' ) ),
+			$section( 'advertisers', __( 'Advertisers', 'aegis-ads' ), 'businessperson', __( 'Direct Sales', 'aegis-ads' ) ),
+			$section( 'packages', __( 'Packages', 'aegis-ads' ), 'cart', __( 'Direct Sales', 'aegis-ads' ) ),
+			$section( 'insights', __( 'Insights', 'aegis-ads' ), 'chart-bar', __( 'Insights', 'aegis-ads' ) ),
+		);
+
+		$icons = array(
+			'consent'     => 'shield-check',
+			'suppression' => 'eye-off',
+			'sponsored'   => 'award',
+			'insights'    => 'chart-bar',
+			'refresh'     => 'update',
+			'adblock'     => 'privacy',
+			'clickfraud'  => 'shield',
+			'developers'  => 'code',
+		);
+
+		foreach ( SettingsPage::sections() as $id => [ $label ] ) {
+			$list[] = $section( 'settings-' . $id, $label, $icons[ $id ] ?? 'settings', __( 'Settings', 'aegis-ads' ) );
+		}
+
+		return $list;
 	}
 }

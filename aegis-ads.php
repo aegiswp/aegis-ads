@@ -27,11 +27,9 @@ use function add_filter;
 use function add_shortcode;
 use function __;
 use function count;
-use function dirname;
 use function esc_html;
 use function esc_html__;
 use function esc_url;
-use function load_plugin_textdomain;
 use function plugin_basename;
 use function printf;
 use function register_activation_hook;
@@ -75,14 +73,6 @@ add_filter(
 
 		return $plugins;
 	}
-);
-
-add_action(
-	'init',
-	static function (): void {
-		load_plugin_textdomain( 'aegis-ads', false, dirname( plugin_basename( FILE ) ) . '/languages' );
-	},
-	0
 );
 
 register_activation_hook( FILE, array( Plugin::class, 'activate' ) );
@@ -130,11 +120,11 @@ function boot(): void {
 			'admin_notices',
 			static function () use ( $missing ): void {
 				if ( count( $missing ) > 1 ) {
-					$message = __( 'Aegis Ads requires the Aegis theme and Aegis Dash. Activate both to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
+					$message = __( 'Aegis Ads requires the Aegis theme and Aegis Dash 1.2 or newer. Activate both to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
 				} elseif ( $missing[0] === 'theme' ) {
 					$message = __( 'Aegis Ads requires the Aegis theme. Activate it, or a child of it, to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
 				} else {
-					$message = __( 'Aegis Ads requires Aegis Dash. Activate Aegis Dash to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
+					$message = __( 'Aegis Ads requires Aegis Dash 1.2 or newer. Activate or update Aegis Dash to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
 				}
 
 				printf( '<div class="notice notice-warning is-dismissible"><p>%s</p></div>', esc_html( $message ) );

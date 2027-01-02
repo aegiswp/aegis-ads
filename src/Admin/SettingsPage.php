@@ -211,11 +211,14 @@ final class SettingsPage {
 	}
 
 	/**
-	 * The Settings screen.
+	 * The Settings sections: id => label and dashicon.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return array<string, array{0: string, 1: string}>
 	 */
-	public function render_page(): void {
-		$pro      = array() !== Plugin::capabilities();
-		$sections = array(
+	public static function sections(): array {
+		return array(
 			'general'     => array( __( 'General', 'aegis-ads' ), 'admin-generic' ),
 			'consent'     => array( __( 'Consent', 'aegis-ads' ), 'shield' ),
 			'suppression' => array( __( 'Suppression', 'aegis-ads' ), 'hidden' ),
@@ -226,6 +229,14 @@ final class SettingsPage {
 			'clickfraud'  => array( __( 'Click Fraud', 'aegis-ads' ), 'shield' ),
 			'developers'  => array( __( 'Developers', 'aegis-ads' ), 'editor-code' ),
 		);
+	}
+
+	/**
+	 * The Settings screen.
+	 */
+	public function render_page(): void {
+		$pro      = array() !== Plugin::capabilities();
+		$sections = self::sections();
 		?>
 		<div class="aegis-ads-settings-page">
 			<form method="post" action="#" class="aegis-ads-settings-form<?php echo $pro ? '' : ' is-free'; ?>">

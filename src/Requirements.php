@@ -10,7 +10,9 @@ declare( strict_types=1 );
 namespace Aegis\Ads;
 
 use function class_exists;
+use function defined;
 use function get_template;
+use function version_compare;
 use function wp_get_theme;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The Aegis theme, or a child of it, and Aegis Dash.
+ * The Aegis theme, or a child of it, and Aegis Dash 1.2 or newer.
  */
 final class Requirements {
 
@@ -35,8 +37,8 @@ final class Requirements {
 			$missing[] = 'theme';
 		}
 
-		// Aegis Dash autoloads its classes only when it goes on to load.
-		if ( ! class_exists( \Aegis\Plugin\Settings\Repository::class ) ) {
+		// Aegis Dash autoloads its classes only when it goes on to load. 1.2 is the first with the section list Advertising uses.
+		if ( ! class_exists( \Aegis\Plugin\Settings\Repository::class ) || version_compare( defined( 'Aegis\\Plugin\\VERSION' ) ? (string) \constant( 'Aegis\\Plugin\\VERSION' ) : '0', '1.2.0', '<' ) ) {
 			$missing[] = 'dash';
 		}
 

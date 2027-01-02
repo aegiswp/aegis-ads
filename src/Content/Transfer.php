@@ -1003,6 +1003,7 @@ final class Transfer {
 			return 0;
 		}
 
+		// phpcs:disable WordPress.DB.SlowDBQuery -- Import only: finds the one item already imported under this key.
 		$ids = get_posts(
 			array(
 				'post_type'      => PostType::POST_TYPE,
@@ -1013,6 +1014,7 @@ final class Transfer {
 				'meta_value'     => $key,
 			)
 		);
+		// phpcs:enable WordPress.DB.SlowDBQuery
 
 		return (int) ( $ids[0] ?? 0 );
 	}
@@ -1028,6 +1030,7 @@ final class Transfer {
 			return 0;
 		}
 
+		// phpcs:disable WordPress.DB.SlowDBQuery -- Import only: finds the one term already imported under this key.
 		$terms = get_terms(
 			array(
 				'taxonomy'   => $taxonomy,
@@ -1037,6 +1040,7 @@ final class Transfer {
 				'meta_value' => $key,
 			)
 		);
+		// phpcs:enable WordPress.DB.SlowDBQuery
 
 		if ( is_wp_error( $terms ) || ! $terms ) {
 			return 0;
