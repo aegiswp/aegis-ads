@@ -840,7 +840,7 @@ ul#adminmenu > li.current > a.current::after {
 
 .wrap.aegis-ads-page {
 	max-width: none;
-	margin: 0 0 0 -20px;
+	margin: 0;
 }
 
 /* Colours, light and dark, come from Aegis Dash: the app and its dialogs carry .aegis-app-tokens. */
@@ -851,9 +851,6 @@ dialog.aad-dialog {
 }
 
 #aegis-ads-app.aad-shell {
-	flex-direction: row;
-	align-items: stretch;
-	min-height: calc(100vh - 80px);
 	margin: 0;
 	border: 0;
 	border-radius: 0;
@@ -878,46 +875,6 @@ dialog.aad-dialog {
 	stroke-linejoin: round;
 }
 
-.aad-rail,
-.aad-nav {
-	border-inline-end: 1px solid var(--aegis-app-line, var(--aegis-border));
-	background: var(--aegis-app-bg-2, var(--aegis-surface-muted));
-}
-
-.aad-rail {
-	display: flex;
-	flex: 0 0 62px;
-	flex-direction: column;
-	align-items: center;
-	gap: 8px;
-	padding: 16px 0;
-}
-
-.aad-logo {
-	margin-bottom: 14px;
-}
-
-.aad-tool {
-	display: grid;
-	place-items: center;
-	width: 36px;
-	height: 36px;
-	padding: 0;
-	border: 0;
-	border-radius: 8px;
-	background: transparent;
-	color: var(--aegis-app-muted, var(--aegis-text-muted));
-	cursor: pointer;
-}
-
-.aad-tool:hover,
-.aad-tool.is-active,
-.aad-link:hover,
-.aad-link[aria-current="page"] {
-	background: var(--aegis-app-hover, var(--aegis-surface-muted));
-	color: var(--aegis-text);
-}
-
 .aad-shell button:focus-visible,
 .aad-shell a:focus-visible {
 	outline: 2px solid var(--aegis-text);
@@ -925,102 +882,16 @@ dialog.aad-dialog {
 	box-shadow: none;
 }
 
-.aad-nav {
-	flex: 0 0 230px;
-	padding: 16px 12px;
-}
-
-.aad-navhead {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-bottom: 14px;
-	padding-inline-start: 8px;
-	font-weight: 600;
-}
-
-.aad-link {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	width: 100%;
-	margin-bottom: 2px;
-	padding: 9px 10px;
-	border: 0;
-	border-radius: 8px;
-	background: transparent;
-	color: var(--aegis-app-muted, var(--aegis-text-muted));
-	font-size: 13px;
-	font-weight: 500;
-	text-align: start;
-	cursor: pointer;
-}
-
-.aad-shell.is-nav-closed .aad-nav {
-	flex-basis: 61px;
-}
-
-.aad-shell.is-nav-closed .aad-navhead {
-	justify-content: center;
-	padding: 0;
-}
-
-.aad-shell.is-nav-closed .aad-navhead > span,
-.aad-shell.is-nav-closed .aad-link > span {
-	position: absolute;
-	overflow: hidden;
-	width: 1px;
-	height: 1px;
-	clip-path: inset(50%);
-}
-
-.aad-shell.is-nav-closed .aad-link {
-	justify-content: center;
-}
-
 .aad-page {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	min-width: 0;
-	padding: 20px 40px 60px;
-}
-
-.aad-crumbs {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 10px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	color: var(--aegis-app-muted, var(--aegis-text-muted));
-	font-weight: 500;
-}
-
-.aad-crumbs li {
-	margin: 0;
-	padding: 3px 0;
-}
-
-.aad-crumbs li + li::before {
-	content: "\203A";
-	margin-inline-end: 10px;
-}
-
-.aad-crumbs li[aria-current="page"] {
-	padding: 3px 9px;
-	border-radius: 6px;
-	background: var(--aegis-app-hover, var(--aegis-surface-muted));
-	color: var(--aegis-text);
-}
-
-.aad-crumbs li[aria-current="page"]::before {
-	display: none;
+	padding: 0 0 60px;
 }
 
 #aegis-ads-app h2.aad-title {
-	margin: 26px 0 18px;
+	margin: 0 0 18px;
 	padding: 0;
 	color: var(--aegis-text);
 	font-size: 23px;
@@ -1216,8 +1087,8 @@ dialog.aad-dialog {
 }
 
 /* Switches, fields and buttons are WordPress's own; the dark appearance only recolours the fields. */
-#aegis-ads-app.is-dark input:not([type="checkbox"], [type="radio"]),
-#aegis-ads-app.is-dark :is(select, textarea) {
+body.is-dark #aegis-ads-app input:not([type="checkbox"], [type="radio"]),
+body.is-dark #aegis-ads-app :is(select, textarea) {
 	border-color: var(--aegis-app-line, var(--aegis-border));
 	background-color: var(--aegis-app-bg, var(--aegis-surface));
 	color: var(--aegis-text);
@@ -1230,10 +1101,6 @@ dialog.aad-dialog {
 		gap: 8px;
 	}
 
-	.aad-page {
-		padding-inline: 24px;
-	}
-
 	#aegis-ads-app .aegis-ui-body.has-panel {
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 16px;
@@ -1241,33 +1108,6 @@ dialog.aad-dialog {
 }
 
 @media (max-width: 782px) {
-	.wrap.aegis-ads-page {
-		margin-inline-start: -10px;
-	}
-
-	#aegis-ads-app.aad-shell {
-		flex-direction: column;
-	}
-
-	.aad-rail {
-		flex-basis: auto;
-		flex-direction: row;
-		padding: 8px 12px;
-	}
-
-	.aad-logo {
-		margin: 0 8px 0 0;
-	}
-
-	.aad-nav,
-	.aad-shell.is-nav-closed .aad-nav {
-		flex-basis: auto;
-	}
-
-	.aad-page {
-		padding: 16px;
-	}
-
 	#aegis-ads-app .aegis-ui-toolbar > .aegis-ui-tabs {
 		display: none;
 	}
@@ -1282,8 +1122,8 @@ dialog.aad-dialog .description {
 	color: var(--aegis-app-muted, var(--aegis-text-muted));
 }
 
-body:has(#aegis-ads-app.is-dark) dialog.aad-dialog input:not([type="checkbox"], [type="radio"]),
-body:has(#aegis-ads-app.is-dark) dialog.aad-dialog :is(select, textarea) {
+body.is-dark dialog.aad-dialog input:not([type="checkbox"], [type="radio"]),
+body.is-dark dialog.aad-dialog :is(select, textarea) {
 	border-color: var(--aegis-app-line, var(--aegis-border));
 	background-color: var(--aegis-app-bg, var(--aegis-surface));
 	color: var(--aegis-text);

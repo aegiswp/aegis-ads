@@ -1,6 +1,6 @@
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 
-const VIEWS = [ 'Overview', 'Delivery', 'Supply', 'Direct Sales', 'Insights', 'Settings' ];
+const VIEWS = [ 'Overview', 'Ads', 'Placements', 'Groups', 'Networks', 'ads.txt', 'Advertisers', 'Packages', 'Insights', 'General' ];
 
 test.describe( 'Ads Manager', () => {
 	test( 'every view loads without a console error', async ( { page, admin } ) => {
@@ -15,13 +15,13 @@ test.describe( 'Ads Manager', () => {
 
 		await admin.visitAdminPage( 'admin.php', 'page=aegis-ads' );
 
-		const rail = page.locator( '.aad-rail' );
+		const sections = page.locator( '.aegis-app-sub--sections' );
 
 		for ( const view of VIEWS ) {
-			const tool = rail.getByRole( 'button', { name: view, exact: true } );
+			const link = sections.getByRole( 'link', { name: view, exact: true } ).first();
 
-			await tool.click();
-			await expect( tool ).toHaveClass( /is-active/ );
+			await link.click();
+			await expect( link ).toHaveClass( /is-active/ );
 		}
 
 		expect( problems ).toEqual( [] );

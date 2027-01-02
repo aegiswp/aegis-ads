@@ -35,7 +35,7 @@ Documentation: https://www.atmostfear-entertainment.com/docs/aegis/plugins/ads/
 
 == Installation ==
 
-1. Install and activate the Aegis theme (or a child of it) and Aegis Dash. Both are required. Aegis Pro unlocks the Pro features.
+1. Install and activate the Aegis theme (or a child of it) and Aegis Dash 1.2 or later. Both are required. Aegis Pro unlocks the Pro features.
 2. Upload the `aegis-ads` folder to `/wp-content/plugins/` (or install from a release zip).
 3. Activate Aegis Ads through the Plugins menu.
 4. Open **Aegis → Advertising**. To try every ad type, use **Tools → Import → Import sample ads**.
@@ -48,7 +48,7 @@ Development and release packaging notes live in the [Aegis Ads repository](https
 
 = Does Aegis Ads work on its own? =
 
-No. It is part of the Aegis products and needs the Aegis theme (or a child of it) and Aegis Dash. If either is inactive, Aegis Ads loads nothing and shows a notice. Your ads and settings are kept.
+No. It is part of the Aegis products and needs the Aegis theme (or a child of it) and Aegis Dash 1.2 or later. If either is missing or older, Aegis Ads loads nothing and shows a notice. Your ads and settings are kept.
 
 = Does it set cookies? =
 

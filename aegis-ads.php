@@ -130,11 +130,11 @@ function boot(): void {
 			'admin_notices',
 			static function () use ( $missing ): void {
 				if ( count( $missing ) > 1 ) {
-					$message = __( 'Aegis Ads requires the Aegis theme and Aegis Dash. Activate both to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
+					$message = __( 'Aegis Ads requires the Aegis theme and Aegis Dash 1.2 or newer. Activate both to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
 				} elseif ( $missing[0] === 'theme' ) {
 					$message = __( 'Aegis Ads requires the Aegis theme. Activate it, or a child of it, to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
 				} else {
-					$message = __( 'Aegis Ads requires Aegis Dash. Activate Aegis Dash to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
+					$message = __( 'Aegis Ads requires Aegis Dash 1.2 or newer. Activate or update Aegis Dash to use Aegis Ads. Your ads and settings are kept.', 'aegis-ads' );
 				}
 
 				printf( '<div class="notice notice-warning is-dismissible"><p>%s</p></div>', esc_html( $message ) );
