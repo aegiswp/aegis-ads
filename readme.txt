@@ -106,3 +106,10 @@ Aegis Ads contacts a third-party service **only when you turn that service on** 
 = ads.txt redirects =
 
 * **What:** if you use Mediavine, Raptive or Ezoic ads.txt management, your `/ads.txt` redirects to the network's hosted file. Your server sends nothing; the crawler that reads ads.txt follows the redirect.
+
+= Deactivation feedback =
+
+* **What:** when you deactivate Aegis Ads, Aegis Dash shows a short dialog asking why.
+* **When:** only if you press **Send and deactivate**. **Skip and deactivate** sends nothing.
+* **Data sent:** the reason and note you wrote, the plugin name and version, and your site address and email address only if you tick those boxes.
+* **Service:** Atmostfear Entertainment feedback endpoint (www.atmostfear-entertainment.com), the plugin author
